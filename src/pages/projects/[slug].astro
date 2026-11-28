@@ -1,18 +1,119 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
 import { projects } from "../../data/projects";
+import "../../styles/global.css";
+
+const toSlug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export function getStaticPaths() {
-  return projects.map((project) => ({
-    params: { slug: project.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") },
-    props: { project }
+  const slugify = (title: string) =>
+    title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  return projects.map((project, index) => ({
+    params: { slug: slugify(project.title) },
+    props: {
+      project,
+      prevProject: projects[(index - 1 + projects.length) % projects.length],
+      nextProject: projects[(index + 1) % projects.length]
+    }
   }));
 }
-const { project } = Astro.props;
+
+const { project, prevProject, nextProject } = Astro.props;
 ---
 <Layout title={`${project.title} — Nhem Chan`} description={project.description}>
-  <main class="mx-auto min-h-screen max-w-5xl px-4 py-28">
-    <a href="/#work" class="text-sm text-slate-500 hover:text-white">← Back to work</a>
-    <div class="mt-10 overflow-hidden rounded-3xl border border-white/10"><img src={project.image} alt={project.title} class="w-full" /></div>
-    <div class="mt-10"><p class="font-mono text-xs uppercase tracking-[.25em] text-blue-400">{project.number} / Project</p><h1 class="mt-4 font-display text-5xl font-bold text-white sm:text-7xl">{project.title}</h1><p class="mt-7 max-w-3xl text-lg leading-8 text-slate-400">{project.description}</p><div class="mt-7 flex flex-wrap gap-2">{project.tags.map(tag => <span class="rounded-lg border border-white/10 bg-white/[.03] px-3 py-1.5 text-xs text-slate-400">{tag}</span>)}</div><a href={project.href} target="_blank" rel="noreferrer" class="mt-9 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950">Open project ↗</a></div>
+  <Navbar />
+  <main id="main-content" class="mx-auto min-h-screen max-w-5xl px-4 pb-24 pt-32">
+    <a
+      href="/#work"
+      class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/40 hover:text-white"
+    >
+      ← Back to work
+    </a>
+
+    <div class="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-[#0b101a] shadow-2xl">
+      <img src={project.image} alt={project.title} class="aspect-[16/9] w-full object-cover" />
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_280px]">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">
+            {project.number} / Case Study
+          </span>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+            {project.category}
+          </span>
+        </div>
+
+        <h1 class="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+          {project.title}
+        </h1>
+
+        <p class="mt-6 text-lg leading-8 text-slate-300">
+          {project.description}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-sky-100"
+          >
+            Open repository <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:text-white"
+          >
+            Discuss a similar build
+          </a>
+        </div>
+      </div>
+
+      <aside class="surface-card h-fit rounded-3xl p-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Project Details</p>
+
+        <div class="mt-5 space-y-4 border-t border-white/[0.07] pt-4">
+          <div>
+            <p class="text-xs text-slate-500">Category</p>
+            <p class="mt-1 text-sm font-medium text-white">{project.category}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500">Stack</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Next / Previous project navigation -->
+    <div class="mt-16 grid gap-4 border-t border-white/[0.07] pt-8 sm:grid-cols-2">
+      <a
+        href={`/projects/${toSlug(prevProject.title)}`}
+        class="surface-card surface-card-hover rounded-2xl p-5 transition"
+      >
+        <p class="font-mono text-[11px] text-slate-500">← Previous project</p>
+        <p class="mt-1 font-display text-lg font-semibold text-white">{prevProject.title}</p>
+      </a>
+      <a
+        href={`/projects/${toSlug(nextProject.title)}`}
+        class="surface-card surface-card-hover rounded-2xl p-5 text-right transition"
+      >
+        <p class="font-mono text-[11px] text-slate-500">Next project →</p>
+        <p class="mt-1 font-display text-lg font-semibold text-white">{nextProject.title}</p>
+      </a>
+    </div>
   </main>
+  <Footer />
 </Layout>

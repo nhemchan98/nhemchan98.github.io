@@ -1,0 +1,216 @@
+---
+const gallery = [
+  { src: "/gallery/live-control-room.jpg", title: "Live Control Room", type: "Live Production", group: "Live Production" },
+  { src: "/gallery/live-event-stage.jpg", title: "Event Production", type: "Live Production", group: "Live Production" },
+  { src: "/gallery/camera-setup.jpg", title: "Camera Setup", type: "Camera Work", group: "Camera & Drone" },
+  { src: "/gallery/production-desk.jpg", title: "Production Desk", type: "Technical Setup", group: "Live Production" },
+  { src: "/gallery/development-workspace.jpg", title: "Development", type: "Software & IT", group: "Software & Studio" },
+  { src: "/gallery/video-editing.jpg", title: "Video Editing", type: "Post Production", group: "Software & Studio" },
+  { src: "/gallery/landscape.jpg", title: "Location & Visuals", type: "Creative Work", group: "Camera & Drone" },
+  { src: "/gallery/studio-shoot.jpg", title: "Studio Production", type: "Production", group: "Software & Studio" },
+  { src: "/gallery/drone-operation.jpg", title: "Aerial Production", type: "Drone / Camera", group: "Camera & Drone" },
+  { src: "/gallery/live-production-team.jpg", title: "Production Team", type: "Live Event", group: "Live Production" }
+];
+
+const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"] as const;
+---
+<section id="experience" class="scroll-mt-28 border-y border-white/[0.06] bg-white/[0.012] py-24 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="reveal-up flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-[0.25em] text-amber-300">06 / Behind the work</p>
+        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          Real work. Real setups.
+        </h2>
+        <p class="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+          Moments from live production control rooms, multi-camera setups, drone operations, software development, and field work.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal-up mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery">
+      {filters.map((filter, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? "true" : "false"}
+          data-gallery-filter={filter}
+          class={`gallery-filter-btn rounded-xl border px-4 py-2 text-xs font-semibold transition ${
+            idx === 0
+              ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
+              : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
+          }`}
+        >
+          {filter}
+        </button>
+      ))}
+    </div>
+
+    <div id="galleryGrid" class="mt-10 grid auto-rows-[210px] grid-cols-2 gap-3.5 sm:grid-cols-3 sm:auto-rows-[235px] lg:grid-cols-4">
+      {gallery.map((item, index) => (
+        <button
+          type="button"
+          class={`gallery-item group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b101a] text-left transition hover:border-sky-400/40 ${
+            index === 0 || index === 4 ? "col-span-2 row-span-2" : ""
+          }`}
+          data-index={index}
+          data-src={item.src}
+          data-title={item.title}
+          data-type={item.type}
+          data-group={item.group}
+          aria-label={`Open ${item.title} (${item.type})`}
+        >
+          <img
+            src={item.src}
+            alt={item.title}
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#07090d]/90 via-[#07090d]/15 to-transparent opacity-85 transition group-hover:opacity-95"></div>
+          <div class="absolute inset-x-0 bottom-0 p-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">{item.type}</p>
+            <h3 class="mt-1 font-display text-sm font-semibold text-white sm:text-base">{item.title}</h3>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="galleryModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="galleryModalTitle"
+  >
+    <button
+      id="galleryClose"
+      type="button"
+      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:right-6 sm:top-6"
+      aria-label="Close image viewer"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6l-12 12" />
+      </svg>
+    </button>
+
+    <button
+      id="galleryPrev"
+      type="button"
+      class="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:left-6"
+      aria-label="Previous image"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <button
+      id="galleryNext"
+      type="button"
+      class="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:right-6"
+      aria-label="Next image"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+
+    <div class="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#07090d] shadow-2xl">
+      <div class="flex max-h-[76vh] items-center justify-center bg-black/40">
+        <img id="galleryModalImage" src="" alt="" class="max-h-[76vh] w-full object-contain" />
+      </div>
+      <div class="flex items-center justify-between border-t border-white/10 px-5 py-4">
+        <div>
+          <p id="galleryModalType" class="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300"></p>
+          <p id="galleryModalTitle" class="mt-1 font-display text-base font-semibold text-white"></p>
+        </div>
+        <span id="galleryModalCounter" class="font-mono text-xs text-slate-500"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const modal = document.getElementById("galleryModal");
+  const modalImage = document.getElementById("galleryModalImage") as HTMLImageElement | null;
+  const modalTitle = document.getElementById("galleryModalTitle");
+  const modalType = document.getElementById("galleryModalType");
+  const modalCounter = document.getElementById("galleryModalCounter");
+  const closeBtn = document.getElementById("galleryClose");
+  const prevBtn = document.getElementById("galleryPrev");
+  const nextBtn = document.getElementById("galleryNext");
+
+  const allItems = Array.from(document.querySelectorAll<HTMLButtonElement>(".gallery-item"));
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".gallery-filter-btn");
+  let activeItems: HTMLButtonElement[] = [...allItems];
+  let currentIndex = 0;
+  let lastTrigger: HTMLElement | null = null;
+
+  const renderSlide = (idx: number) => {
+    if (activeItems.length === 0) return;
+    currentIndex = (idx + activeItems.length) % activeItems.length;
+    const item = activeItems[currentIndex];
+    if (modalImage) {
+      modalImage.src = item.dataset.src || "";
+      modalImage.alt = item.dataset.title || "";
+    }
+    if (modalTitle) modalTitle.textContent = item.dataset.title || "";
+    if (modalType) modalType.textContent = item.dataset.type || "";
+    if (modalCounter) modalCounter.textContent = `${currentIndex + 1} / ${activeItems.length}`;
+  };
+
+  const openModal = (item: HTMLButtonElement) => {
+    lastTrigger = item;
+    activeItems = allItems.filter((el) => !el.classList.contains("hidden"));
+    const idx = activeItems.indexOf(item);
+    renderSlide(idx >= 0 ? idx : 0);
+    modal?.classList.remove("hidden");
+    modal?.classList.add("flex");
+    closeBtn?.focus();
+  };
+
+  const closeModal = () => {
+    modal?.classList.add("hidden");
+    modal?.classList.remove("flex");
+    lastTrigger?.focus();
+  };
+
+  allItems.forEach((item) => {
+    item.addEventListener("click", () => openModal(item));
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.galleryFilter || "All";
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute("aria-selected", String(isActive));
+        b.className = `gallery-filter-btn rounded-xl border px-4 py-2 text-xs font-semibold transition ${
+          isActive
+            ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
+            : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
+        }`;
+      });
+      allItems.forEach((item) => {
+        const matches = selected === "All" || item.dataset.group === selected;
+        item.classList.toggle("hidden", !matches);
+      });
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  prevBtn?.addEventListener("click", () => renderSlide(currentIndex - 1));
+  nextBtn?.addEventListener("click", () => renderSlide(currentIndex + 1));
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal || modal.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowLeft") renderSlide(currentIndex - 1);
+    if (e.key === "ArrowRight") renderSlide(currentIndex + 1);
+  });
+</script>

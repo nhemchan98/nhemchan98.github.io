@@ -46,3 +46,12 @@ Push to `main`, then enable **GitHub Pages → GitHub Actions**.
 - `src/components/Projects.astro`
 - `src/components/Stack.astro`
 - `src/styles/global.css`
+
+
+## v5 additions
+
+- Real-world production / work gallery using the newly uploaded photos
+- Responsive masonry-style gallery
+- Image hover effects
+- Full-screen image viewer with keyboard Escape support
+- New Experience section in navigation

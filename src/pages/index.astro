@@ -7,12 +7,22 @@ import Projects from "../components/Projects.astro";
 import Stack from "../components/Stack.astro";
 import LiveProduction from "../components/LiveProduction.astro";
 import GitHub from "../components/GitHub.astro";
+import Gallery from "../components/Gallery.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 ---
 <Layout>
   <Navbar />
-  <main><Hero /><About /><Projects /><Stack /><LiveProduction /><GitHub /><Contact /></main>
+  <main id="main-content">
+    <Hero />
+    <About />
+    <Projects />
+    <Stack />
+    <LiveProduction />
+    <GitHub />
+    <Gallery />
+    <Contact />
+  </main>
   <Footer />
 </Layout>

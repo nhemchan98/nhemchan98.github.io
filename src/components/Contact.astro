@@ -1,1 +1,72 @@
-<section id="contact" class="scroll-mt-28 py-28"><div class="mx-auto max-w-4xl px-4 text-center"><p class="font-mono text-xs uppercase tracking-[.25em] text-blue-400">06 / Contact</p><h2 class="mt-4 font-display text-5xl font-bold tracking-tight text-white sm:text-6xl">Let's build something useful.</h2><p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-400">Have an idea, project, automation workflow or technical problem? Feel free to reach out.</p><div class="mt-9 flex flex-wrap justify-center gap-3"><a href="mailto:nhem.chan.98@gmail.com" class="rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-blue-100">Email me</a><a href="https://t.me/nhemchan" target="_blank" rel="noreferrer" class="rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-blue-400/40 hover:bg-blue-400/10">Telegram ↗</a><a href="https://github.com/nhemchan98" target="_blank" rel="noreferrer" class="rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-blue-400/40 hover:bg-blue-400/10">GitHub ↗</a></div></div></section>
+<section id="contact" class="scroll-mt-28 py-24 sm:py-28">
+  <div class="mx-auto max-w-4xl px-4">
+    <div class="surface-card reveal-up relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-14">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-sky-500/15 blur-3xl" aria-hidden="true"></div>
+
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">07 / Contact</p>
+      <h2 class="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+        Let's build something useful.
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-slate-400">
+        Have an idea, software project, automation workflow, or live production challenge? Feel free to reach out.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="mailto:nhem.chan.98@gmail.com"
+          class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-sky-100"
+        >
+          Email me
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <button
+          id="copyEmailBtn"
+          type="button"
+          data-email="nhem.chan.98@gmail.com"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
+        >
+          <span id="copyEmailLabel">nhem.chan.98@gmail.com</span>
+        </button>
+
+        <a
+          href="https://t.me/nhemchan"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
+        >
+          Telegram <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href="https://github.com/nhemchan98"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyLabel = document.getElementById("copyEmailLabel");
+
+  copyBtn?.addEventListener("click", async () => {
+    const email = copyBtn.getAttribute("data-email") || "nhem.chan.98@gmail.com";
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) {
+        copyLabel.textContent = "Copied to clipboard!";
+        setTimeout(() => {
+          copyLabel.textContent = email;
+        }, 2000);
+      }
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

@@ -1,20 +1,43 @@
 ---
 import { techGroups } from "../data/tech";
 ---
-<section id="stack" class="scroll-mt-28 py-28">
+<section id="stack" class="scroll-mt-28 py-24 sm:py-28">
   <div class="mx-auto max-w-6xl px-4">
-    <div class="mb-12"><p class="font-mono text-xs uppercase tracking-[.25em] text-blue-400">03 / Toolkit</p><h2 class="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">Tools I use to build.</h2><p class="mt-4 max-w-2xl text-sm leading-7 text-slate-500">A practical stack across web development, AI, automation, databases and live production.</p></div>
-    <div class="space-y-10">
-      {techGroups.map((group) => (
-        <div>
-          <h3 class="mb-4 text-sm font-semibold text-slate-300">{group.title}</h3>
-          <div class="flex flex-wrap gap-3">
+    <div class="reveal-up mb-12 max-w-2xl">
+      <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">03 / Toolkit</p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+        Tools I use to build.
+      </h2>
+      <p class="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+        A practical stack across web development, AI, automation, databases, and live production.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {techGroups.map((group, idx) => (
+        <div class="surface-card reveal-up rounded-3xl p-6" style={`transition-delay: ${idx * 45}ms;`}>
+          <div class="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-3.5">
+            <h3 class="font-display text-base font-semibold text-white">{group.title}</h3>
+            <span class="rounded-md bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] text-slate-400">
+              {group.items.length}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
             {group.items.map(([name, icon, color]) => (
-              <div class="icon-tile card flex items-center gap-3 rounded-2xl px-4 py-3" title={name}>
-                <div class="grid h-9 w-9 place-items-center rounded-xl bg-white/[.04]">
-                  <img src={`https://cdn.simpleicons.org/${icon}/${color.replace("#","")}`} alt="" class="h-5 w-5" loading="lazy" />
+              <div
+                class="icon-tile flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2"
+                title={name}
+              >
+                <div class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/[0.05]">
+                  <img
+                    src={`https://cdn.simpleicons.org/${icon}/${color.replace("#", "")}`}
+                    alt=""
+                    class="h-4 w-4"
+                    loading="lazy"
+                  />
                 </div>
-                <span class="text-sm font-medium text-slate-300">{name}</span>
+                <span class="text-xs font-medium text-slate-200">{name}</span>
               </div>
             ))}
           </div>
