@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
@@ -32,7 +33,7 @@ const { project, prevProject, nextProject } = Astro.props;
     </a>
 
     <div class="cut-frame mt-8 overflow-hidden border border-[#0b1026]/15 bg-[#0b1026]">
-      <img src={project.image} alt={project.title} class="aspect-[16/9] w-full object-cover" />
+      <Image src={project.image} alt={project.title} width={1120} format="webp" quality={90} class="aspect-[16/9] w-full object-cover" />
     </div>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_300px]">

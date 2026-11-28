@@ -122,6 +122,10 @@ body {
   --b: 22px;
 }
 
+.tone-ink .hud:hover {
+  box-shadow: 0 0 28px -10px rgba(255, 212, 59, 0.22);
+}
+
 /* Chamfered cut buttons */
 .cut-btn {
   border: 1px solid var(--teal);

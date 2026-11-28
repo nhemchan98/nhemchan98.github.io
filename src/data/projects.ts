@@ -1,3 +1,13 @@
+import type { ImageMetadata } from "astro";
+import tgResearchImg from "../assets/projects/tg-research.svg";
+import weatherImg from "../assets/projects/weather.svg";
+import kngImg from "../assets/projects/kng.jpg";
+import mbmsImg from "../assets/projects/mbms.svg";
+import cloneVoiceImg from "../assets/projects/clone-voice.svg";
+import contentGenImg from "../assets/projects/content-generator.svg";
+import mp4boxImg from "../assets/projects/mp4box.jpg";
+import liveImg from "../assets/projects/live.jpg";
+
 export interface Project {
   number: string;
   title: string;
@@ -8,7 +18,7 @@ export interface Project {
   description: string;
   highlights: string[];
   tags: string[];
-  image: string;
+  image: ImageMetadata;
   href: string;
   featured: boolean;
 }
@@ -16,7 +26,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     number: "01",
-    title: "TG Research Bot",
+    title: "TGResearchBot",
     category: "AI & Bots",
     year: "2026",
     role: "AI & Automation",
@@ -28,12 +38,66 @@ export const projects: Project[] = [
       "Built for low-maintenance daily research without manual tab-switching."
     ],
     tags: ["Python", "Gemini", "Ollama", "Telegram"],
-    image: "/projects/tg-research.svg",
+    image: tgResearchImg,
     href: "https://github.com/nhemchan98",
     featured: true
   },
   {
     number: "02",
+    title: "KNG Electronics",
+    category: "Web & Systems",
+    year: "2025",
+    role: "Full-Stack Web",
+    status: "Production",
+    description: "E-commerce and business system for an electronics shop, including product catalog, orders, and payment workflow.",
+    highlights: [
+      "Static-first Astro storefront paired with a Hono + PostgreSQL backend architecture.",
+      "Structured product catalog, order tracking, and checkout flow designed for local retail.",
+      "Clean, responsive UI built for fast browsing on mobile and desktop."
+    ],
+    tags: ["Astro", "Node.js", "Hono", "PostgreSQL"],
+    image: kngImg,
+    href: "https://github.com/nhemchan98",
+    featured: true
+  },
+  {
+    number: "03",
+    title: "MBMS",
+    category: "Web & Systems",
+    year: "2025",
+    role: "Full-Stack Systems",
+    status: "Production",
+    description: "Modern Business Management System for tracking orders, inventory, invoices, and day-to-day operations in one dashboard.",
+    highlights: [
+      "Unified operations dashboard for order management, stock tracking, and invoicing.",
+      "Hono + TypeScript API backed by Neon serverless PostgreSQL for fast transactional data.",
+      "Role-aware workflows designed to replace manual spreadsheets."
+    ],
+    tags: ["TypeScript", "Hono", "Neon", "PostgreSQL"],
+    image: mbmsImg,
+    href: "https://github.com/nhemchan98",
+    featured: true
+  },
+  {
+    number: "04",
+    title: "Clone Voice Studio",
+    category: "AI & Bots",
+    year: "2026",
+    role: "AI & Audio",
+    status: "Active",
+    description: "AI voice cloning and neural speech synthesis studio for generating clean, reusable voiceovers from reference audio.",
+    highlights: [
+      "Reference audio profiling and neural text-to-speech synthesis pipeline in Python.",
+      "Clean studio interface for managing voice presets, waveform previews, and WAV exports.",
+      "Built for fast content localization and media production workflows."
+    ],
+    tags: ["Python", "AI Audio", "TTS", "Web UI"],
+    image: cloneVoiceImg,
+    href: "https://github.com/nhemchan98",
+    featured: true
+  },
+  {
+    number: "05",
     title: "Weather Telegram Bot",
     category: "AI & Bots",
     year: "2025",
@@ -46,30 +110,12 @@ export const projects: Project[] = [
       "Reliable forecast parsing with clear, instant Telegram alerts."
     ],
     tags: ["Node.js", "TypeScript", "Hono", "SQLite"],
-    image: "/projects/weather.svg",
+    image: weatherImg,
     href: "https://github.com/nhemchan98/weather-tg-bot",
-    featured: true
+    featured: false
   },
   {
-    number: "03",
-    title: "KNG Electronics",
-    category: "Web & Systems",
-    year: "2025",
-    role: "Full-Stack Web",
-    status: "Concept",
-    description: "E-commerce and business system concept for an electronics shop, including products, orders and payment workflow.",
-    highlights: [
-      "Static-first Astro storefront paired with a Hono + PostgreSQL backend architecture.",
-      "Structured product catalog, order tracking, and checkout flow designed for local retail.",
-      "Clean, responsive UI built for fast browsing on mobile and desktop."
-    ],
-    tags: ["Astro", "Node.js", "Hono", "PostgreSQL"],
-    image: "/projects/kng.jpg",
-    href: "https://github.com/nhemchan98",
-    featured: true
-  },
-  {
-    number: "04",
+    number: "06",
     title: "Content Generator",
     category: "Web & Systems",
     year: "2025",
@@ -82,12 +128,12 @@ export const projects: Project[] = [
       "Streamlined workflow that cuts repetitive drafting time."
     ],
     tags: ["Node.js", "Hono", "SQLite", "AI"],
-    image: "/projects/content-generator.svg",
+    image: contentGenImg,
     href: "https://github.com/nhemchan98",
     featured: false
   },
   {
-    number: "05",
+    number: "07",
     title: "MP4Box Splitter",
     category: "Production & Tools",
     year: "2024",
@@ -100,12 +146,12 @@ export const projects: Project[] = [
       "Built for reliable day-to-day media handling on Windows."
     ],
     tags: ["Python", "Desktop", "Video"],
-    image: "/projects/mp4box.jpg",
+    image: mp4boxImg,
     href: "https://github.com/nhemchan98",
     featured: false
   },
   {
-    number: "06",
+    number: "08",
     title: "Live Production Tools",
     category: "Production & Tools",
     year: "2025",
@@ -118,7 +164,7 @@ export const projects: Project[] = [
       "Hardened Windows workstation checklists for zero-drop live events."
     ],
     tags: ["vMix", "RTMP", "FFmpeg", "Windows"],
-    image: "/projects/live.jpg",
+    image: liveImg,
     href: "https://github.com/nhemchan98",
     featured: false
   }

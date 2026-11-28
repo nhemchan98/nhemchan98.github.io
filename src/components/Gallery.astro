@@ -1,16 +1,35 @@
 ---
-const gallery = [
-  { src: "/gallery/live-control-room.jpg", title: "Live Control Room", type: "Live Production", group: "Live Production" },
-  { src: "/gallery/live-event-stage.jpg", title: "Event Production", type: "Live Production", group: "Live Production" },
-  { src: "/gallery/camera-setup.jpg", title: "Camera Setup", type: "Camera Work", group: "Camera & Drone" },
-  { src: "/gallery/production-desk.jpg", title: "Production Desk", type: "Technical Setup", group: "Live Production" },
-  { src: "/gallery/development-workspace.jpg", title: "Development", type: "Software & IT", group: "Software & Studio" },
-  { src: "/gallery/video-editing.jpg", title: "Video Editing", type: "Post Production", group: "Software & Studio" },
-  { src: "/gallery/landscape.jpg", title: "Location & Visuals", type: "Creative Work", group: "Camera & Drone" },
-  { src: "/gallery/studio-shoot.jpg", title: "Studio Production", type: "Production", group: "Software & Studio" },
-  { src: "/gallery/drone-operation.jpg", title: "Aerial Production", type: "Drone / Camera", group: "Camera & Drone" },
-  { src: "/gallery/live-production-team.jpg", title: "Production Team", type: "Live Event", group: "Live Production" }
+import { Image, getImage } from "astro:assets";
+import liveControlRoom from "../assets/gallery/live-control-room.jpg";
+import liveEventStage from "../assets/gallery/live-event-stage.jpg";
+import cameraSetup from "../assets/gallery/camera-setup.jpg";
+import productionDesk from "../assets/gallery/production-desk.jpg";
+import developmentWorkspace from "../assets/gallery/development-workspace.jpg";
+import videoEditing from "../assets/gallery/video-editing.jpg";
+import landscape from "../assets/gallery/landscape.jpg";
+import studioShoot from "../assets/gallery/studio-shoot.jpg";
+import droneOperation from "../assets/gallery/drone-operation.jpg";
+import liveProductionTeam from "../assets/gallery/live-production-team.jpg";
+
+const rawGallery = [
+  { img: liveControlRoom, title: "Live Control Room", type: "Live Production", group: "Live Production" },
+  { img: liveEventStage, title: "Event Production", type: "Live Production", group: "Live Production" },
+  { img: cameraSetup, title: "Camera Setup", type: "Camera Work", group: "Camera & Drone" },
+  { img: productionDesk, title: "Production Desk", type: "Technical Setup", group: "Live Production" },
+  { img: developmentWorkspace, title: "Development", type: "Software & IT", group: "Software & Studio" },
+  { img: videoEditing, title: "Video Editing", type: "Post Production", group: "Software & Studio" },
+  { img: landscape, title: "Location & Visuals", type: "Creative Work", group: "Camera & Drone" },
+  { img: studioShoot, title: "Studio Production", type: "Production", group: "Software & Studio" },
+  { img: droneOperation, title: "Aerial Production", type: "Drone / Camera", group: "Camera & Drone" },
+  { img: liveProductionTeam, title: "Production Team", type: "Live Event", group: "Live Production" }
 ];
+
+const gallery = await Promise.all(
+  rawGallery.map(async (item) => {
+    const optimized = await getImage({ src: item.img, width: 1400, format: "webp", quality: 85 });
+    return { ...item, modalSrc: optimized.src };
+  })
+);
 
 const featuredSlides = gallery.slice(0, 5);
 const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"] as const;
@@ -19,7 +38,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(28px,4vw,44px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#086979]">06 / Behind the Work</p>
+        <p class="sec-sub font-mono text-[#086979]">02 / Behind the Work</p>
         <h2 class="cond sec-title mt-3 text-[#0b1026]">Real Setups</h2>
       </div>
       <div class="text-left sm:text-right">
@@ -31,11 +50,23 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     <!-- Featured 2-Column HUD Showcase Carousel -->
     <div class="hud reveal-up mb-12 grid items-center gap-6 p-4 sm:p-6 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
       <div class="relative">
+        <!-- Yellow Ribbon Tag straddling top-right corner -->
+        <span
+          id="carouselBadge"
+          class="absolute -top-2.5 right-4 z-20 inline-flex items-center gap-1.5 bg-[#ffd43b] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b1026] shadow-md"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0b1026]" aria-hidden="true"></span>
+          <span id="carouselBadgeText">{featuredSlides[0].type}</span>
+        </span>
+
         <div class="cut-frame relative aspect-[4/3] overflow-hidden bg-[#0b1026]">
           {featuredSlides.map((slide, idx) => (
-            <img
-              src={slide.src}
+            <Image
+              src={slide.img}
               alt={slide.title}
+              width={900}
+              format="webp"
+              quality={85}
               data-carousel-slide={idx}
               class={`carousel-slide absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                 idx === 0 ? "opacity-100" : "pointer-events-none opacity-0"
@@ -44,47 +75,40 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
             />
           ))}
 
-          <!-- Yellow Ribbon Tag -->
-          <span
-            id="carouselBadge"
-            class="absolute right-3.5 top-3.5 z-10 bg-[#ffd43b] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b1026] shadow-sm"
-          >
-            {featuredSlides[0].type}
-          </span>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b1026]/80 to-transparent"></div>
 
-          <!-- Carousel Controls -->
-          <div class="absolute inset-x-3 bottom-3 z-10 flex items-center justify-between">
-            <div class="flex items-center gap-1.5 rounded-full bg-[#0b1026]/75 px-3 py-1.5 backdrop-blur-sm">
+          <!-- Clean Bottom Carousel Controls (‹ dots ›) -->
+          <div class="absolute inset-x-4 bottom-3 z-10 flex items-center justify-between">
+            <button
+              id="carouselPrev"
+              type="button"
+              aria-label="Previous featured setup"
+              class="grid h-8 w-8 place-items-center text-lg text-white/80 transition hover:text-[#ffd43b]"
+            >
+              ‹
+            </button>
+
+            <div class="flex items-center gap-1.5">
               {featuredSlides.map((_, idx) => (
                 <button
                   type="button"
                   data-carousel-dot={idx}
                   aria-label={`Show slide ${idx + 1}`}
                   class={`carousel-dot h-2 rounded-full transition-all ${
-                    idx === 0 ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/45 hover:bg-white/80"
+                    idx === 0 ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/50 hover:bg-white/85"
                   }`}
                 ></button>
               ))}
             </div>
 
-            <div class="flex items-center gap-1.5">
-              <button
-                id="carouselPrev"
-                type="button"
-                aria-label="Previous featured setup"
-                class="grid h-8 w-8 place-items-center bg-[#0b1026]/80 text-white transition hover:bg-[#086979]"
-              >
-                ←
-              </button>
-              <button
-                id="carouselNext"
-                type="button"
-                aria-label="Next featured setup"
-                class="grid h-8 w-8 place-items-center bg-[#0b1026]/80 text-white transition hover:bg-[#086979]"
-              >
-                →
-              </button>
-            </div>
+            <button
+              id="carouselNext"
+              type="button"
+              aria-label="Next featured setup"
+              class="grid h-8 w-8 place-items-center text-lg text-white/80 transition hover:text-[#ffd43b]"
+            >
+              ›
+            </button>
           </div>
         </div>
       </div>
@@ -162,14 +186,17 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
             index === 0 || index === 4 ? "col-span-2 row-span-2" : ""
           }`}
           data-index={index}
-          data-src={item.src}
+          data-src={item.modalSrc}
           data-title={item.title}
           data-type={item.type}
           data-group={item.group}
         >
-          <img
-            src={item.src}
+          <Image
+            src={item.img}
             alt={item.title}
+            width={index === 0 || index === 4 ? 900 : 500}
+            format="webp"
+            quality={82}
             loading="lazy"
             class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
           />
@@ -243,7 +270,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
   // Featured Carousel
   const slides = Array.from(document.querySelectorAll<HTMLImageElement>(".carousel-slide"));
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".carousel-dot"));
-  const badgeEl = document.getElementById("carouselBadge");
+  const badgeEl = document.getElementById("carouselBadgeText");
   const titleEl = document.getElementById("carouselTitle");
   const slideMeta = [
     { title: "Live Control Room", type: "Live Production" },

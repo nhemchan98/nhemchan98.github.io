@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0b1026"/>
+  <radialGradient id="mbms-g" cx="25%" cy="20%" r="65%">
+    <stop offset="0%" stop-color="#086979" stop-opacity="0.45"/>
+    <stop offset="100%" stop-color="#0b1026" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="450" fill="url(#mbms-g)"/>
+  <!-- Dashboard Frame -->
+  <rect x="48" y="40" width="704" height="370" rx="14" fill="#111936" stroke="#eef3f4" stroke-opacity="0.16"/>
+  <rect x="48" y="40" width="704" height="44" rx="14" fill="#162244"/>
+  <circle cx="72" cy="62" r="5" fill="#ff5f56"/><circle cx="90" cy="62" r="5" fill="#ffd43b"/><circle cx="108" cy="62" r="5" fill="#10b981"/>
+  <text x="132" y="66" fill="#eef3f4" font-family="monospace" font-size="11" letter-spacing="1.5">MBMS · BUSINESS MANAGEMENT SYSTEM</text>
+  <!-- KPI Row -->
+  <rect x="70" y="104" width="154" height="72" rx="8" fill="#0b1026" stroke="#38bdf8" stroke-opacity="0.28"/>
+  <text x="84" y="126" fill="#aab3cf" font-family="monospace" font-size="9">ACTIVE ORDERS</text>
+  <text x="84" y="156" fill="#eef3f4" font-family="sans-serif" font-size="24" font-weight="800">1,284</text>
+  <rect x="238" y="104" width="154" height="72" rx="8" fill="#0b1026" stroke="#10b981" stroke-opacity="0.28"/>
+  <text x="252" y="126" fill="#aab3cf" font-family="monospace" font-size="9">INVENTORY</text>
+  <text x="252" y="156" fill="#10b981" font-family="sans-serif" font-size="24" font-weight="800">98.4%</text>
+  <rect x="406" y="104" width="154" height="72" rx="8" fill="#0b1026" stroke="#ffd43b" stroke-opacity="0.32"/>
+  <text x="420" y="126" fill="#aab3cf" font-family="monospace" font-size="9">INVOICES</text>
+  <text x="420" y="156" fill="#ffd43b" font-family="sans-serif" font-size="24" font-weight="800">342</text>
+  <rect x="574" y="104" width="156" height="72" rx="8" fill="#086979"/>
+  <text x="590" y="126" fill="#d3eef2" font-family="monospace" font-size="9">SYSTEM</text>
+  <text x="590" y="156" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="800">ONLINE</text>
+  <!-- Table Rows -->
+  <rect x="70" y="194" width="660" height="196" rx="10" fill="#0b1026" stroke="#eef3f4" stroke-opacity="0.1"/>
+  <text x="90" y="220" fill="#38bdf8" font-family="monospace" font-size="10">RECENT TRANSACTIONS</text>
+  <rect x="90" y="236" width="620" height="32" rx="6" fill="#162244"/>
+  <rect x="106" y="248" width="140" height="8" rx="4" fill="#eef3f4" fill-opacity="0.8"/>
+  <rect x="590" y="244" width="96" height="16" rx="4" fill="#10b981" fill-opacity="0.25"/>
+  <text x="614" y="256" fill="#10b981" font-family="monospace" font-size="9">PAID</text>
+  <rect x="90" y="278" width="620" height="32" rx="6" fill="#111936"/>
+  <rect x="106" y="290" width="180" height="8" rx="4" fill="#eef3f4" fill-opacity="0.7"/>
+  <rect x="590" y="286" width="96" height="16" rx="4" fill="#ffd43b" fill-opacity="0.25"/>
+  <text x="606" y="298" fill="#ffd43b" font-family="monospace" font-size="9">PENDING</text>
+  <rect x="90" y="320" width="620" height="32" rx="6" fill="#162244"/>
+  <rect x="106" y="332" width="160" height="8" rx="4" fill="#eef3f4" fill-opacity="0.75"/>
+  <rect x="590" y="328" width="96" height="16" rx="4" fill="#38bdf8" fill-opacity="0.25"/>
+  <text x="604" y="340" fill="#38bdf8" font-family="monospace" font-size="9">SHIPPED</text>
+</svg>

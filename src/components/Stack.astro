@@ -4,50 +4,45 @@ const skillColumns = [
     eyebrow: "Build",
     title: "Full-Stack Development",
     description:
-      "Building web apps, APIs, and interfaces end to end — from responsive frontends to lightweight backends.",
+      "Building modern web applications, APIs, and scalable backend systems.",
     items: [
       ["TypeScript", "typescript", "#3178C6"],
       ["JavaScript", "javascript", "#F7DF1E"],
-      ["React", "react", "#61DAFB"],
-      ["Vue.js", "vuedotjs", "#4FC08D"],
       ["Astro", "astro", "#BC52EE"],
+      ["React", "react", "#61DAFB"],
       ["Tailwind CSS", "tailwindcss", "#06B6D4"],
-      ["HTML5", "html5", "#E34F26"],
-      ["CSS3", "css", "#1572B6"],
       ["Node.js", "nodedotjs", "#339933"],
-      ["Hono", "hono", "#E36002"],
-      ["Express", "express", "#0b1026"]
+      ["Hono", "hono", "#E36002"]
     ]
   },
   {
     eyebrow: "Intelligence",
-    title: "AI, Bots & Data",
+    title: "AI, Automation & Data",
     description:
-      "Turning prompts, feeds, and structured databases into automated Telegram bots, research tools, and workflows.",
+      "Creating AI-powered tools, intelligent bots, and automated workflows.",
     items: [
       ["Python", "python", "#3776AB"],
       ["Google Gemini", "googlegemini", "#8E75B2"],
       ["Ollama", "ollama", "#0b1026"],
-      ["Telegram", "telegram", "#26A5E4"],
+      ["Telegram Bot", "telegram", "#26A5E4"],
       ["PostgreSQL", "postgresql", "#4169E1"],
       ["SQLite", "sqlite", "#003B57"],
-      ["Supabase", "supabase", "#3FCF8E"]
+      ["Neon", "neon", "#00E599"]
     ]
   },
   {
     eyebrow: "Systems",
     title: "Live Production & Infra",
     description:
-      "Operating multi-camera vMix broadcasts, RTMP streams, containers, and reliable Windows & Linux setups.",
+      "Managing live broadcasts, streaming pipelines, infrastructure, and IT systems.",
     items: [
       ["vMix", "vmix", "#0b1026"],
       ["FFmpeg", "ffmpeg", "#007808"],
       ["RTMP", "broadcast", "#7c3aed"],
       ["Windows", "windows", "#0078D4"],
-      ["Docker", "docker", "#2496ED"],
       ["Linux", "linux", "#FCC624"],
-      ["Git", "git", "#F05032"],
-      ["GitHub", "github", "#0b1026"]
+      ["Docker", "docker", "#2496ED"],
+      ["Git", "git", "#F05032"]
     ]
   }
 ] as const;
@@ -61,7 +56,7 @@ const skillColumns = [
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(32px,4vw,48px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#086979]">03 / Toolkit</p>
+        <p class="sec-sub font-mono text-[#086979]">04 / Toolkit</p>
         <h2 class="cond sec-title mt-3 text-[#0b1026]">Skills &amp; Stack</h2>
       </div>
       <div class="text-left sm:text-right">
@@ -104,6 +99,28 @@ const skillColumns = [
                   ) : icon === "windows" ? (
                     <svg class="h-4 w-4 shrink-0 text-[#0078D4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M2 3.5L10.5 2.3V11H2V3.5ZM11.5 2.1L22 0.7V11H11.5V2.1ZM2 12H10.5V20.7L2 19.5V12ZM11.5 12H22V22.3L11.5 20.9V12Z" />
+                    </svg>
+                  ) : icon === "neon" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                    </svg>
+                  ) : icon === "agents" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#7c3aed]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="8" width="18" height="12" rx="2" />
+                      <path d="M12 2v6" />
+                      <circle cx="12" cy="2" r="1" />
+                      <path d="M8 14h.01M16 14h.01" />
+                    </svg>
+                  ) : icon === "network" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="2" width="6" height="6" rx="1" />
+                      <rect x="2" y="16" width="6" height="6" rx="1" />
+                      <rect x="16" y="16" width="6" height="6" rx="1" />
+                      <path d="M12 8v4M5 16v-4h14v4" />
+                    </svg>
+                  ) : icon === "cloud" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                     </svg>
                   ) : (
                     <img

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0b1026"/>
+  <radialGradient id="w-g" cx="30%" cy="25%" r="65%">
+    <stop offset="0%" stop-color="#086979" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#0b1026" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="450" fill="url(#w-g)"/>
+  <!-- Main Weather Card -->
+  <rect x="52" y="46" width="420" height="358" rx="16" fill="#111936" stroke="#eef3f4" stroke-opacity="0.14"/>
+  <text x="80" y="84" fill="#38bdf8" font-family="monospace" font-size="11" letter-spacing="1.5">PHNOM PENH · LIVE TELEMETRY</text>
+  <text x="80" y="152" fill="#eef3f4" font-family="sans-serif" font-size="64" font-weight="800">31°C</text>
+  <text x="236" y="128" fill="#ffd43b" font-family="monospace" font-size="13" font-weight="700">PARTLY CLOUDY</text>
+  <text x="236" y="148" fill="#aab3cf" font-family="monospace" font-size="11">HUMIDITY 68% · WIND 12KM/H</text>
+  <!-- Sun/Cloud Icon -->
+  <circle cx="404" cy="116" r="22" fill="#ffd43b" fill-opacity="0.9"/>
+  <rect x="366" y="118" width="54" height="26" rx="13" fill="#eef3f4" fill-opacity="0.92"/>
+  <!-- Sparkline Chart -->
+  <rect x="80" y="182" width="364" height="128" rx="10" fill="#0b1026" stroke="#eef3f4" stroke-opacity="0.1"/>
+  <path d="M100 272 C145 258, 175 218, 224 226 C272 234, 310 202, 360 212 C395 218, 415 245, 426 254" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 272 C145 258, 175 218, 224 226 C272 234, 310 202, 360 212 C395 218, 415 245, 426 254 V298 H100 Z" fill="#38bdf8" fill-opacity="0.12"/>
+  <circle cx="224" cy="226" r="5" fill="#ffd43b"/>
+  <circle cx="360" cy="212" r="5" fill="#38bdf8"/>
+  <text x="100" y="294" fill="#aab3cf" font-family="monospace" font-size="10">06:00      12:00      18:00      00:00</text>
+  <!-- Bottom metrics -->
+  <rect x="80" y="330" width="112" height="50" rx="8" fill="#0b1026" stroke="#eef3f4" stroke-opacity="0.1"/>
+  <text x="94" y="350" fill="#aab3cf" font-family="monospace" font-size="9">HONO API</text>
+  <text x="94" y="368" fill="#10b981" font-family="monospace" font-size="12" font-weight="700">200 OK</text>
+  <rect x="206" y="330" width="112" height="50" rx="8" fill="#0b1026" stroke="#eef3f4" stroke-opacity="0.1"/>
+  <text x="220" y="350" fill="#aab3cf" font-family="monospace" font-size="9">SQLITE</text>
+  <text x="220" y="368" fill="#eef3f4" font-family="monospace" font-size="12" font-weight="700">SYNCED</text>
+  <rect x="332" y="330" width="112" height="50" rx="8" fill="#0b1026" stroke="#eef3f4" stroke-opacity="0.1"/>
+  <text x="346" y="350" fill="#aab3cf" font-family="monospace" font-size="9">CRON</text>
+  <text x="346" y="368" fill="#ffd43b" font-family="monospace" font-size="12" font-weight="700">ACTIVE</text>
+  <!-- Right Telegram Alert Card -->
+  <rect x="498" y="80" width="250" height="290" rx="16" fill="#0e1630" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="522" y="114" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">TELEGRAM ALERT</text>
+  <rect x="522" y="134" width="202" height="92" rx="10" fill="#162244"/>
+  <text x="538" y="158" fill="#ffd43b" font-family="monospace" font-size="10">RAIN_FORECAST · 15:00</text>
+  <rect x="538" y="172" width="160" height="8" rx="4" fill="#eef3f4" fill-opacity="0.85"/>
+  <rect x="538" y="188" width="130" height="7" rx="3.5" fill="#aab3cf" fill-opacity="0.6"/>
+  <rect x="538" y="204" width="100" height="7" rx="3.5" fill="#10b981" fill-opacity="0.8"/>
+  <rect x="522" y="242" width="202" height="102" rx="10" fill="#162244"/>
+  <text x="538" y="266" fill="#38bdf8" font-family="monospace" font-size="10">UV_INDEX · MODERATE</text>
+  <rect x="538" y="280" width="150" height="8" rx="4" fill="#eef3f4" fill-opacity="0.8"/>
+  <rect x="538" y="296" width="120" height="7" rx="3.5" fill="#aab3cf" fill-opacity="0.5"/>
+  <rect x="538" y="314" width="84" height="18" rx="4" fill="#086979"/>
+  <text x="550" y="327" fill="#ffffff" font-family="monospace" font-size="9">/forecast</text>
+</svg>
