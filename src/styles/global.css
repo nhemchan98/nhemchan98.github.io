@@ -11,8 +11,8 @@
   --yellow: #ffd43b;
   --accent: #086979;
   --rule: rgba(11, 16, 38, 0.14);
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --body: "Onest", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
   --gutter: clamp(16px, 5vw, 72px);
   --max: 1280px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -48,19 +48,17 @@ body {
   outline-offset: 3px;
 }
 
-/* Expressive Condensed Display Typography */
+/* Clean Modern Editorial Display Typography */
 .cond {
   font-family: var(--display);
-  font-variation-settings: "wdth" 80, "opsz" 96;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
 
 .sec-title {
-  font-size: clamp(48px, 7.5vw, 112px);
+  font-size: clamp(38px, 4.8vw, 68px);
 }
 
 .sec-sub {
@@ -113,13 +111,14 @@ body {
     linear-gradient(var(--c), var(--c)) right bottom / var(--b) 1px no-repeat,
     linear-gradient(var(--c), var(--c)) right bottom / 1px var(--b) no-repeat,
     color-mix(in srgb, var(--paper) 78%, transparent);
-  transition: background-size 0.35s var(--ease), transform 0.25s var(--ease);
+  transition: background-size 0.35s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   position: relative;
 }
 
 .hud:hover {
   --c: var(--accent, var(--teal));
   --b: 22px;
+  transform: translateY(-2px);
 }
 
 .tone-ink .hud:hover {
@@ -222,16 +221,69 @@ body {
   mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, black 15%, transparent 90%);
 }
 
-/* Scroll reveal */
+/* Scroll reveal with subtle blur-to-crisp motion */
 .reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease),
+    filter 0.7s var(--ease);
+}
+
+.reveal-up.reveal-pending {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transform: translateY(22px);
+  filter: blur(4px);
 }
 
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Gentle ambient float for hero aura & portrait */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+@keyframes sparkDraw {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.spark-draw {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: sparkDraw 1.4s var(--ease) 0.35s forwards;
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    transform: translate(-48%, -14px) scale(1.06);
+  }
+}
+
+.orb-drift {
+  animation: orbDrift 12s ease-in-out infinite;
 }
 
 .project-card .project-image {

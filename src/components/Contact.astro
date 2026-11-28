@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up">
       <p class="sec-sub font-mono text-[#ffd43b]">07 / Contact</p>
-      <h2 class="cond mt-4 text-[clamp(64px,10.5vw,152px)] text-[#eef3f4]">
+      <h2 class="cond mt-4 text-[clamp(48px,7vw,104px)] text-[#eef3f4]">
         Let's Work<span class="text-[#ffd43b]">.</span>
       </h2>
       <p class="mt-6 max-w-xl text-base leading-8 text-[#aab3cf]">
@@ -11,45 +11,60 @@
     </div>
 
     <div class="reveal-up mt-12 border-t border-[#eef3f4]/20">
-      <div class="flex flex-col justify-between gap-4 border-b border-[#eef3f4]/20 py-5 sm:flex-row sm:items-center">
+      <!-- 1. Email -->
+      <div class="group flex flex-col justify-between gap-4 border-b border-[#eef3f4]/20 px-2 py-5 transition hover:border-[#ffd43b] hover:bg-[#ffd43b]/[0.03] sm:flex-row sm:items-center">
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">Email</p>
           <a href="mailto:nhem.chan.98@gmail.com" class="mt-1 inline-block font-display text-xl font-bold text-[#eef3f4] transition hover:text-[#ffd43b] sm:text-2xl">
             nhem.chan.98@gmail.com
           </a>
         </div>
-        <div class="flex items-center gap-3">
-          <button id="copyEmailBtn" type="button" data-email="nhem.chan.98@gmail.com" class="cut-btn">
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <button id="copyEmailBtn" type="button" data-email="nhem.chan.98@gmail.com" class="cut-btn justify-center">
             <span id="copyEmailLabel">Copy Email</span>
           </button>
-          <a href="mailto:nhem.chan.98@gmail.com" class="cut-btn">Send Email ↗</a>
+          <a href="mailto:nhem.chan.98@gmail.com" class="cut-btn justify-center">Send Email ↗</a>
         </div>
       </div>
 
+      <!-- 2. Telegram -->
       <a
         href="https://t.me/nhemchan"
         target="_blank"
         rel="noreferrer"
-        class="group flex items-center justify-between border-b border-[#eef3f4]/20 py-5 transition hover:border-[#ffd43b]"
+        class="group flex flex-col justify-between gap-2 border-b border-[#eef3f4]/20 px-2 py-5 transition hover:border-[#ffd43b] hover:bg-[#ffd43b]/[0.03] sm:flex-row sm:items-center"
       >
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">Telegram</p>
           <p class="mt-1 font-display text-xl font-bold text-[#eef3f4] transition group-hover:text-[#ffd43b] sm:text-2xl">@nhemchan</p>
         </div>
-        <span class="font-mono text-lg text-[#aab3cf] transition group-hover:translate-x-1 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
+        <span class="font-mono text-lg text-[#aab3cf] transition duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
       </a>
 
+      <!-- 3. GitHub -->
       <a
         href="https://github.com/nhemchan98"
         target="_blank"
         rel="noreferrer"
-        class="group flex items-center justify-between border-b border-[#eef3f4]/20 py-5 transition hover:border-[#ffd43b]"
+        class="group flex flex-col justify-between gap-2 border-b border-[#eef3f4]/20 px-2 py-5 transition hover:border-[#ffd43b] hover:bg-[#ffd43b]/[0.03] sm:flex-row sm:items-center"
       >
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">GitHub</p>
           <p class="mt-1 font-display text-xl font-bold text-[#eef3f4] transition group-hover:text-[#ffd43b] sm:text-2xl">github.com/nhemchan98</p>
         </div>
-        <span class="font-mono text-lg text-[#aab3cf] transition group-hover:translate-x-1 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
+        <span class="font-mono text-lg text-[#aab3cf] transition duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
+      </a>
+
+      <!-- 4. Portfolio -->
+      <a
+        href="/#top"
+        class="group flex flex-col justify-between gap-2 border-b border-[#eef3f4]/20 px-2 py-5 transition hover:border-[#ffd43b] hover:bg-[#ffd43b]/[0.03] sm:flex-row sm:items-center"
+      >
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">Portfolio</p>
+          <p class="mt-1 font-display text-xl font-bold text-[#eef3f4] transition group-hover:text-[#ffd43b] sm:text-2xl">nhemchan98.github.io</p>
+        </div>
+        <span class="font-mono text-lg text-[#aab3cf] transition duration-200 group-hover:-translate-y-1 group-hover:text-[#ffd43b]" aria-hidden="true">↑</span>
       </a>
     </div>
   </div>

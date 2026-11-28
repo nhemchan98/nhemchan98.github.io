@@ -27,10 +27,15 @@ const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").to
     <meta name="twitter:image" content={new URL(image, "https://nhemchan98.github.io").toString()} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body class="bg-[#eef3f4] text-[#0b1026]">
+    <div
+      id="scrollProgress"
+      class="pointer-events-none fixed left-0 top-0 z-[110] h-[2.5px] w-0 bg-gradient-to-r from-[#086979] via-[#38bdf8] to-[#ffd43b] transition-[width] duration-75"
+      aria-hidden="true"
+    ></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#0b1026] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -38,24 +43,51 @@ const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").to
       Skip to content
     </a>
     <slot />
-    <script>
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const revealEls = document.querySelectorAll(".reveal-up");
-      if (prefersReduced || !("IntersectionObserver" in window)) {
-        revealEls.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
+    <script is:inline>
+      (function () {
+        var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var revealEls = document.querySelectorAll(".reveal-up:not(.is-visible)");
+        if (!prefersReduced && "IntersectionObserver" in window && revealEls.length > 0) {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          var pending = [];
+          revealEls.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top > vh * 0.96) {
+              el.classList.add("reveal-pending");
+              pending.push(el);
+            }
+          });
+
+          if (pending.length > 0) {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.remove("reveal-pending");
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+            );
+            pending.forEach(function (el) {
+              observer.observe(el);
             });
-          },
-          { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
-        );
-        revealEls.forEach((el) => observer.observe(el));
+          }
+        }
+      })();
+    </script>
+    <script>
+      const progressBar = document.getElementById("scrollProgress");
+      if (progressBar) {
+        const updateProgress = () => {
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+          progressBar.style.width = `${pct}%`;
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        updateProgress();
       }
     </script>
   </body>

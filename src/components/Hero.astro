@@ -1,9 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import portraitBaseImg from "../assets/nhem-chan-full.png";
-import portraitAuraImg from "../assets/nhem-chan-aura.png";
+import portraitAltImg from "../assets/nhem-chan-black.png";
 ---
 <section id="top" class="relative isolate flex min-h-[calc(100vh-56px)] items-end overflow-hidden pt-8 lg:pt-12">
+  <!-- Ambient soft studio glow behind portrait -->
+  <div
+    class="orb-drift pointer-events-none absolute left-1/2 top-24 z-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(8,105,121,0.12)_0%,rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl"
+    aria-hidden="true"
+  ></div>
   <!-- Rich topographic contour lines -->
   <svg class="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
     <path d="M-80 120 C160 40, 380 220, 660 130 C940 40, 1180 200, 1520 90" stroke="#0b1026" stroke-opacity="0.065" stroke-width="1" />
@@ -23,7 +28,7 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
       <!-- Left: Condensed Name + Clean Metadata + Show Aura -->
       <div class="reveal-up is-visible flex flex-col justify-between pb-10 lg:h-[640px] lg:pb-12 lg:pt-6">
         <div class="my-auto">
-          <h1 class="cond text-[clamp(64px,8vw,124px)] text-[#0b1026]">
+          <h1 class="cond text-[clamp(48px,5.8vw,84px)] text-[#0b1026]">
             Nhem<br />Chan<span class="text-[#086979]">.</span>
           </h1>
 
@@ -47,7 +52,7 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
                 <path d="M23 7l-7 5 7 5V7z" />
                 <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
               </svg>
-              <span>AI &amp; Live Production</span>
+              <span>AI &amp; Automation · Live Production</span>
             </li>
           </ul>
         </div>
@@ -68,8 +73,8 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
               </svg>
             </span>
             <span>
-              <span id="portraitToggleTitle" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0b1026]">Show Aura</span>
-              <span class="block text-[11px] text-[#4b5575]">Switch portrait</span>
+              <span id="portraitToggleTitle" class="block font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0b1026]">Switch Portrait</span>
+              <span class="block text-[11px] text-[#4b5575]">Change profile photo</span>
             </span>
           </button>
 
@@ -79,7 +84,7 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
 
       <!-- Center: Transparent Cutout Portrait Grounded to Hero Bottom -->
       <div class="reveal-up is-visible mx-auto w-full max-w-[540px] self-end" style="transition-delay: 80ms;">
-        <div class="relative flex h-[480px] items-end justify-center sm:h-[600px] lg:h-[680px]">
+        <div class="float-gentle relative flex h-[480px] items-end justify-center sm:h-[600px] lg:h-[680px]">
           <Image
             id="portraitBase"
             src={portraitBaseImg}
@@ -92,8 +97,8 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
           />
           <Image
             id="portraitAura"
-            src={portraitAuraImg}
-            alt="Nhem Chan chrome studio aura portrait"
+            src={portraitAltImg}
+            alt="Nhem Chan studio portrait in black shirt"
             format="webp"
             quality={90}
             loading="eager"
@@ -111,12 +116,12 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
           <p class="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-[#4b5575]">AI &amp; Live Production</p>
         </div>
 
-        <a href="/projects/tgresearchbot" class="hud p-4">
+        <a href="/projects/tg-research-bot" class="hud p-4">
           <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#086979]">Latest Project</p>
-          <p class="mt-1.5 text-[13px] font-bold uppercase text-[#0b1026]">TGResearchBot</p>
-          <p class="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-[#4b5575]">Python, Gemini, 2026</p>
+          <p class="mt-1.5 text-[13px] font-bold uppercase text-[#0b1026]">TG Research Bot</p>
+          <p class="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-[#4b5575]">Python · Gemini · 2026</p>
           <svg class="mt-3 h-5 w-full text-[#0b1026]" viewBox="0 0 180 24" fill="none" aria-hidden="true">
-            <path d="M2 20 C34 15, 58 4, 92 10 C124 14, 150 15, 178 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path class="spark-draw" d="M2 20 C34 15, 58 4, 92 10 C124 14, 150 15, 178 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
         </a>
 
@@ -129,7 +134,7 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
             </div>
             <div>
               <p class="font-mono text-[9px] uppercase tracking-wider text-[#4b5575]">Tools</p>
-              <p class="cond mt-0.5 text-2xl text-[#0b1026]">21</p>
+              <p class="cond mt-0.5 text-2xl text-[#0b1026]">22</p>
             </div>
             <div>
               <p class="font-mono text-[9px] uppercase tracking-wider text-[#4b5575]">Focus</p>
@@ -162,7 +167,7 @@ import portraitAuraImg from "../assets/nhem-chan-aura.png";
     showingAura = !showingAura;
     toggleBtn.setAttribute("aria-pressed", String(showingAura));
     if (toggleTitle) {
-      toggleTitle.textContent = showingAura ? "Show Photo" : "Show Aura";
+      toggleTitle.textContent = showingAura ? "Reset Portrait" : "Switch Portrait";
     }
     portraitAura?.classList.toggle("opacity-100", showingAura);
     portraitAura?.classList.toggle("opacity-0", !showingAura);

@@ -12,16 +12,116 @@ import droneOperation from "../assets/gallery/drone-operation.jpg";
 import liveProductionTeam from "../assets/gallery/live-production-team.jpg";
 
 const rawGallery = [
-  { img: liveControlRoom, title: "Live Control Room", type: "Live Production", group: "Live Production" },
-  { img: liveEventStage, title: "Event Production", type: "Live Production", group: "Live Production" },
-  { img: cameraSetup, title: "Camera Setup", type: "Camera Work", group: "Camera & Drone" },
-  { img: productionDesk, title: "Production Desk", type: "Technical Setup", group: "Live Production" },
-  { img: developmentWorkspace, title: "Development", type: "Software & IT", group: "Software & Studio" },
-  { img: videoEditing, title: "Video Editing", type: "Post Production", group: "Software & Studio" },
-  { img: landscape, title: "Location & Visuals", type: "Creative Work", group: "Camera & Drone" },
-  { img: studioShoot, title: "Studio Production", type: "Production", group: "Software & Studio" },
-  { img: droneOperation, title: "Aerial Production", type: "Drone / Camera", group: "Camera & Drone" },
-  { img: liveProductionTeam, title: "Production Team", type: "Live Event", group: "Live Production" }
+  {
+    img: liveControlRoom,
+    title: "Live Control Room",
+    type: "Live Production",
+    group: "Live Production",
+    subtitle: "vMix · Multi-Cam · Automation",
+    desc: "Control-room switching and stream monitoring for multi-camera live events.",
+    equipment: "vMix · Capture PC",
+    role: "Broadcast Engineer",
+    workflow: "Multi-Cam · RTMP"
+  },
+  {
+    img: liveEventStage,
+    title: "Event Production",
+    type: "Live Production",
+    group: "Live Production",
+    subtitle: "Stage · Switching · Delivery",
+    desc: "On-site live event coverage coordinating stage feeds, graphics overlays, and real-time stream health checks.",
+    equipment: "Switchers · SDI/HDMI",
+    role: "Technical Director",
+    workflow: "Live Event · RTMP"
+  },
+  {
+    img: cameraSetup,
+    title: "Camera Setup",
+    type: "Camera & Drone",
+    group: "Camera & Drone",
+    subtitle: "Telephoto · Framing · Signal",
+    desc: "Field camera rigging and optical framing calibrated for stage speakers, panel discussions, and live broadcast feeds.",
+    equipment: "Mirrorless · 70-200mm",
+    role: "Camera Operator",
+    workflow: "Capture · Routing"
+  },
+  {
+    img: productionDesk,
+    title: "Production Desk",
+    type: "IT & Infrastructure",
+    group: "IT & Infrastructure",
+    subtitle: "Workstations · Routing · Power",
+    desc: "Technical desk setup integrating encoding workstations, network uplinks, monitoring displays, and power redundancy.",
+    equipment: "Windows · Capture",
+    role: "Systems & IT",
+    workflow: "Infra · Networking"
+  },
+  {
+    img: developmentWorkspace,
+    title: "Software Workspace",
+    type: "Software & Development",
+    group: "Software & Development",
+    subtitle: "TypeScript · Python · AI",
+    desc: "Daily software engineering environment for building web applications, Telegram bots, and AI automation pipelines.",
+    equipment: "Node.js · Python",
+    role: "Software Developer",
+    workflow: "Code · Automation"
+  },
+  {
+    img: videoEditing,
+    title: "Video Editing",
+    type: "Software & Development",
+    group: "Software & Development",
+    subtitle: "Post Production · MP4Box",
+    desc: "Post-production editing, clip segmentation, and FFmpeg/MP4Box media processing for fast content delivery.",
+    equipment: "FFmpeg · MP4Box",
+    role: "Media Tooling",
+    workflow: "Post · Encoding"
+  },
+  {
+    img: landscape,
+    title: "Location & Visuals",
+    type: "Behind the Scenes",
+    group: "Behind the Scenes",
+    subtitle: "Field Scouting · Outdoor",
+    desc: "On-location scouting and outdoor visual capture across Cambodia for event and creative media projects.",
+    equipment: "Field Gear",
+    role: "Field Production",
+    workflow: "Location · Visuals"
+  },
+  {
+    img: studioShoot,
+    title: "Studio Production",
+    type: "Behind the Scenes",
+    group: "Behind the Scenes",
+    subtitle: "Lighting · Framing · Audio",
+    desc: "Controlled studio shoot setup balancing key lighting, multi-angle framing, and clean audio capture.",
+    equipment: "Studio Lights · Mic",
+    role: "Production Setup",
+    workflow: "Studio · Capture"
+  },
+  {
+    img: droneOperation,
+    title: "Aerial Production",
+    type: "Camera & Drone",
+    group: "Camera & Drone",
+    subtitle: "Aerial · Gimbal · Visuals",
+    desc: "Aerial drone operation for establishing shots, venue overviews, and outdoor cinematography.",
+    equipment: "Drone · Gimbal",
+    role: "Drone Operator",
+    workflow: "Aerial · 4K"
+  },
+  {
+    img: liveProductionTeam,
+    title: "Production Team",
+    type: "Behind the Scenes",
+    group: "Behind the Scenes",
+    subtitle: "Crew · Coordination · Live",
+    desc: "Coordinating with camera operators, audio engineers, and technical crew during live event broadcasts.",
+    equipment: "Comms · Multi-Cam",
+    role: "Technical Crew",
+    workflow: "Live Coordination"
+  }
 ];
 
 const gallery = await Promise.all(
@@ -32,18 +132,25 @@ const gallery = await Promise.all(
 );
 
 const featuredSlides = gallery.slice(0, 5);
-const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"] as const;
+const filters = [
+  "All",
+  "Live Production",
+  "Camera & Drone",
+  "Software & Development",
+  "IT & Infrastructure",
+  "Behind the Scenes"
+] as const;
 ---
 <section id="experience" class="tone scroll-mt-24 overflow-hidden py-[clamp(72px,9vw,120px)]">
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(28px,4vw,44px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#086979]">02 / Behind the Work</p>
+        <p class="sec-sub font-mono text-[#086979]">03 / Behind the Work</p>
         <h2 class="cond sec-title mt-3 text-[#0b1026]">Real Setups</h2>
       </div>
       <div class="text-left sm:text-right">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#086979]">Field &amp; Studio</p>
-        <p class="mt-1 text-sm text-[#4b5575]">Live production, cameras &amp; development</p>
+        <p class="mt-1 text-sm text-[#4b5575]">Real equipment, live setups &amp; technical roles</p>
       </div>
     </div>
 
@@ -71,7 +178,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
               class={`carousel-slide absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                 idx === 0 ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
-              loading={idx === 0 ? "eager" : "lazy"}
+              loading="lazy"
             />
           ))}
 
@@ -117,29 +224,26 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#086979]">
           Field &amp; Control Room
         </p>
-        <h3 id="carouselTitle" class="cond mt-2.5 text-[clamp(36px,4.5vw,56px)] text-[#0b1026]">
+        <h3 id="carouselTitle" class="cond mt-2.5 text-[clamp(34px,4.2vw,52px)] text-[#0b1026]">
           {featuredSlides[0].title}
         </h3>
-        <p class="cond mt-1 text-[clamp(20px,2.4vw,28px)] text-[#086979]">
-          vMix · Multi-Cam · Automation
-        </p>
 
-        <p class="mt-4 max-w-[44ch] text-[15px] leading-7 text-[#4b5575]">
-          Hands-on production setups combining multi-camera routing, vMix live switching, RTMP delivery, and custom software tooling built for reliable live events.
+        <p id="carouselDesc" class="mt-4 max-w-[44ch] text-[15px] leading-7 text-[#4b5575]">
+          {featuredSlides[0].desc}
         </p>
 
         <div class="mt-6 grid grid-cols-3 gap-4 border-y border-[#0b1026]/12 py-4">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Focus</p>
-            <p class="mt-1 text-xs font-bold text-[#0b1026]">Live &amp; Software</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Equipment</p>
+            <p id="carouselEquip" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].equipment}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Role</p>
+            <p id="carouselRole" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].role}</p>
           </div>
           <div>
             <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Workflow</p>
-            <p class="mt-1 text-xs font-bold text-[#0b1026]">vMix · RTMP</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Location</p>
-            <p class="mt-1 text-xs font-bold text-[#0b1026]">Cambodia</p>
+            <p id="carouselWorkflow" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].workflow}</p>
           </div>
         </div>
 
@@ -153,8 +257,8 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
           <a href="#galleryGrid" class="cut-btn-solid !border-[#086979] !bg-[#086979] !text-white hover:!bg-[#0b1026] hover:!border-[#0b1026]">
             Browse All Photos ↗
           </a>
-          <a href="#contact" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575] transition hover:text-[#0b1026]">
-            Book a Setup
+          <a href="#production" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575] transition hover:text-[#0b1026]">
+            View Production Details
           </a>
         </div>
       </div>
@@ -189,6 +293,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
           data-src={item.modalSrc}
           data-title={item.title}
           data-type={item.type}
+          data-meta={`${item.role} · ${item.equipment}`}
           data-group={item.group}
         >
           <Image
@@ -210,29 +315,40 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Fullscreen Lightbox Modal with Zoom -->
   <div
     id="galleryModal"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0b1026]/90 p-4 backdrop-blur-md"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0b1026]/92 p-4 backdrop-blur-md"
     role="dialog"
     aria-modal="true"
     aria-labelledby="galleryModalTitle"
   >
-    <button
-      id="galleryClose"
-      type="button"
-      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:right-6 sm:top-6"
-      aria-label="Close image viewer"
-    >
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6l-12 12" />
-      </svg>
-    </button>
+    <div class="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
+      <button
+        id="galleryZoom"
+        type="button"
+        class="inline-flex h-11 items-center gap-1.5 border border-white/25 bg-[#0b1026]/80 px-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b]"
+        aria-label="Toggle zoom"
+        aria-pressed="false"
+      >
+        Zoom
+      </button>
+      <button
+        id="galleryClose"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b]"
+        aria-label="Close image viewer"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
 
     <button
       id="galleryPrev"
       type="button"
-      class="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:left-6"
+      class="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:left-6"
       aria-label="Previous image"
     >
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -243,7 +359,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     <button
       id="galleryNext"
       type="button"
-      class="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:right-6"
+      class="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:right-6"
       aria-label="Next image"
     >
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -252,36 +368,41 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     </button>
 
     <div class="cut-frame max-h-[92vh] w-full max-w-5xl overflow-hidden border border-white/20 bg-[#eef3f4] shadow-2xl">
-      <div class="flex max-h-[76vh] items-center justify-center bg-[#0b1026]">
-        <img id="galleryModalImage" src="" alt="" class="max-h-[76vh] w-full object-contain" />
+      <div class="flex max-h-[76vh] items-center justify-center overflow-auto bg-[#0b1026]">
+        <img
+          id="galleryModalImage"
+          src=""
+          alt=""
+          class="max-h-[76vh] w-full cursor-zoom-in object-contain transition-transform duration-300"
+        />
       </div>
-      <div class="flex items-center justify-between border-t border-[#0b1026]/15 bg-[#eef3f4] px-5 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#0b1026]/15 bg-[#eef3f4] px-5 py-4">
         <div>
           <p id="galleryModalType" class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#086979]"></p>
           <p id="galleryModalTitle" class="mt-1 font-display text-base font-bold text-[#0b1026]"></p>
         </div>
-        <span id="galleryModalCounter" class="font-mono text-xs text-[#4b5575]"></span>
+        <div class="text-right">
+          <p id="galleryModalMeta" class="font-mono text-[11px] text-[#4b5575]"></p>
+          <span id="galleryModalCounter" class="font-mono text-xs font-semibold text-[#0b1026]"></span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<script>
+<script define:vars={{ slideMeta: featuredSlides.map(({ title, type, subtitle, desc, equipment, role, workflow }) => ({ title, type, subtitle, desc, equipment, role, workflow })) }}>
   // Featured Carousel
-  const slides = Array.from(document.querySelectorAll<HTMLImageElement>(".carousel-slide"));
-  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".carousel-dot"));
+  const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+  const dots = Array.from(document.querySelectorAll(".carousel-dot"));
   const badgeEl = document.getElementById("carouselBadgeText");
   const titleEl = document.getElementById("carouselTitle");
-  const slideMeta = [
-    { title: "Live Control Room", type: "Live Production" },
-    { title: "Event Production", type: "Live Production" },
-    { title: "Camera Setup", type: "Camera Work" },
-    { title: "Production Desk", type: "Technical Setup" },
-    { title: "Development", type: "Software & IT" }
-  ];
+  const descEl = document.getElementById("carouselDesc");
+  const equipEl = document.getElementById("carouselEquip");
+  const roleEl = document.getElementById("carouselRole");
+  const workflowEl = document.getElementById("carouselWorkflow");
   let slideIdx = 0;
 
-  const setSlide = (idx: number) => {
+  const setSlide = (idx) => {
     if (slides.length === 0) return;
     slideIdx = (idx + slides.length) % slides.length;
     slides.forEach((img, i) => {
@@ -291,35 +412,57 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     });
     dots.forEach((dot, i) => {
       dot.className = `carousel-dot h-2 rounded-full transition-all ${
-        i === slideIdx ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/45 hover:bg-white/80"
+        i === slideIdx ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/50 hover:bg-white/85"
       }`;
     });
-    if (badgeEl) badgeEl.textContent = slideMeta[slideIdx]?.type || "";
-    if (titleEl) titleEl.textContent = slideMeta[slideIdx]?.title || "";
+    const m = slideMeta[slideIdx];
+    if (m) {
+      if (badgeEl) badgeEl.textContent = m.type;
+      if (titleEl) titleEl.textContent = m.title;
+      if (descEl) descEl.textContent = m.desc;
+      if (equipEl) equipEl.textContent = m.equipment;
+      if (roleEl) roleEl.textContent = m.role;
+      if (workflowEl) workflowEl.textContent = m.workflow;
+    }
   };
 
   document.getElementById("carouselPrev")?.addEventListener("click", () => setSlide(slideIdx - 1));
   document.getElementById("carouselNext")?.addEventListener("click", () => setSlide(slideIdx + 1));
   dots.forEach((dot, i) => dot.addEventListener("click", () => setSlide(i)));
 
-  // Gallery Modal & Filtering
+  // Gallery Modal, Zoom & Filtering
   const modal = document.getElementById("galleryModal");
-  const modalImage = document.getElementById("galleryModalImage") as HTMLImageElement | null;
+  const modalImage = document.getElementById("galleryModalImage");
   const modalTitle = document.getElementById("galleryModalTitle");
   const modalType = document.getElementById("galleryModalType");
+  const modalMeta = document.getElementById("galleryModalMeta");
   const modalCounter = document.getElementById("galleryModalCounter");
   const closeBtn = document.getElementById("galleryClose");
+  const zoomBtn = document.getElementById("galleryZoom");
   const prevBtn = document.getElementById("galleryPrev");
   const nextBtn = document.getElementById("galleryNext");
 
-  const allItems = Array.from(document.querySelectorAll<HTMLButtonElement>(".gallery-item"));
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".gallery-filter-btn");
-  let activeItems: HTMLButtonElement[] = [...allItems];
+  const allItems = Array.from(document.querySelectorAll(".gallery-item"));
+  const filterBtns = document.querySelectorAll(".gallery-filter-btn");
+  let activeItems = [...allItems];
   let currentIndex = 0;
-  let lastTrigger: HTMLElement | null = null;
+  let lastTrigger = null;
+  let zoomed = false;
 
-  const renderSlide = (idx: number) => {
+  const setZoom = (state) => {
+    zoomed = state;
+    zoomBtn?.setAttribute("aria-pressed", String(zoomed));
+    if (zoomBtn) zoomBtn.textContent = zoomed ? "Reset Zoom" : "Zoom";
+    if (modalImage) {
+      modalImage.classList.toggle("scale-150", zoomed);
+      modalImage.classList.toggle("cursor-zoom-out", zoomed);
+      modalImage.classList.toggle("cursor-zoom-in", !zoomed);
+    }
+  };
+
+  const renderSlide = (idx) => {
     if (activeItems.length === 0) return;
+    setZoom(false);
     currentIndex = (idx + activeItems.length) % activeItems.length;
     const item = activeItems[currentIndex];
     if (modalImage) {
@@ -328,10 +471,11 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     }
     if (modalTitle) modalTitle.textContent = item.dataset.title || "";
     if (modalType) modalType.textContent = item.dataset.type || "";
+    if (modalMeta) modalMeta.textContent = item.dataset.meta || "";
     if (modalCounter) modalCounter.textContent = `${currentIndex + 1} / ${activeItems.length}`;
   };
 
-  const openModal = (item: HTMLButtonElement) => {
+  const openModal = (item) => {
     lastTrigger = item;
     activeItems = allItems.filter((el) => !el.classList.contains("hidden"));
     const idx = activeItems.indexOf(item);
@@ -342,6 +486,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
   };
 
   const closeModal = () => {
+    setZoom(false);
     modal?.classList.add("hidden");
     modal?.classList.remove("flex");
     lastTrigger?.focus();
@@ -368,6 +513,8 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     });
   });
 
+  zoomBtn?.addEventListener("click", () => setZoom(!zoomed));
+  modalImage?.addEventListener("click", () => setZoom(!zoomed));
   closeBtn?.addEventListener("click", closeModal);
   prevBtn?.addEventListener("click", () => renderSlide(currentIndex - 1));
   nextBtn?.addEventListener("click", () => renderSlide(currentIndex + 1));

@@ -1,15 +1,17 @@
 ---
+import { Image } from "astro:assets";
 const skillColumns = [
   {
     eyebrow: "Build",
     title: "Full-Stack Development",
     description:
-      "Building modern web applications, APIs, and scalable backend systems.",
+      "Building modern web applications, REST APIs, and scalable backend systems with clean architecture and maintainable code.",
     items: [
+      ["Next.js", "nextdotjs", "#0b1026"],
       ["TypeScript", "typescript", "#3178C6"],
       ["JavaScript", "javascript", "#F7DF1E"],
-      ["Astro", "astro", "#BC52EE"],
       ["React", "react", "#61DAFB"],
+      ["Astro", "astro", "#BC52EE"],
       ["Tailwind CSS", "tailwindcss", "#06B6D4"],
       ["Node.js", "nodedotjs", "#339933"],
       ["Hono", "hono", "#E36002"]
@@ -19,7 +21,7 @@ const skillColumns = [
     eyebrow: "Intelligence",
     title: "AI, Automation & Data",
     description:
-      "Creating AI-powered tools, intelligent bots, and automated workflows.",
+      "Building AI-powered applications, intelligent Telegram bots, research tools, and automated data workflows.",
     items: [
       ["Python", "python", "#3776AB"],
       ["Google Gemini", "googlegemini", "#8E75B2"],
@@ -34,7 +36,7 @@ const skillColumns = [
     eyebrow: "Systems",
     title: "Live Production & Infra",
     description:
-      "Managing live broadcasts, streaming pipelines, infrastructure, and IT systems.",
+      "Building reliable live production and streaming workflows, managing multi-camera broadcasts, encoding pipelines, and IT infrastructure.",
     items: [
       ["vMix", "vmix", "#0b1026"],
       ["FFmpeg", "ffmpeg", "#007808"],
@@ -56,7 +58,7 @@ const skillColumns = [
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(32px,4vw,48px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#086979]">04 / Toolkit</p>
+        <p class="sec-sub font-mono text-[#086979]">02 / Toolkit</p>
         <h2 class="cond sec-title mt-3 text-[#0b1026]">Skills &amp; Stack</h2>
       </div>
       <div class="text-left sm:text-right">
@@ -67,7 +69,7 @@ const skillColumns = [
 
     <div class="grid gap-6 lg:grid-cols-3">
       {skillColumns.map((col, idx) => (
-        <div class="hud reveal-up flex flex-col p-6 sm:p-7" style={`transition-delay: ${idx * 60}ms;`}>
+        <div class="hud reveal-up flex h-full flex-col p-6 sm:p-7" style={`transition-delay: ${idx * 60}ms;`}>
           <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#086979]">
             {col.eyebrow}
           </p>
@@ -123,9 +125,11 @@ const skillColumns = [
                       <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                     </svg>
                   ) : (
-                    <img
+                    <Image
                       src={`https://cdn.simpleicons.org/${icon}/${hex}`}
                       alt=""
+                      width={16}
+                      height={16}
                       class="h-4 w-4 shrink-0"
                       loading="lazy"
                     />

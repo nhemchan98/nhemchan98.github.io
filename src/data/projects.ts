@@ -26,7 +26,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     number: "01",
-    title: "TGResearchBot",
+    title: "TG Research Bot",
     category: "AI & Bots",
     year: "2026",
     role: "AI & Automation",
