@@ -1,83 +1,48 @@
-<section id="about" class="scroll-mt-28 py-24 sm:py-28">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="reveal-up mb-12 max-w-2xl">
-      <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">01 / About</p>
-      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-        A mix of code, systems &amp; real-world problem solving.
-      </h2>
+<section id="about" class="tone tone-ink scroll-mt-24 overflow-hidden py-[clamp(72px,9vw,120px)]">
+  <svg class="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <path d="M-120 180 C180 90, 420 290, 740 170 C1020 65, 1260 220, 1560 130" stroke="#eef3f4" stroke-opacity="0.06" stroke-width="1" />
+    <path d="M-120 420 C240 330, 510 530, 860 410 C1140 310, 1360 460, 1560 380" stroke="#eef3f4" stroke-opacity="0.055" stroke-width="1" />
+    <ellipse cx="1140" cy="240" rx="220" ry="130" stroke="#eef3f4" stroke-opacity="0.05" stroke-width="1" />
+  </svg>
+
+  <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
+    <div class="reveal-up mb-[clamp(32px,4vw,52px)] flex flex-col justify-between gap-6 border-b border-[#eef3f4]/15 pb-6 sm:flex-row sm:items-end">
+      <h2 class="cond sec-title text-[#eef3f4]">About</h2>
+      <div class="text-left sm:text-right">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">01 / Who I Am</p>
+        <p class="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-[#aab3cf]">Cambodia · Code &amp; Broadcast</p>
+      </div>
     </div>
 
-    <div class="grid gap-5 lg:grid-cols-[1.05fr_.95fr]">
-      <article class="surface-card reveal-up flex flex-col justify-between rounded-3xl p-7 md:p-9">
-        <div>
-          <p class="text-base leading-8 text-slate-300">
-            I'm Nhem Chan. My work sits at the intersection of software development, AI automation, IT support, and live production.
-          </p>
-          <p class="mt-5 text-base leading-8 text-slate-400">
-            I started with hands-on troubleshooting and became interested in building my own tools and systems. Whether it's a web app, an automated Telegram research bot, or a multi-camera broadcast setup, I focus on practical solutions that make work faster and more reliable.
-          </p>
+    <div class="grid items-start gap-[clamp(32px,5vw,80px)] lg:grid-cols-[1.08fr_1fr]">
+      <div class="reveal-up space-y-5">
+        <p class="max-w-[34em] text-[20px] leading-[1.55] text-[#eef3f4]">
+          I'm Nhem Chan, a Computer Science student at the Royal University of Phnom Penh (RUPP). My work sits at the intersection of software development, AI automation, IT support, and live production.
+        </p>
+        <p class="max-w-[36em] text-[17px] leading-[1.65] text-[#aab3cf]">
+          I started with hands-on troubleshooting and became interested in building my own tools and systems. Whether it's a web app, an automated Telegram research bot, or a multi-camera broadcast setup, I focus on practical solutions that make work faster and more reliable.
+        </p>
+      </div>
+
+      <div class="grid gap-3.5 sm:grid-cols-2">
+        <div class="hud reveal-up p-5">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">Software</p>
+          <p class="mt-2 text-sm font-medium leading-6 text-[#eef3f4]">Web apps, APIs, bots, and practical desktop utilities.</p>
         </div>
 
-        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-white/[0.07] pt-6">
-          <div>
-            <p class="font-display text-2xl font-bold text-white">6+</p>
-            <p class="mt-1 text-xs text-slate-500">Featured builds</p>
-          </div>
-          <div>
-            <p class="font-display text-2xl font-bold text-white">4</p>
-            <p class="mt-1 text-xs text-slate-500">Core disciplines</p>
-          </div>
-          <div>
-            <p class="font-display text-2xl font-bold text-emerald-400">Live</p>
-            <p class="mt-1 text-xs text-slate-500">Production tested</p>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid gap-4 sm:grid-cols-2">
-        <div class="surface-card surface-card-hover reveal-up rounded-3xl p-6">
-          <div class="grid h-11 w-11 place-items-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-            </svg>
-          </div>
-          <h3 class="mt-5 font-display text-lg font-semibold text-white">Software</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-400">Web apps, APIs, bots, and practical desktop utilities.</p>
+        <div class="hud reveal-up p-5" style="transition-delay: 60ms;">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">AI &amp; Automation</p>
+          <p class="mt-2 text-sm font-medium leading-6 text-[#eef3f4]">LLMs, research workflows, and automated notifications.</p>
         </div>
 
-        <div class="surface-card surface-card-hover reveal-up rounded-3xl p-6" style="transition-delay: 60ms;">
-          <div class="grid h-11 w-11 place-items-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </div>
-          <h3 class="mt-5 font-display text-lg font-semibold text-white">AI &amp; Automation</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-400">LLMs, research workflows, and automated notifications.</p>
+        <div class="hud reveal-up p-5" style="transition-delay: 120ms;">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">Live Production</p>
+          <p class="mt-2 text-sm font-medium leading-6 text-[#eef3f4]">vMix, RTMP, multi-camera setups, and live streaming.</p>
         </div>
 
-        <div class="surface-card surface-card-hover reveal-up rounded-3xl p-6" style="transition-delay: 120ms;">
-          <div class="grid h-11 w-11 place-items-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M23 7l-7 5 7 5V7z" />
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-            </svg>
-          </div>
-          <h3 class="mt-5 font-display text-lg font-semibold text-white">Live Production</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-400">vMix, RTMP, multi-camera setups, and live streaming.</p>
-        </div>
-
-        <div class="surface-card surface-card-hover reveal-up rounded-3xl p-6" style="transition-delay: 180ms;">
-          <div class="grid h-11 w-11 place-items-center rounded-2xl border border-indigo-400/20 bg-indigo-400/10 text-indigo-300">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
-            </svg>
-          </div>
-          <h3 class="mt-5 font-display text-lg font-semibold text-white">IT Systems</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-400">Windows, hardware, networking, and fast support.</p>
+        <div class="hud reveal-up p-5" style="transition-delay: 180ms;">
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">IT Systems</p>
+          <p class="mt-2 text-sm font-medium leading-6 text-[#eef3f4]">Windows, hardware, networking, and fast support.</p>
         </div>
       </div>
     </div>

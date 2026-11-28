@@ -1,40 +1,29 @@
-<section class="py-24 sm:py-28">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="grid gap-5 lg:grid-cols-[.82fr_1.18fr]">
-      <div class="surface-card reveal-up flex flex-col justify-between rounded-3xl p-7 md:p-9">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">05 / Open source</p>
-          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Open source &amp; experiments.
-          </h2>
-          <p class="mt-4 text-sm leading-7 text-slate-400">
-            A live snapshot of public repositories fetched directly from GitHub's public API.
-          </p>
-        </div>
-        <div class="mt-7">
-          <a
-            href="https://github.com/nhemchan98?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
-          >
-            View GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+<section class="tone py-[clamp(72px,9vw,120px)]">
+  <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
+    <div class="reveal-up mb-[clamp(32px,4vw,48px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="sec-sub font-mono text-[#0a7a8c]">05 / Open Source</p>
+        <h2 class="cond sec-title mt-3 text-[#0b1026]">GitHub Activity</h2>
       </div>
+      <a
+        href="https://github.com/nhemchan98?tab=repositories"
+        target="_blank"
+        rel="noreferrer"
+        class="cut-btn"
+      >
+        View GitHub ↗
+      </a>
+    </div>
 
-      <div class="surface-card reveal-up rounded-3xl p-5 md:p-6">
-        <div id="githubRepos" class="grid gap-3 sm:grid-cols-2">
-          {[1, 2, 3, 4].map(() => (
-            <div class="animate-pulse rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-              <div class="h-4 w-2/3 rounded bg-white/10"></div>
-              <div class="mt-3 h-3 w-full rounded bg-white/[0.06]"></div>
-              <div class="mt-1.5 h-3 w-4/5 rounded bg-white/[0.06]"></div>
-              <div class="mt-5 h-3 w-1/3 rounded bg-white/[0.05]"></div>
-            </div>
-          ))}
+    <div id="githubRepos" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[1, 2, 3, 4].map(() => (
+        <div class="hud animate-pulse p-5">
+          <div class="h-4 w-2/3 bg-[#0b1026]/10"></div>
+          <div class="mt-3 h-3 w-full bg-[#0b1026]/10"></div>
+          <div class="mt-1.5 h-3 w-4/5 bg-[#0b1026]/10"></div>
+          <div class="mt-5 h-3 w-1/3 bg-[#0b1026]/10"></div>
         </div>
-      </div>
+      ))}
     </div>
   </div>
 </section>
@@ -43,12 +32,17 @@
   const box = document.getElementById("githubRepos");
   const langColors: Record<string, string> = {
     TypeScript: "#3178c6",
-    JavaScript: "#f1e05a",
+    JavaScript: "#d97706",
     Python: "#3572A5",
-    Astro: "#ff5a03",
+    Astro: "#ea580c",
     HTML: "#e34c26",
     CSS: "#563d7c",
-    Shell: "#89e051"
+    Shell: "#16a34a"
+  };
+
+  const fallbackDesc: Record<string, string> = {
+    "nhemchan98.github.io": "Personal portfolio website built with Astro & Tailwind CSS.",
+    "nhemchan98": "GitHub profile README and developer overview."
   };
 
   if (box) {
@@ -61,18 +55,19 @@
         box.innerHTML = repos
           .map((repo) => {
             const lang = repo.language || "Project";
-            const dotColor = langColors[lang] || "#94a3b8";
+            const dotColor = langColors[lang] || "#4b5575";
+            const desc = repo.description || fallbackDesc[repo.name] || "Public software & automation repository.";
             return `
               <a href="${repo.html_url}" target="_blank" rel="noreferrer"
-                 class="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#07090d]/60 p-5 transition hover:-translate-y-0.5 hover:border-sky-400/35 hover:bg-white/[0.03]">
+                 class="hud group flex flex-col justify-between p-5">
                 <div>
                   <div class="flex items-center justify-between gap-3">
-                    <h3 class="truncate font-display text-base font-semibold text-white group-hover:text-sky-300">${repo.name}</h3>
-                    <span class="text-xs text-slate-500 transition group-hover:text-sky-300" aria-hidden="true">↗</span>
+                    <h3 class="truncate font-display text-base font-bold text-[#0b1026] group-hover:text-[#0a7a8c]">${repo.name}</h3>
+                    <span class="font-mono text-xs text-[#4b5575] group-hover:text-[#0a7a8c]" aria-hidden="true">↗</span>
                   </div>
-                  <p class="mt-2 line-clamp-2 text-xs leading-5 text-slate-400">${repo.description ?? "No description provided yet."}</p>
+                  <p class="mt-2 line-clamp-2 text-xs leading-5 text-[#4b5575]">${desc}</p>
                 </div>
-                <div class="mt-4 flex items-center justify-between border-t border-white/[0.05] pt-3 font-mono text-[11px] text-slate-500">
+                <div class="mt-5 flex items-center justify-between border-t border-[#0b1026]/10 pt-3 font-mono text-[11px] text-[#4b5575]">
                   <span class="inline-flex items-center gap-1.5">
                     <span class="h-2 w-2 rounded-full" style="background:${dotColor}" aria-hidden="true"></span>
                     ${lang}
@@ -86,9 +81,9 @@
       })
       .catch(() => {
         box.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-white/[0.07] bg-[#07090d]/60 p-6 text-sm text-slate-400">
+          <div class="hud col-span-full p-6 text-sm text-[#4b5575]">
             GitHub repository data is temporarily unavailable.
-            <a class="ml-1 font-semibold text-sky-400 hover:underline" href="https://github.com/nhemchan98?tab=repositories" target="_blank" rel="noreferrer">
+            <a class="ml-1 font-semibold text-[#0a7a8c] underline" href="https://github.com/nhemchan98?tab=repositories" target="_blank" rel="noreferrer">
               Open repositories on GitHub ↗
             </a>
           </div>`;

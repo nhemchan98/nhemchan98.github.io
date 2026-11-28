@@ -1,0 +1,32 @@
+---
+interface Props {
+  showWordmark?: boolean;
+  size?: "sm" | "md";
+}
+
+const { showWordmark = true, size = "md" } = Astro.props;
+const dim = size === "sm" ? "h-7 w-7" : "h-9 w-9";
+---
+<span class="inline-flex items-center gap-2.5">
+  <svg
+    class={`${dim} shrink-0 transition-transform duration-300 group-hover:scale-105`}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="64" height="64" rx="16" fill="#0b1026" />
+    <path d="M12 44V20h5l9 14V20h5v24h-5l-9-14v14H12Z" fill="#eef3f4" />
+    <path
+      d="M50 25.5C48.8 22.8 46.2 21.8 43.5 21.8C39.5 21.8 37.5 24.5 37.5 29V35C37.5 39.5 39.5 42.2 43.5 42.2C46.2 42.2 48.8 41.2 50 38.5"
+      stroke="#38bdf8"
+      stroke-width="4.8"
+      stroke-linecap="round"
+    />
+    <circle cx="51" cy="13" r="3.2" fill="#10b981" />
+  </svg>
+  {showWordmark && (
+    <span class="font-display text-lg font-bold tracking-tight text-[#0b1026]">
+      NHEM<span class="text-[#086979]">.</span>
+    </span>
+  )}
+</span>

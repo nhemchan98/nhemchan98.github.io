@@ -12,33 +12,141 @@ const gallery = [
   { src: "/gallery/live-production-team.jpg", title: "Production Team", type: "Live Event", group: "Live Production" }
 ];
 
+const featuredSlides = gallery.slice(0, 5);
 const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"] as const;
 ---
-<section id="experience" class="scroll-mt-28 border-y border-white/[0.06] bg-white/[0.012] py-24 sm:py-28">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="reveal-up flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-      <div class="max-w-2xl">
-        <p class="font-mono text-xs uppercase tracking-[0.25em] text-amber-300">06 / Behind the work</p>
-        <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
-          Real work. Real setups.
-        </h2>
-        <p class="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
-          Moments from live production control rooms, multi-camera setups, drone operations, software development, and field work.
-        </p>
+<section id="experience" class="tone scroll-mt-24 overflow-hidden py-[clamp(72px,9vw,120px)]">
+  <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
+    <div class="reveal-up mb-[clamp(28px,4vw,44px)] flex flex-col justify-between gap-6 border-b border-[#0b1026]/15 pb-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="sec-sub font-mono text-[#086979]">06 / Behind the Work</p>
+        <h2 class="cond sec-title mt-3 text-[#0b1026]">Real Setups</h2>
+      </div>
+      <div class="text-left sm:text-right">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#086979]">Field &amp; Studio</p>
+        <p class="mt-1 text-sm text-[#4b5575]">Live production, cameras &amp; development</p>
       </div>
     </div>
 
-    <div class="reveal-up mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery">
+    <!-- Featured 2-Column HUD Showcase Carousel -->
+    <div class="hud reveal-up mb-12 grid items-center gap-6 p-4 sm:p-6 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
+      <div class="relative">
+        <div class="cut-frame relative aspect-[4/3] overflow-hidden bg-[#0b1026]">
+          {featuredSlides.map((slide, idx) => (
+            <img
+              src={slide.src}
+              alt={slide.title}
+              data-carousel-slide={idx}
+              class={`carousel-slide absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                idx === 0 ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+              loading={idx === 0 ? "eager" : "lazy"}
+            />
+          ))}
+
+          <!-- Yellow Ribbon Tag -->
+          <span
+            id="carouselBadge"
+            class="absolute right-3.5 top-3.5 z-10 bg-[#ffd43b] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b1026] shadow-sm"
+          >
+            {featuredSlides[0].type}
+          </span>
+
+          <!-- Carousel Controls -->
+          <div class="absolute inset-x-3 bottom-3 z-10 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 rounded-full bg-[#0b1026]/75 px-3 py-1.5 backdrop-blur-sm">
+              {featuredSlides.map((_, idx) => (
+                <button
+                  type="button"
+                  data-carousel-dot={idx}
+                  aria-label={`Show slide ${idx + 1}`}
+                  class={`carousel-dot h-2 rounded-full transition-all ${
+                    idx === 0 ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/45 hover:bg-white/80"
+                  }`}
+                ></button>
+              ))}
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                id="carouselPrev"
+                type="button"
+                aria-label="Previous featured setup"
+                class="grid h-8 w-8 place-items-center bg-[#0b1026]/80 text-white transition hover:bg-[#086979]"
+              >
+                ←
+              </button>
+              <button
+                id="carouselNext"
+                type="button"
+                aria-label="Next featured setup"
+                class="grid h-8 w-8 place-items-center bg-[#0b1026]/80 text-white transition hover:bg-[#086979]"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-2">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#086979]">
+          Field &amp; Control Room
+        </p>
+        <h3 id="carouselTitle" class="cond mt-2.5 text-[clamp(36px,4.5vw,56px)] text-[#0b1026]">
+          {featuredSlides[0].title}
+        </h3>
+        <p class="cond mt-1 text-[clamp(20px,2.4vw,28px)] text-[#086979]">
+          vMix · Multi-Cam · Automation
+        </p>
+
+        <p class="mt-4 max-w-[44ch] text-[15px] leading-7 text-[#4b5575]">
+          Hands-on production setups combining multi-camera routing, vMix live switching, RTMP delivery, and custom software tooling built for reliable live events.
+        </p>
+
+        <div class="mt-6 grid grid-cols-3 gap-4 border-y border-[#0b1026]/12 py-4">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Focus</p>
+            <p class="mt-1 text-xs font-bold text-[#0b1026]">Live &amp; Software</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Workflow</p>
+            <p class="mt-1 text-xs font-bold text-[#0b1026]">vMix · RTMP</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Location</p>
+            <p class="mt-1 text-xs font-bold text-[#0b1026]">Cambodia</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Live Streaming</span>
+          <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Camera Work</span>
+          <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Automation</span>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <a href="#galleryGrid" class="cut-btn-solid !border-[#086979] !bg-[#086979] !text-white hover:!bg-[#0b1026] hover:!border-[#0b1026]">
+            Browse All Photos ↗
+          </a>
+          <a href="#contact" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575] transition hover:text-[#0b1026]">
+            Book a Setup
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-up mb-8 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter gallery">
       {filters.map((filter, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? "true" : "false"}
           data-gallery-filter={filter}
-          class={`gallery-filter-btn rounded-xl border px-4 py-2 text-xs font-semibold transition ${
+          class={`gallery-filter-btn cut-btn ${
             idx === 0
-              ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
-              : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
+              ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]"
+              : ""
           }`}
         >
           {filter}
@@ -46,11 +154,11 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
       ))}
     </div>
 
-    <div id="galleryGrid" class="mt-10 grid auto-rows-[210px] grid-cols-2 gap-3.5 sm:grid-cols-3 sm:auto-rows-[235px] lg:grid-cols-4">
+    <div id="galleryGrid" class="grid auto-rows-[210px] grid-cols-2 gap-4 sm:grid-cols-3 sm:auto-rows-[235px] lg:grid-cols-4">
       {gallery.map((item, index) => (
         <button
           type="button"
-          class={`gallery-item group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b101a] text-left transition hover:border-sky-400/40 ${
+          class={`gallery-item cut-frame burn group relative overflow-hidden border border-[#0b1026]/15 bg-[#0b1026] text-left transition hover:border-[#086979] ${
             index === 0 || index === 4 ? "col-span-2 row-span-2" : ""
           }`}
           data-index={index}
@@ -58,7 +166,6 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
           data-title={item.title}
           data-type={item.type}
           data-group={item.group}
-          aria-label={`Open ${item.title} (${item.type})`}
         >
           <img
             src={item.src}
@@ -66,10 +173,10 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
             loading="lazy"
             class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#07090d]/90 via-[#07090d]/15 to-transparent opacity-85 transition group-hover:opacity-95"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b1026]/90 via-[#0b1026]/15 to-transparent opacity-85 transition group-hover:opacity-95"></div>
           <div class="absolute inset-x-0 bottom-0 p-4">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">{item.type}</p>
-            <h3 class="mt-1 font-display text-sm font-semibold text-white sm:text-base">{item.title}</h3>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ffd43b]">{item.type}</p>
+            <h3 class="mt-1 font-display text-sm font-bold text-white sm:text-base">{item.title}</h3>
           </div>
         </button>
       ))}
@@ -79,7 +186,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
   <!-- Lightbox Modal -->
   <div
     id="galleryModal"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0b1026]/90 p-4 backdrop-blur-md"
     role="dialog"
     aria-modal="true"
     aria-labelledby="galleryModalTitle"
@@ -87,7 +194,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     <button
       id="galleryClose"
       type="button"
-      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:right-6 sm:top-6"
+      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:right-6 sm:top-6"
       aria-label="Close image viewer"
     >
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -98,7 +205,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     <button
       id="galleryPrev"
       type="button"
-      class="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:left-6"
+      class="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:left-6"
       aria-label="Previous image"
     >
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -109,7 +216,7 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
     <button
       id="galleryNext"
       type="button"
-      class="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition hover:border-white/35 hover:bg-black/80 sm:right-6"
+      class="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/25 bg-[#0b1026]/80 text-white transition hover:border-[#ffd43b] hover:text-[#ffd43b] sm:right-6"
       aria-label="Next image"
     >
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -117,22 +224,58 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
       </svg>
     </button>
 
-    <div class="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#07090d] shadow-2xl">
-      <div class="flex max-h-[76vh] items-center justify-center bg-black/40">
+    <div class="cut-frame max-h-[92vh] w-full max-w-5xl overflow-hidden border border-white/20 bg-[#eef3f4] shadow-2xl">
+      <div class="flex max-h-[76vh] items-center justify-center bg-[#0b1026]">
         <img id="galleryModalImage" src="" alt="" class="max-h-[76vh] w-full object-contain" />
       </div>
-      <div class="flex items-center justify-between border-t border-white/10 px-5 py-4">
+      <div class="flex items-center justify-between border-t border-[#0b1026]/15 bg-[#eef3f4] px-5 py-4">
         <div>
-          <p id="galleryModalType" class="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300"></p>
-          <p id="galleryModalTitle" class="mt-1 font-display text-base font-semibold text-white"></p>
+          <p id="galleryModalType" class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#086979]"></p>
+          <p id="galleryModalTitle" class="mt-1 font-display text-base font-bold text-[#0b1026]"></p>
         </div>
-        <span id="galleryModalCounter" class="font-mono text-xs text-slate-500"></span>
+        <span id="galleryModalCounter" class="font-mono text-xs text-[#4b5575]"></span>
       </div>
     </div>
   </div>
 </section>
 
 <script>
+  // Featured Carousel
+  const slides = Array.from(document.querySelectorAll<HTMLImageElement>(".carousel-slide"));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".carousel-dot"));
+  const badgeEl = document.getElementById("carouselBadge");
+  const titleEl = document.getElementById("carouselTitle");
+  const slideMeta = [
+    { title: "Live Control Room", type: "Live Production" },
+    { title: "Event Production", type: "Live Production" },
+    { title: "Camera Setup", type: "Camera Work" },
+    { title: "Production Desk", type: "Technical Setup" },
+    { title: "Development", type: "Software & IT" }
+  ];
+  let slideIdx = 0;
+
+  const setSlide = (idx: number) => {
+    if (slides.length === 0) return;
+    slideIdx = (idx + slides.length) % slides.length;
+    slides.forEach((img, i) => {
+      img.classList.toggle("opacity-100", i === slideIdx);
+      img.classList.toggle("opacity-0", i !== slideIdx);
+      img.classList.toggle("pointer-events-none", i !== slideIdx);
+    });
+    dots.forEach((dot, i) => {
+      dot.className = `carousel-dot h-2 rounded-full transition-all ${
+        i === slideIdx ? "w-5 bg-[#ffd43b]" : "w-2 bg-white/45 hover:bg-white/80"
+      }`;
+    });
+    if (badgeEl) badgeEl.textContent = slideMeta[slideIdx]?.type || "";
+    if (titleEl) titleEl.textContent = slideMeta[slideIdx]?.title || "";
+  };
+
+  document.getElementById("carouselPrev")?.addEventListener("click", () => setSlide(slideIdx - 1));
+  document.getElementById("carouselNext")?.addEventListener("click", () => setSlide(slideIdx + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => setSlide(i)));
+
+  // Gallery Modal & Filtering
   const modal = document.getElementById("galleryModal");
   const modalImage = document.getElementById("galleryModalImage") as HTMLImageElement | null;
   const modalTitle = document.getElementById("galleryModalTitle");
@@ -187,10 +330,8 @@ const filters = ["All", "Live Production", "Camera & Drone", "Software & Studio"
       filterBtns.forEach((b) => {
         const isActive = b === btn;
         b.setAttribute("aria-selected", String(isActive));
-        b.className = `gallery-filter-btn rounded-xl border px-4 py-2 text-xs font-semibold transition ${
-          isActive
-            ? "border-amber-400/50 bg-amber-400/15 text-amber-200"
-            : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20 hover:text-white"
+        b.className = `gallery-filter-btn cut-btn ${
+          isActive ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]" : ""
         }`;
       });
       allItems.forEach((item) => {

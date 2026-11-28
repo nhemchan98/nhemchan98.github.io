@@ -1,52 +1,56 @@
-<section id="contact" class="scroll-mt-28 py-24 sm:py-28">
-  <div class="mx-auto max-w-4xl px-4">
-    <div class="surface-card reveal-up relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-14">
-      <div class="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-sky-500/15 blur-3xl" aria-hidden="true"></div>
-
-      <p class="font-mono text-xs uppercase tracking-[0.25em] text-sky-400">07 / Contact</p>
-      <h2 class="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
-        Let's build something useful.
+<section id="contact" class="tone tone-ink scroll-mt-24 pt-[clamp(80px,10vw,130px)] pb-16">
+  <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
+    <div class="reveal-up">
+      <p class="sec-sub font-mono text-[#ffd43b]">07 / Contact</p>
+      <h2 class="cond mt-4 text-[clamp(64px,10.5vw,152px)] text-[#eef3f4]">
+        Let's Work<span class="text-[#ffd43b]">.</span>
       </h2>
-      <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-slate-400">
-        Have an idea, software project, automation workflow, or live production challenge? Feel free to reach out.
+      <p class="mt-6 max-w-xl text-base leading-8 text-[#aab3cf]">
+        Have an idea, software project, automation workflow, or live production challenge? Reach out directly.
       </p>
+    </div>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href="mailto:nhem.chan.98@gmail.com"
-          class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:bg-sky-100"
-        >
-          Email me
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <button
-          id="copyEmailBtn"
-          type="button"
-          data-email="nhem.chan.98@gmail.com"
-          class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 font-mono text-xs font-medium text-slate-300 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
-        >
-          <span id="copyEmailLabel">nhem.chan.98@gmail.com</span>
-        </button>
-
-        <a
-          href="https://t.me/nhemchan"
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
-        >
-          Telegram <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href="https://github.com/nhemchan98"
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white"
-        >
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
+    <div class="reveal-up mt-12 border-t border-[#eef3f4]/20">
+      <div class="flex flex-col justify-between gap-4 border-b border-[#eef3f4]/20 py-5 sm:flex-row sm:items-center">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">Email</p>
+          <a href="mailto:nhem.chan.98@gmail.com" class="mt-1 inline-block font-display text-xl font-bold text-[#eef3f4] transition hover:text-[#ffd43b] sm:text-2xl">
+            nhem.chan.98@gmail.com
+          </a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="copyEmailBtn" type="button" data-email="nhem.chan.98@gmail.com" class="cut-btn">
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+          <a href="mailto:nhem.chan.98@gmail.com" class="cut-btn">Send Email ↗</a>
+        </div>
       </div>
+
+      <a
+        href="https://t.me/nhemchan"
+        target="_blank"
+        rel="noreferrer"
+        class="group flex items-center justify-between border-b border-[#eef3f4]/20 py-5 transition hover:border-[#ffd43b]"
+      >
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">Telegram</p>
+          <p class="mt-1 font-display text-xl font-bold text-[#eef3f4] transition group-hover:text-[#ffd43b] sm:text-2xl">@nhemchan</p>
+        </div>
+        <span class="font-mono text-lg text-[#aab3cf] transition group-hover:translate-x-1 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        href="https://github.com/nhemchan98"
+        target="_blank"
+        rel="noreferrer"
+        class="group flex items-center justify-between border-b border-[#eef3f4]/20 py-5 transition hover:border-[#ffd43b]"
+      >
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#aab3cf]">GitHub</p>
+          <p class="mt-1 font-display text-xl font-bold text-[#eef3f4] transition group-hover:text-[#ffd43b] sm:text-2xl">github.com/nhemchan98</p>
+        </div>
+        <span class="font-mono text-lg text-[#aab3cf] transition group-hover:translate-x-1 group-hover:text-[#ffd43b]" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -60,9 +64,9 @@
     try {
       await navigator.clipboard.writeText(email);
       if (copyLabel) {
-        copyLabel.textContent = "Copied to clipboard!";
+        copyLabel.textContent = "Copied!";
         setTimeout(() => {
-          copyLabel.textContent = email;
+          copyLabel.textContent = "Copy Email";
         }, 2000);
       }
     } catch {

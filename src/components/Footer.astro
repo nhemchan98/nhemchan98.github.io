@@ -1,17 +1,19 @@
-<footer class="border-t border-white/[0.06] py-10">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row">
+---
+import Logo from "./Logo.astro";
+---
+<footer class="tone tone-ink border-t border-[#eef3f4]/15 py-10">
+  <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-[clamp(16px,5vw,72px)] text-xs text-[#aab3cf] sm:flex-row">
     <div class="flex items-center gap-3">
-      <span class="font-display font-semibold text-slate-300">NHEM<span class="text-sky-400">.</span></span>
+      <a href="/#top" class="group rounded-lg bg-[#eef3f4] px-2.5 py-1" aria-label="Nhem Chan Home">
+        <Logo size="sm" />
+      </a>
       <span aria-hidden="true">·</span>
       <span>© 2026 Nhem Chan. Built with Astro.</span>
     </div>
 
-    <span class="font-mono tracking-wider text-slate-500">BUILD · LEARN · FIX · AUTOMATE</span>
+    <span class="font-mono tracking-wider text-[#aab3cf]">BUILD · LEARN · FIX · AUTOMATE</span>
 
-    <a
-      href="#top"
-      class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-slate-400 transition hover:border-white/20 hover:text-white"
-    >
+    <a href="#top" class="cut-btn">
       Back to top ↑
     </a>
   </div>
