@@ -5,40 +5,55 @@ const skillColumns = [
     eyebrow: "Build",
     title: "Full-Stack Development",
     description:
-      "Building modern web applications, REST APIs, and scalable backend systems with clean architecture and maintainable code.",
+      "Building web apps end to end, from the interface people click on to the server and database behind it.",
     items: [
-      ["Next.js", "nextdotjs", "#0b1026"],
       ["TypeScript", "typescript", "#3178C6"],
       ["JavaScript", "javascript", "#F7DF1E"],
       ["React", "react", "#61DAFB"],
+      ["Next.js", "nextdotjs", "#0b1026"],
       ["Astro", "astro", "#BC52EE"],
       ["Tailwind CSS", "tailwindcss", "#06B6D4"],
       ["Node.js", "nodedotjs", "#339933"],
-      ["Hono", "hono", "#E36002"]
+      ["Express", "express", "#0b1026"],
+      ["Hono", "hono", "#E36002"],
+      ["Three.js", "threedotjs", "#0b1026"],
+      ["HTML", "html5", "#E34F26"],
+      ["CSS", "css", "#1572B6"],
+      ["C", "c", "#659AD2"],
+      ["C++", "cplusplus", "#00599C"]
     ]
   },
   {
     eyebrow: "Intelligence",
     title: "AI, Automation & Data",
     description:
-      "Building AI-powered applications, intelligent Telegram bots, research tools, and automated data workflows.",
+      "Building AI-powered applications, research tools, and automated data workflows.",
     items: [
       ["Python", "python", "#3776AB"],
+      ["LLM APIs", "llm", "#3b82f6"],
       ["PostgreSQL", "postgresql", "#4169E1"],
       ["SQLite", "sqlite", "#003B57"],
-      ["Neon", "neon", "#00E599"]
+      ["Neon", "neon", "#00E599"],
+      ["Supabase", "supabase", "#3ECF8E"],
+      ["Firebase", "firebase", "#DD2C00"]
     ]
   },
   {
-    eyebrow: "Systems",
-    title: "Live Production & Infra",
+    eyebrow: "Tools",
+    title: "Cloud, DevOps & Infra",
     description:
-      "Building reliable live production and streaming workflows, managing multi-camera broadcasts, encoding pipelines, and IT infrastructure.",
+      "The services and tooling behind shipped products: hosting, containers, version control, and IT infrastructure.",
     items: [
+      ["Docker", "docker", "#2496ED"],
+      ["Vercel", "vercel", "#0b1026"],
+      ["Railway", "railway", "#0b1026"],
+      ["Git", "git", "#F05032"],
+      ["GitHub", "github", "#0b1026"],
+      ["Postman", "postman", "#FF6C37"],
+      ["Vite", "vite", "#646CFF"],
       ["Windows", "windows", "#0078D4"],
       ["Linux", "linux", "#FCC624"],
-      ["Docker", "docker", "#2496ED"],
-      ["Git", "git", "#F05032"]
+      ["Arduino", "arduino", "#00878F"]
     ]
   }
 ] as const;
@@ -95,6 +110,10 @@ const skillColumns = [
                   ) : icon === "windows" ? (
                     <svg class="h-4 w-4 shrink-0 text-[#0078D4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M2 3.5L10.5 2.3V11H2V3.5ZM11.5 2.1L22 0.7V11H11.5V2.1ZM2 12H10.5V20.7L2 19.5V12ZM11.5 12H22V22.3L11.5 20.9V12Z" />
+                    </svg>
+                  ) : icon === "llm" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#3b82f6]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l2.1 6.2L20.3 10l-6.2 1.8L12 18l-2.1-6.2L3.7 10l6.2-1.8L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z" />
                     </svg>
                   ) : icon === "neon" ? (
                     <svg class="h-4 w-4 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
