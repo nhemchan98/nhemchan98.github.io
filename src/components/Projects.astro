@@ -15,20 +15,20 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
         href="https://github.com/nhemchan98?tab=repositories"
         target="_blank"
         rel="noreferrer"
-        class="cut-btn"
+        class="cut-btn self-start sm:self-auto"
       >
         All repositories ↗
       </a>
     </div>
 
-    <div class="reveal-up mb-10 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects by category">
+    <div class="reveal-up mb-10 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0" role="tablist" aria-label="Filter projects by category">
       {categories.map((category, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? "true" : "false"}
           data-filter={category}
-          class={`project-filter-btn cut-btn ${
+          class={`project-filter-btn cut-btn whitespace-nowrap !px-3.5 !py-2 !text-[11px] sm:!px-4 sm:!py-2.5 sm:!text-xs ${
             idx === 0
               ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]"
               : ""
@@ -126,9 +126,9 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
       filterBtns.forEach((b) => {
         const isActive = b === btn;
         b.setAttribute("aria-selected", String(isActive));
-        b.className = `project-filter-btn cut-btn ${
-          isActive ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]" : ""
-        }`;
+        b.classList.toggle("!bg-[#0b1026]", isActive);
+        b.classList.toggle("!text-[#eef3f4]", isActive);
+        b.classList.toggle("!border-[#0b1026]", isActive);
       });
 
       projectCards.forEach((card) => {

@@ -238,25 +238,25 @@ const filters = [
           <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Automation</span>
         </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-4">
-          <a href="#galleryGrid" class="cut-btn-solid !border-[#086979] !bg-[#086979] !text-white hover:!bg-[#0b1026] hover:!border-[#0b1026]">
+        <div class="mt-6 flex flex-wrap items-center gap-3 pb-1">
+          <a href="#galleryGrid" class="cut-btn-solid !border-[#086979] !bg-[#086979] !px-4 !py-2.5 !text-xs !text-white hover:!border-[#0b1026] hover:!bg-[#0b1026]">
             Browse All Photos ↗
           </a>
-          <a href="#production" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#4b5575] transition hover:text-[#0b1026]">
-            View Production Details
+          <a href="#production" class="cut-btn !px-4 !py-2.5 !text-xs">
+            Production Details →
           </a>
         </div>
       </div>
     </div>
 
-    <div class="reveal-up mb-8 flex flex-wrap gap-2 sm:gap-2.5" role="tablist" aria-label="Filter gallery">
+    <div class="reveal-up mb-8 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0" role="tablist" aria-label="Filter gallery">
       {filters.map((filter, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? "true" : "false"}
           data-gallery-filter={filter}
-          class={`gallery-filter-btn cut-btn ${
+          class={`gallery-filter-btn cut-btn whitespace-nowrap !px-3.5 !py-2 !text-[11px] sm:!px-4 sm:!py-2.5 sm:!text-xs ${
             idx === 0
               ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]"
               : ""
@@ -481,9 +481,9 @@ const filters = [
       filterBtns.forEach((b) => {
         const isActive = b === btn;
         b.setAttribute("aria-selected", String(isActive));
-        b.className = `gallery-filter-btn cut-btn ${
-          isActive ? "!bg-[#0b1026] !text-[#eef3f4] !border-[#0b1026]" : ""
-        }`;
+        b.classList.toggle("!bg-[#0b1026]", isActive);
+        b.classList.toggle("!text-[#eef3f4]", isActive);
+        b.classList.toggle("!border-[#0b1026]", isActive);
       });
       allItems.forEach((item) => {
         const matches = selected === "All" || item.dataset.group === selected;

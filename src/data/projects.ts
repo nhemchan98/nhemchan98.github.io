@@ -157,7 +157,7 @@ export const projects: Project[] = [
     year: "2025",
     role: "Broadcast Engineering",
     status: "Production",
-    description: "Technical workflows around vMix, RTMP, FFmpeg, PCs, cameras and reliable live streaming.",
+    description: "End-to-end broadcast workflows, multi-camera switching, signal monitoring, and reliable live streaming systems.",
     highlights: [
       "End-to-end multi-camera signal routing, vMix switching, and RTMP stream delivery.",
       "FFmpeg automation scripts for recording, transcoding, and backup verification.",
