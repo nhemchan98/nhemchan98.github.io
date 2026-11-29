@@ -28,29 +28,31 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       <!-- Left: Condensed Name + Clean Metadata + Show Aura -->
       <div class="reveal-up is-visible flex flex-col justify-between pb-0 lg:h-[640px] lg:pb-12 lg:pt-6">
         <div class="my-auto">
-          <div class="grid grid-cols-[1fr_140px] items-end gap-3 sm:grid-cols-[1fr_190px] lg:block">
+          <div class="grid grid-cols-[1fr_155px] items-center gap-3 sm:grid-cols-[1fr_200px] lg:block">
             <h1 class="cond text-[clamp(48px,5.8vw,84px)] text-[#0b1026]">
               Nhem<br />Chan<span class="text-[#086979]">.</span>
             </h1>
 
-            <div class="float-gentle relative flex h-[175px] items-end justify-end sm:h-[220px] lg:hidden">
-              <Image
-                src={portraitBaseImg}
-                alt="Nhem Chan portrait"
-                format="webp"
-                quality={90}
-                loading="eager"
-                fetchpriority="high"
-                class="portrait-base h-full w-full object-contain object-bottom drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
-              />
-              <Image
-                src={portraitAltImg}
-                alt="Nhem Chan studio portrait in black shirt"
-                format="webp"
-                quality={90}
-                loading="eager"
-                class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
-              />
+            <div class="hud relative h-[195px] w-[155px] justify-self-end overflow-hidden p-1.5 sm:h-[245px] sm:w-[200px] lg:hidden">
+              <div class="relative h-full w-full overflow-hidden bg-gradient-to-b from-[#086979]/10 to-[#0b1026]/5">
+                <Image
+                  src={portraitBaseImg}
+                  alt="Nhem Chan portrait"
+                  format="webp"
+                  quality={90}
+                  loading="eager"
+                  fetchpriority="high"
+                  class="portrait-base h-full w-full object-cover object-top transition-opacity duration-500"
+                />
+                <Image
+                  src={portraitAltImg}
+                  alt="Nhem Chan studio portrait in black shirt"
+                  format="webp"
+                  quality={90}
+                  loading="eager"
+                  class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500"
+                />
+              </div>
             </div>
           </div>
 
