@@ -27,58 +27,59 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
     <div class="grid items-end gap-6 lg:grid-cols-[1fr_minmax(380px,540px)_250px] lg:gap-4">
       <!-- Left: Condensed Name + Clean Metadata + Show Aura -->
       <div class="reveal-up is-visible flex flex-col justify-between pb-0 lg:h-[640px] lg:pb-12 lg:pt-6">
-        <div class="my-auto">
-          <div class="grid grid-cols-[1fr_155px] items-center gap-3 sm:grid-cols-[1fr_200px] lg:block">
-            <h1 class="cond text-[clamp(48px,5.8vw,84px)] text-[#0b1026]">
+        <div class="my-auto grid grid-cols-[1fr_155px] items-end gap-2 sm:grid-cols-[1fr_210px] lg:block">
+          <div>
+            <h1 class="cond text-[clamp(44px,5.8vw,84px)] text-[#0b1026]">
               Nhem<br />Chan<span class="text-[#086979]">.</span>
             </h1>
 
-            <div class="hud relative h-[195px] w-[155px] justify-self-end overflow-hidden p-1.5 sm:h-[245px] sm:w-[200px] lg:hidden">
-              <div class="relative h-full w-full overflow-hidden bg-gradient-to-b from-[#086979]/10 to-[#0b1026]/5">
-                <Image
-                  src={portraitBaseImg}
-                  alt="Nhem Chan portrait"
-                  format="webp"
-                  quality={90}
-                  loading="eager"
-                  fetchpriority="high"
-                  class="portrait-base h-full w-full object-cover object-top transition-opacity duration-500"
-                />
-                <Image
-                  src={portraitAltImg}
-                  alt="Nhem Chan studio portrait in black shirt"
-                  format="webp"
-                  quality={90}
-                  loading="eager"
-                  class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500"
-                />
-              </div>
-            </div>
+            <ul class="mt-5 space-y-2 text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#4b5575] sm:text-[12.5px] lg:mt-7 lg:space-y-2.5 lg:tracking-[0.07em]">
+              <li class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Phnom Penh, Cambodia</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>Software Developer</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 7l-7 5 7 5V7z" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                <span>AI &amp; Automation · Live Production</span>
+              </li>
+            </ul>
           </div>
 
-          <ul class="mt-6 space-y-2.5 text-[12.5px] font-medium uppercase tracking-[0.07em] text-[#4b5575] lg:mt-7">
-            <li class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Phnom Penh, Cambodia</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-              <span>Software Developer</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M23 7l-7 5 7 5V7z" />
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-              </svg>
-              <span>AI &amp; Automation · Live Production</span>
-            </li>
-          </ul>
+          <div
+            class="float-gentle relative h-[235px] w-full self-end sm:h-[280px] lg:hidden"
+            style="-webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%);"
+          >
+            <Image
+              src={portraitBaseImg}
+              alt="Nhem Chan portrait"
+              format="webp"
+              quality={90}
+              loading="eager"
+              fetchpriority="high"
+              class="portrait-base h-full w-full object-contain object-bottom drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
+            />
+            <Image
+              src={portraitAltImg}
+              alt="Nhem Chan studio portrait in black shirt"
+              format="webp"
+              quality={90}
+              loading="eager"
+              class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
+            />
+          </div>
         </div>
 
         <div class="mt-8 flex flex-wrap items-stretch gap-2.5 lg:mt-0">
