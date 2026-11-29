@@ -28,11 +28,33 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       <!-- Left: Condensed Name + Clean Metadata + Show Aura -->
       <div class="reveal-up is-visible flex flex-col justify-between pb-0 lg:h-[640px] lg:pb-12 lg:pt-6">
         <div class="my-auto">
-          <h1 class="cond text-[clamp(48px,5.8vw,84px)] text-[#0b1026]">
-            Nhem<br />Chan<span class="text-[#086979]">.</span>
-          </h1>
+          <div class="grid grid-cols-[1fr_140px] items-end gap-3 sm:grid-cols-[1fr_190px] lg:block">
+            <h1 class="cond text-[clamp(48px,5.8vw,84px)] text-[#0b1026]">
+              Nhem<br />Chan<span class="text-[#086979]">.</span>
+            </h1>
 
-          <ul class="mt-7 space-y-2.5 text-[12.5px] font-medium uppercase tracking-[0.07em] text-[#4b5575]">
+            <div class="float-gentle relative flex h-[175px] items-end justify-end sm:h-[220px] lg:hidden">
+              <Image
+                src={portraitBaseImg}
+                alt="Nhem Chan portrait"
+                format="webp"
+                quality={90}
+                loading="eager"
+                fetchpriority="high"
+                class="portrait-base h-full w-full object-contain object-bottom drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
+              />
+              <Image
+                src={portraitAltImg}
+                alt="Nhem Chan studio portrait in black shirt"
+                format="webp"
+                quality={90}
+                loading="eager"
+                class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 drop-shadow-[10px_12px_18px_rgba(11,16,38,0.2)] transition-opacity duration-500"
+              />
+            </div>
+          </div>
+
+          <ul class="mt-6 space-y-2.5 text-[12.5px] font-medium uppercase tracking-[0.07em] text-[#4b5575] lg:mt-7">
             <li class="flex items-center gap-2.5">
               <svg class="h-4 w-4 shrink-0 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -82,9 +104,9 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
         </div>
       </div>
 
-      <!-- Center: Transparent Cutout Portrait Grounded to Hero Bottom -->
-      <div class="reveal-up is-visible order-last mx-auto w-full max-w-[540px] self-end lg:order-none" style="transition-delay: 80ms;">
-        <div class="float-gentle relative flex h-[380px] items-end justify-center sm:h-[520px] lg:h-[680px]">
+      <!-- Center: Transparent Cutout Portrait Grounded to Hero Bottom (Desktop) -->
+      <div class="reveal-up is-visible mx-auto hidden w-full max-w-[540px] self-end lg:block" style="transition-delay: 80ms;">
+        <div class="float-gentle relative flex h-[680px] items-end justify-center">
           <Image
             id="portraitBase"
             src={portraitBaseImg}
@@ -93,7 +115,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
             quality={90}
             loading="eager"
             fetchpriority="high"
-            class="h-full w-full object-contain object-bottom drop-shadow-[16px_18px_24px_rgba(11,16,38,0.22)] transition-opacity duration-500"
+            class="portrait-base h-full w-full object-contain object-bottom drop-shadow-[16px_18px_24px_rgba(11,16,38,0.22)] transition-opacity duration-500"
           />
           <Image
             id="portraitAura"
@@ -102,13 +124,13 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
             format="webp"
             quality={90}
             loading="eager"
-            class="pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 drop-shadow-[16px_18px_24px_rgba(11,16,38,0.22)] transition-opacity duration-500"
+            class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 drop-shadow-[16px_18px_24px_rgba(11,16,38,0.22)] transition-opacity duration-500"
           />
         </div>
       </div>
 
       <!-- Right: Floating HUD Telemetry Panels + CTA -->
-      <aside class="reveal-up is-visible flex flex-col justify-between pb-2 lg:h-[640px] lg:pb-12 lg:pt-12" style="transition-delay: 140ms;" aria-label="Overview">
+      <aside class="reveal-up is-visible flex flex-col justify-between pb-10 lg:h-[640px] lg:pb-12 lg:pt-12" style="transition-delay: 140ms;" aria-label="Overview">
         <div class="my-auto flex flex-col gap-3">
         <div class="hud p-4">
           <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#086979]">Currently</p>
@@ -157,8 +179,8 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
 <script>
   const toggleBtn = document.getElementById("portraitToggleBtn");
   const toggleTitle = document.getElementById("portraitToggleTitle");
-  const portraitBase = document.getElementById("portraitBase");
-  const portraitAura = document.getElementById("portraitAura");
+  const portraitBases = document.querySelectorAll(".portrait-base");
+  const portraitAuras = document.querySelectorAll(".portrait-aura");
   let showingAura = false;
 
   toggleBtn?.addEventListener("click", () => {
@@ -167,8 +189,12 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
     if (toggleTitle) {
       toggleTitle.textContent = showingAura ? "Reset Portrait" : "Switch Portrait";
     }
-    portraitAura?.classList.toggle("opacity-100", showingAura);
-    portraitAura?.classList.toggle("opacity-0", !showingAura);
-    portraitBase?.classList.toggle("opacity-0", showingAura);
+    portraitAuras.forEach((el) => {
+      el.classList.toggle("opacity-100", showingAura);
+      el.classList.toggle("opacity-0", !showingAura);
+    });
+    portraitBases.forEach((el) => {
+      el.classList.toggle("opacity-0", showingAura);
+    });
   });
 </script>
