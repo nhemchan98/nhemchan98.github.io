@@ -59,8 +59,8 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
           </div>
 
           <div
-            class="float-gentle relative h-[250px] w-full self-end sm:h-[310px] lg:hidden"
-            style="-webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 44%, black 48%, transparent 95%); mask-image: radial-gradient(ellipse 48% 50% at 50% 44%, black 48%, transparent 95%);"
+            class="float-gentle relative h-[250px] w-full self-end overflow-hidden sm:h-[310px] lg:hidden"
+            style="-webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 98%); mask-image: linear-gradient(to bottom, black 72%, transparent 98%);"
           >
             <Image
               src={portraitBaseImg}
@@ -69,7 +69,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
               quality={90}
               loading="eager"
               fetchpriority="high"
-              class="portrait-base h-full w-full object-contain object-bottom transition-opacity duration-500"
+              class="portrait-base h-full w-full scale-[1.04] object-contain object-bottom transition-opacity duration-500"
             />
             <Image
               src={portraitAltImg}
@@ -77,7 +77,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
               format="webp"
               quality={90}
               loading="eager"
-              class="portrait-aura pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom opacity-0 transition-opacity duration-500"
+              class="portrait-aura pointer-events-none absolute inset-0 h-full w-full scale-[1.04] object-contain object-bottom opacity-0 transition-opacity duration-500"
             />
           </div>
         </div>
