@@ -125,23 +125,30 @@ body {
   box-shadow: 0 0 28px -10px rgba(255, 212, 59, 0.22);
 }
 
-/* Chamfered cut buttons */
+/* Crisp editorial buttons */
 .cut-btn {
   border: 1px solid var(--teal);
   color: var(--teal);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  clip-path: var(--cut);
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
-  padding: 11px 20px;
-  font-size: 13px;
+  padding: 9px 14px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
+}
+
+@media (min-width: 640px) {
+  .cut-btn {
+    padding: 11px 20px;
+    font-size: 13px;
+  }
 }
 
 .cut-btn:hover {
@@ -153,9 +160,9 @@ body {
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
+  border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  clip-path: var(--cut);
   align-items: center;
   gap: 8px;
   padding: 12px 22px;
