@@ -27,8 +27,8 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
     <div class="grid items-end gap-6 lg:grid-cols-[1fr_minmax(380px,540px)_250px] lg:gap-4">
       <!-- Left: Condensed Name + Clean Metadata + Show Aura -->
       <div class="reveal-up is-visible flex flex-col justify-between pb-0 lg:h-[640px] lg:pb-12 lg:pt-6">
-        <div class="my-auto grid grid-cols-[1fr_185px] items-end gap-1 sm:grid-cols-[1fr_245px] lg:block">
-          <div>
+        <div class="my-auto grid grid-cols-[minmax(0,1fr)_44%] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_240px] lg:block">
+          <div class="min-w-0">
             <h1 class="cond text-[clamp(44px,5.8vw,84px)] text-[#0b1026]">
               Nhem<br />Chan<span class="text-[#086979]">.</span>
             </h1>
@@ -59,7 +59,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
           </div>
 
           <div
-            class="float-gentle relative -mr-2 h-[275px] w-full self-end sm:h-[325px] lg:hidden"
+            class="float-gentle relative h-[250px] w-full self-end sm:h-[310px] lg:hidden"
             style="-webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, black 80%, transparent 100%);"
           >
             <Image
