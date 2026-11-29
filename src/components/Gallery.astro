@@ -232,21 +232,6 @@ const filters = [
           {featuredSlides[0].desc}
         </p>
 
-        <div class="mt-6 grid grid-cols-3 gap-4 border-y border-[#0b1026]/12 py-4">
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Equipment</p>
-            <p id="carouselEquip" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].equipment}</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Role</p>
-            <p id="carouselRole" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].role}</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#4b5575]">Workflow</p>
-            <p id="carouselWorkflow" class="mt-1 text-xs font-bold text-[#0b1026]">{featuredSlides[0].workflow}</p>
-          </div>
-        </div>
-
         <div class="mt-5 flex flex-wrap gap-2">
           <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Live Streaming</span>
           <span class="border border-[#0b1026]/15 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Camera Work</span>
@@ -397,9 +382,6 @@ const filters = [
   const badgeEl = document.getElementById("carouselBadgeText");
   const titleEl = document.getElementById("carouselTitle");
   const descEl = document.getElementById("carouselDesc");
-  const equipEl = document.getElementById("carouselEquip");
-  const roleEl = document.getElementById("carouselRole");
-  const workflowEl = document.getElementById("carouselWorkflow");
   let slideIdx = 0;
 
   const setSlide = (idx) => {
@@ -420,9 +402,6 @@ const filters = [
       if (badgeEl) badgeEl.textContent = m.type;
       if (titleEl) titleEl.textContent = m.title;
       if (descEl) descEl.textContent = m.desc;
-      if (equipEl) equipEl.textContent = m.equipment;
-      if (roleEl) roleEl.textContent = m.role;
-      if (workflowEl) workflowEl.textContent = m.workflow;
     }
   };
 

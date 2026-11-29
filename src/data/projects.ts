@@ -163,7 +163,7 @@ export const projects: Project[] = [
       "FFmpeg automation scripts for recording, transcoding, and backup verification.",
       "Hardened Windows workstation checklists for zero-drop live events."
     ],
-    tags: ["vMix", "RTMP", "FFmpeg", "Windows"],
+    tags: [],
     image: liveImg,
     href: "https://github.com/nhemchan98",
     featured: false

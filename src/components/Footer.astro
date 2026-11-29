@@ -3,19 +3,13 @@ import Logo from "./Logo.astro";
 ---
 <footer class="tone tone-ink border-t border-[#eef3f4]/15 py-10">
   <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-5 px-[clamp(16px,5vw,72px)] text-center text-xs text-[#aab3cf] md:flex-row md:text-left">
-    <div class="flex flex-col items-center gap-3 sm:flex-row">
-      <a
-        href="/"
-        class="group inline-flex transition duration-200 hover:-translate-y-0.5"
-        aria-label="Nhem Chan Homepage"
-      >
-        <Logo size="sm" tone="dark" />
-      </a>
-      <span class="hidden sm:inline" aria-hidden="true">·</span>
-      <span>© 2026 Nhem Chan. Built with Astro.</span>
-    </div>
-
-    <span class="font-mono tracking-wider text-[#aab3cf]">BUILD · LEARN · FIX · AUTOMATE</span>
+    <a
+      href="/"
+      class="group inline-flex transition duration-200 hover:-translate-y-0.5"
+      aria-label="Nhem Chan Homepage"
+    >
+      <Logo size="sm" tone="dark" />
+    </a>
 
     <a
       id="backToTopBtn"

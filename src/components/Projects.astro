@@ -99,13 +99,15 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
               </p>
             </div>
 
-            <div class="mt-6 flex flex-wrap gap-2 border-t border-[#0b1026]/15 pt-4">
-              {project.tags.map((tag) => (
-                <span class="border border-[#0b1026]/20 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">
-                  {tag}
-                </span>
-              ))}
-            </div>
+            {project.tags.length > 0 && (
+              <div class="mt-6 flex flex-wrap gap-2 border-t border-[#0b1026]/15 pt-4">
+                {project.tags.map((tag) => (
+                  <span class="border border-[#0b1026]/20 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </article>
         );
       })}
