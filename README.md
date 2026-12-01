@@ -1,22 +1,21 @@
-# Nhem Chan — Portfolio v4
+# Nhem Chan — Portfolio
 
-Professional personal portfolio built with **Astro + Tailwind CSS + TypeScript**.
+Personal portfolio built with **Astro + Tailwind CSS + TypeScript**, deployed statically to GitHub Pages at `https://nhemchan98.github.io`.
 
-## v4 upgrades
+## Highlights
 
-- Keeps the current dark premium design
-- Uses Nhem Chan's uploaded profile photo
-- Professional technology icons
-- Visual project cards with project artwork
-- Project detail pages
-- Responsive mobile navigation
-- Hover and reveal animations
-- Reduced-motion support
-- GitHub Pages deployment workflow
-- SEO / Open Graph metadata
-- Public GitHub integration
+- Editorial light/dark hybrid layout (`#eef3f4` paper, `#0b1026` ink, `#086979` teal, `#ffd43b` yellow)
+- Hero with `PORTFOLIO` watermark, switchable studio portraits, and smooth mobile/desktop responsive layout
+- **01 / About** — Bio, RUPP Computer Science background, and core focus areas
+- **02 / Toolkit** — 31 tools across Full-Stack Development, AI/Automation/Data, and Cloud/DevOps/Infra
+- **03 / Behind the Work** — Interactive carousel and filterable lightbox gallery of real production setups
+- **04 / Selected Work** — 13 projects with live site / GitHub links and dedicated `/projects/[slug]` case study pages
+- **05 / Live Production** — Broadcast engineering & real-time reliability overview
+- **06 / Open Source** — Live GitHub repositories feed
+- **07 / Contact** — One-click copy email, Telegram, and GitHub links
+- Astro `<Image />` WebP optimization and `prefers-reduced-motion` support
 
-## Run
+## Local Development
 
 ```bash
 npm install
@@ -31,27 +30,12 @@ npm run build
 
 ## Deploy
 
-Target:
+Push to `main` — `.github/workflows/deploy.yml` builds and publishes `./dist` to **GitHub Pages**.
 
-`https://nhemchan98.github.io`
+## Project Structure
 
-Push to `main`, then enable **GitHub Pages → GitHub Actions**.
-
-## Main customization files
-
-- `public/images/nhem-chan.jpg`
-- `src/data/projects.ts`
-- `src/data/tech.ts`
-- `src/components/Hero.astro`
-- `src/components/Projects.astro`
-- `src/components/Stack.astro`
-- `src/styles/global.css`
-
-
-## v5 additions
-
-- Real-world production / work gallery using the newly uploaded photos
-- Responsive masonry-style gallery
-- Image hover effects
-- Full-screen image viewer with keyboard Escape support
-- New Experience section in navigation
+- `src/assets/` — Optimized portrait, gallery, and project images
+- `src/components/` — Section components (`Hero`, `About`, `Stack`, `Gallery`, `Projects`, `LiveProduction`, `GitHub`, `Contact`, `Navbar`, `Footer`)
+- `src/data/projects.ts` — Project catalog and case study details
+- `src/layouts/Layout.astro` — SEO / Open Graph metadata and scroll-reveal setup
+- `src/styles/global.css` — Theme tokens, HUD corner-bracket cards, and animations
