@@ -30,29 +30,35 @@ const capabilities = [
         <h2 class="cond sec-title mt-3 text-white">On-Air Reliability</h2>
       </div>
       <div class="text-left sm:text-right">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#ffd43b]">FFmpeg</p>
+        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#ffd43b]">Broadcast · Systems · Automation</p>
         <p class="mt-1 text-sm text-[#eef3f4]">Zero-drop live broadcast engineering</p>
       </div>
     </div>
 
-    <div class="grid items-start gap-10 lg:grid-cols-[.9fr_1.1fr]">
+    <div class="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
       <div class="reveal-up space-y-6">
         <p class="text-[20px] leading-[1.55] text-white">
           When the stream is live, reliability matters.
         </p>
         <p class="text-[17px] leading-[1.65] text-[#eef3f4]">
-          I work with Windows PCs and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
+          I work with Windows PCs, multi-camera setups, and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
         </p>
 
-        <div class="border border-white/25 bg-[#054550]/85 p-4">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Focus</p>
-          <p class="mt-1.5 text-sm font-semibold text-white">Reliable Live Broadcasts</p>
+        <div class="grid gap-3 pt-1 sm:grid-cols-2">
+          <div class="hud p-4">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Focus</p>
+            <p class="mt-1.5 text-sm font-semibold text-white">Reliable Live Broadcasts</p>
+          </div>
+          <div class="hud p-4">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Approach</p>
+            <p class="mt-1.5 text-sm font-semibold text-white">Real-Time Diagnostics</p>
+          </div>
         </div>
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">
         {capabilities.map((cap) => (
-          <div class="hud reveal-up p-5">
+          <div class="hud reveal-up flex h-full flex-col justify-between p-5">
             <div class="flex items-center justify-between">
               <h3 class="font-display text-lg font-bold text-white">{cap.title}</h3>
               <span class="text-[#ffd43b]">
