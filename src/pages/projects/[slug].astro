@@ -72,7 +72,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
         <div class="mt-9 flex flex-wrap gap-3">
           <a href={project.href} target="_blank" rel="noreferrer" class="cut-btn-solid">
-            Open repository ↗
+            {project.href.includes("github.com") ? "Open repository ↗" : "Visit live site ↗"}
           </a>
           <a href="/#contact" class="cut-btn">
             Discuss a similar build

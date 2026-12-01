@@ -81,10 +81,10 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${project.title} repository on GitHub`}
+                  aria-label={project.href.includes("github.com") ? `Open ${project.title} repository on GitHub` : `Visit ${project.title} live site`}
                   class="font-mono text-xs uppercase tracking-wider text-[#4b5575] transition hover:text-[#086979]"
                 >
-                  GitHub ↗
+                  {project.href.includes("github.com") ? "GitHub ↗" : "Live ↗"}
                 </a>
               </div>
 

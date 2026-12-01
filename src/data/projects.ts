@@ -7,6 +7,11 @@ import cloneVoiceImg from "../assets/projects/clone-voice.svg";
 import contentGenImg from "../assets/projects/content-generator.svg";
 import mp4boxImg from "../assets/projects/mp4box.jpg";
 import liveImg from "../assets/projects/live.jpg";
+import kcutLiveImg from "../assets/projects/kcut-live.svg";
+import kcutPayImg from "../assets/projects/kcut-pay.svg";
+import kcutImg from "../assets/projects/kcut.svg";
+import voxstudioImg from "../assets/projects/voxstudio.svg";
+import kongciImg from "../assets/projects/kongci.svg";
 
 export interface Project {
   number: string;
@@ -166,6 +171,96 @@ export const projects: Project[] = [
     tags: [],
     image: liveImg,
     href: "https://github.com/nhemchan98",
+    featured: false
+  },
+  {
+    number: "09",
+    title: "VoxStudio",
+    category: "AI & Bots",
+    year: "2026",
+    role: "Desktop & AI Engineering",
+    status: "Live",
+    description: "AI Documentary & Animation Studio for Windows featuring 7 automated documentary and short-form video engines with local GPU rendering.",
+    highlights: [
+      "Seven automated AI documentary and short-form video generation engines.",
+      "Local GPU-accelerated rendering pipeline built for Windows workstations.",
+      "End-to-end creative workflow from script and voiceover to final export."
+    ],
+    tags: ["AI Video", "Windows", "GPU Render"],
+    image: voxstudioImg,
+    href: "https://voxapp.pro/",
+    featured: true
+  },
+  {
+    number: "10",
+    title: "KCut",
+    category: "AI & Bots",
+    year: "2026",
+    role: "Full-Stack & AI Product",
+    status: "Live",
+    description: "Next-Gen AI Video Editor designed to speed up cutting, timeline assembly, and automated content workflows.",
+    highlights: [
+      "AI-assisted editing tools for faster video cuts and scene workflows.",
+      "Clean modern web interface built for creators and editors.",
+      "Deployed and accessible directly online at kcut.net."
+    ],
+    tags: ["AI Editor", "Video", "Web App"],
+    image: kcutImg,
+    href: "https://www.kcut.net/",
+    featured: false
+  },
+  {
+    number: "11",
+    title: "KCUT Pay",
+    category: "Web & Systems",
+    year: "2026",
+    role: "Full-Stack & Payments",
+    status: "Production",
+    description: "Multi-Store ABA PayWay KHQR automation platform for generating dynamic QR payments and verifying transactions automatically.",
+    highlights: [
+      "Multi-store ABA PayWay KHQR payment generation and tracking.",
+      "Automated payment confirmation and webhook settlement workflows.",
+      "Deployed on Railway for reliable real-time store operations."
+    ],
+    tags: ["ABA PayWay", "KHQR", "Railway"],
+    image: kcutPayImg,
+    href: "https://kcutpay-production.up.railway.app/#home",
+    featured: false
+  },
+  {
+    number: "12",
+    title: "KONGCI",
+    category: "Web & Systems",
+    year: "2026",
+    role: "Full-Stack Architecture",
+    status: "Live",
+    description: "Multi-Business Management System (កុងស៊ី) built to centralize operations, records, and workflows across multiple businesses.",
+    highlights: [
+      "Unified multi-business dashboard for managing operations in one place.",
+      "Structured business data, role-based access, and reporting workflows.",
+      "Built for day-to-day retail and business administration in Cambodia."
+    ],
+    tags: ["Multi-Business", "Web System", "Dashboard"],
+    image: kongciImg,
+    href: "https://www.kongci.pp.ua/",
+    featured: false
+  },
+  {
+    number: "13",
+    title: "KCut Live 24/7",
+    category: "Production & Tools",
+    year: "2026",
+    role: "Streaming & Automation",
+    status: "Live",
+    description: "YouTube Live Stream Loop Manager built to keep 24/7 looped live streams running reliably with minimal manual intervention.",
+    highlights: [
+      "Automated 24/7 YouTube live stream loop scheduling and playback control.",
+      "Continuous stream health monitoring and automatic recovery.",
+      "Designed for always-on channels and unattended broadcast loops."
+    ],
+    tags: ["YouTube Live", "24/7 Stream", "Automation"],
+    image: kcutLiveImg,
+    href: "https://kcut.live/",
     featured: false
   }
 ];
