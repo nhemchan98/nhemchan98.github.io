@@ -7,11 +7,11 @@ import cloneVoiceImg from "../assets/projects/clone-voice.svg";
 import contentGenImg from "../assets/projects/content-generator.svg";
 import mp4boxImg from "../assets/projects/mp4box.jpg";
 import liveImg from "../assets/projects/live.jpg";
-import kcutLiveImg from "../assets/projects/kcut-live.svg";
-import kcutPayImg from "../assets/projects/kcut-pay.svg";
-import kcutImg from "../assets/projects/kcut.svg";
-import voxstudioImg from "../assets/projects/voxstudio.svg";
-import kongciImg from "../assets/projects/kongci.svg";
+import kcutLiveImg from "../assets/projects/kcut-live.png";
+import kcutPayImg from "../assets/projects/kcut-pay.png";
+import kcutImg from "../assets/projects/kcut.png";
+import voxstudioImg from "../assets/projects/voxstudio.png";
+import kongciImg from "../assets/projects/kongci.png";
 
 export interface Project {
   number: string;
