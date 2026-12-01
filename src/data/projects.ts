@@ -164,9 +164,9 @@ export const projects: Project[] = [
     status: "Production",
     description: "End-to-end broadcast workflows, multi-camera switching, signal monitoring, and reliable live streaming systems.",
     highlights: [
-      "End-to-end multi-camera signal routing, vMix switching, and RTMP stream delivery.",
-      "FFmpeg automation scripts for recording, transcoding, and backup verification.",
-      "Hardened Windows workstation checklists for zero-drop live events."
+      "End-to-end multi-camera signal routing, live switching, and broadcast delivery.",
+      "Automated local backup recording, transcoding, and signal verification workflows.",
+      "Hardened workstation checklists for zero-drop live events."
     ],
     tags: [],
     image: liveImg,
