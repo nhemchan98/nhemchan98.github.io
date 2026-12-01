@@ -7,7 +7,7 @@ Personal portfolio built with **Astro + Tailwind CSS + TypeScript**, deployed st
 - Editorial light/dark hybrid layout (`#eef3f4` paper, `#0b1026` ink, `#086979` teal, `#ffd43b` yellow)
 - Hero with `PORTFOLIO` watermark, switchable studio portraits, and smooth mobile/desktop responsive layout
 - **01 / About** — Bio, RUPP Computer Science background, and core focus areas
-- **02 / Toolkit** — 31 tools across Full-Stack Development, AI/Automation/Data, and Cloud/DevOps/Infra
+- **02 / Toolkit** — 30 tools across Full-Stack Development, AI/Automation/Data, and Cloud/DevOps/Infra
 - **03 / Behind the Work** — Interactive carousel and filterable lightbox gallery of real production setups
 - **04 / Selected Work** — 13 projects with live site / GitHub links and dedicated `/projects/[slug]` case study pages
 - **05 / Live Production** — Broadcast engineering & real-time reliability overview

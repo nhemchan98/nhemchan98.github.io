@@ -1,10 +1,10 @@
 import type { ImageMetadata } from "astro";
-import tgResearchImg from "../assets/projects/tg-research.svg";
-import weatherImg from "../assets/projects/weather.svg";
+import tgResearchImg from "../assets/projects/tg-research.jpg";
+import weatherImg from "../assets/projects/weather.jpg";
 import kngImg from "../assets/projects/kng.jpg";
-import mbmsImg from "../assets/projects/mbms.svg";
-import cloneVoiceImg from "../assets/projects/clone-voice.svg";
-import contentGenImg from "../assets/projects/content-generator.svg";
+import mbmsImg from "../assets/projects/mbms.jpg";
+import cloneVoiceImg from "../assets/projects/clone-voice.jpg";
+import contentGenImg from "../assets/projects/content-generator.jpg";
 import mp4boxImg from "../assets/projects/mp4box.jpg";
 import liveImg from "../assets/projects/live.jpg";
 import kcutLiveImg from "../assets/projects/kcut-live.png";

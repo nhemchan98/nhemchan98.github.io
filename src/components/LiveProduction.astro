@@ -1,113 +1,188 @@
 ---
+import { Image } from "astro:assets";
+import controlRoomImg from "../assets/gallery/live-control-room.jpg";
+import eventStageImg from "../assets/gallery/live-event-stage.jpg";
+
 const capabilities = [
   {
+    num: "01",
     title: "Cameras",
-    desc: "Multi-camera capture & signal routing",
+    desc: "Multi-camera capture, optical framing, and clean SDI/HDMI signal routing for live stages.",
+    tag: "Multi-Cam · SDI/HDMI",
     icon: "camera"
   },
   {
+    num: "02",
     title: "IT & Hardware",
-    desc: "Windows workstations, capture cards & networking",
+    desc: "Dedicated Windows broadcast workstations, capture cards, audio routing, and redundant networking.",
+    tag: "Workstations · LAN",
     icon: "cpu"
   },
   {
+    num: "03",
     title: "Troubleshooting",
-    desc: "Fast technical diagnosis under live pressure",
+    desc: "Fast root-cause diagnosis and failover recovery under real-time on-air pressure.",
+    tag: "Zero-Drop · Failover",
     icon: "wrench"
   },
   {
+    num: "04",
     title: "Automation",
-    desc: "Repeatable scripts & show-control workflows",
+    desc: "Repeatable scripts, show-control triggers, and automated stream health monitoring.",
+    tag: "Scripts · Show Control",
     icon: "sliders"
   }
 ];
+
+const signalChain = [
+  { step: "Capture", detail: "Multi-Cam" },
+  { step: "Switch", detail: "vMix / Graphics" },
+  { step: "Encode", detail: "HW Pipeline" },
+  { step: "Stream", detail: "RTMP / 24-7" }
+];
 ---
-<section id="production" class="tone tone-teal scroll-mt-24 py-[clamp(72px,9vw,120px)]">
+<section id="production" class="tone tone-teal py-[clamp(44px,5vw,64px)]">
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
-    <div class="reveal-up mb-[clamp(32px,4vw,48px)] flex flex-col justify-between gap-6 border-b border-white/20 pb-6 sm:flex-row sm:items-end">
+    <!-- Section Header -->
+    <div class="reveal-up mb-[clamp(28px,4vw,40px)] flex flex-col justify-between gap-6 border-b border-white/20 pb-6 sm:flex-row sm:items-end">
       <div>
         <p class="sec-sub font-mono text-[#ffd43b]">05 / Live Production</p>
         <h2 class="cond sec-title mt-3 text-white">On-Air Reliability</h2>
       </div>
-      <div class="text-left sm:text-right">
-        <p class="font-mono text-xs uppercase tracking-[0.14em] text-[#ffd43b]">Broadcast · Systems · Automation</p>
-        <p class="mt-1 text-sm text-[#eef3f4]">Zero-drop live broadcast engineering</p>
+      <div class="flex flex-col items-start gap-2 sm:items-end">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#ffd43b]/40 bg-[#0b1026]/35 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffd43b] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#ffd43b]"></span>
+          </span>
+          Zero-Drop Broadcast Engineering
+        </span>
+        <p class="text-sm text-[#eef3f4]/85">Broadcast · Systems · Automation</p>
       </div>
     </div>
 
-    <div class="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
-      <div class="reveal-up space-y-6">
-        <p class="text-[20px] leading-[1.55] text-white">
-          When the stream is live, reliability matters.
-        </p>
-        <p class="text-[17px] leading-[1.65] text-[#eef3f4]">
-          I work with Windows PCs, multi-camera setups, and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
-        </p>
+    <div class="grid items-stretch gap-8 lg:grid-cols-[0.95fr_1.15fr]">
+      <!-- Left Column: Narrative + Real Photos + Signal Chain Pipeline -->
+      <div class="reveal-up flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <p class="font-display text-2xl font-bold leading-snug text-white sm:text-[26px]">
+            When the stream is live, <span class="text-[#ffd43b]">reliability matters.</span>
+          </p>
+          <p class="text-base leading-7 text-[#eef3f4]/90">
+            I work with Windows PCs, multi-camera setups, and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
+          </p>
+        </div>
 
-        <div class="grid gap-3 pt-1 sm:grid-cols-2">
-          <div class="hud p-4">
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Focus</p>
-            <p class="mt-1.5 text-sm font-semibold text-white">Reliable Live Broadcasts</p>
+        <!-- Real Live Broadcast Photos -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0b1026]">
+            <Image
+              src={controlRoomImg}
+              alt="Live broadcast control room crew"
+              width={640}
+              format="webp"
+              quality={85}
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b1026]/85 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Control Room</span>
           </div>
-          <div class="hud p-4">
-            <p class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Approach</p>
-            <p class="mt-1.5 text-sm font-semibold text-white">Real-Time Diagnostics</p>
+
+          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0b1026]">
+            <Image
+              src={eventStageImg}
+              alt="Multi-monitor live event switching desk"
+              width={640}
+              format="webp"
+              quality={85}
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b1026]/85 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Event Switching</span>
+          </div>
+        </div>
+
+        <!-- Signal Chain Card -->
+        <div class="rounded-2xl border border-white/15 bg-[#0b1026]/35 p-5 backdrop-blur-md">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ffd43b]">Live Signal Pipeline</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">End-to-End</span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {signalChain.map((node, idx) => (
+              <div class="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5">
+                <p class="font-mono text-[10px] text-[#ffd43b]">0{idx + 1}</p>
+                <p class="mt-0.5 font-display text-sm font-bold text-white">{node.step}</p>
+                <p class="mt-0.5 font-mono text-[10px] text-white/70">{node.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-4 grid gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
+            <div class="flex items-center justify-between rounded-xl bg-white/[0.04] px-3.5 py-2.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Focus</span>
+              <span class="text-xs font-semibold text-white">Reliable Live Broadcasts</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl bg-white/[0.04] px-3.5 py-2.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Approach</span>
+              <span class="text-xs font-semibold text-white">Real-Time Diagnostics</span>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Right Column: 2x2 Glassmorphic Capability Cards -->
       <div class="grid gap-4 sm:grid-cols-2">
         {capabilities.map((cap) => (
-          <div class="hud reveal-up flex h-full flex-col justify-between p-5">
-            <div class="flex items-center justify-between">
-              <h3 class="font-display text-lg font-bold text-white">{cap.title}</h3>
-              <span class="text-[#ffd43b]">
-                {cap.icon === "video" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M23 7l-7 5 7 5V7z" />
-                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                  </svg>
-                )}
-                {cap.icon === "radio" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="2" />
-                    <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
-                  </svg>
-                )}
-                {cap.icon === "camera" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                    <circle cx="12" cy="13" r="4" />
-                  </svg>
-                )}
-                {cap.icon === "cpu" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="4" y="4" width="16" height="16" rx="2" />
-                    <rect x="9" y="9" width="6" height="6" />
-                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-                  </svg>
-                )}
-                {cap.icon === "wrench" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                  </svg>
-                )}
-                {cap.icon === "sliders" && (
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="4" y1="21" x2="4" y2="14" />
-                    <line x1="4" y1="10" x2="4" y2="3" />
-                    <line x1="12" y1="21" x2="12" y2="12" />
-                    <line x1="12" y1="8" x2="12" y2="3" />
-                    <line x1="20" y1="21" x2="20" y2="16" />
-                    <line x1="20" y1="12" x2="20" y2="3" />
-                    <line x1="1" y1="14" x2="7" y2="14" />
-                    <line x1="9" y1="8" x2="15" y2="8" />
-                    <line x1="17" y1="16" x2="23" y2="16" />
-                  </svg>
-                )}
-              </span>
+          <div class="reveal-up group flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#ffd43b]/60 hover:bg-white/[0.11]">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ffd43b]/35 bg-[#ffd43b]/15 text-[#ffd43b]">
+                  {cap.icon === "camera" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  )}
+                  {cap.icon === "cpu" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" rx="2" />
+                      <rect x="9" y="9" width="6" height="6" />
+                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                    </svg>
+                  )}
+                  {cap.icon === "wrench" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                  )}
+                  {cap.icon === "sliders" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="4" y1="21" x2="4" y2="14" />
+                      <line x1="4" y1="10" x2="4" y2="3" />
+                      <line x1="12" y1="21" x2="12" y2="12" />
+                      <line x1="12" y1="8" x2="12" y2="3" />
+                      <line x1="20" y1="21" x2="20" y2="16" />
+                      <line x1="20" y1="12" x2="20" y2="3" />
+                      <line x1="1" y1="14" x2="7" y2="14" />
+                      <line x1="9" y1="8" x2="15" y2="8" />
+                      <line x1="17" y1="16" x2="23" y2="16" />
+                    </svg>
+                  )}
+                </span>
+                <span class="font-mono text-xs text-white/45 transition group-hover:text-[#ffd43b]">{cap.num}</span>
+              </div>
+
+              <h3 class="mt-4 font-display text-lg font-bold text-white">{cap.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-[#eef3f4]/85">{cap.desc}</p>
             </div>
-            <p class="mt-2 text-xs leading-5 text-[#eef3f4]">{cap.desc}</p>
+
+            <div class="mt-5 border-t border-white/10 pt-3">
+              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ffd43b]/90">{cap.tag}</span>
+            </div>
           </div>
         ))}
       </div>
