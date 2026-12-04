@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 const skillColumns = [
   {
     num: "01",
@@ -149,11 +148,11 @@ const skillColumns = [
                       <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
                     </svg>
                   ) : (
-                    <Image
-                      src={`https://cdn.simpleicons.org/${icon}/${hex}`}
+                    <img
+                      src={`/icons/${icon}.svg`}
                       alt=""
-                      width={16}
-                      height={16}
+                      width="16"
+                      height="16"
                       class="h-4 w-4 shrink-0"
                       loading="lazy"
                     />
