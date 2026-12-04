@@ -268,6 +268,45 @@ body {
   animation: heroEnter 0.75s var(--ease) both;
 }
 
+@keyframes signalStep {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  18%, 32% {
+    border-color: rgba(255, 212, 59, 0.72);
+    background-color: rgba(255, 212, 59, 0.12);
+    box-shadow: 0 0 20px -8px rgba(255, 212, 59, 0.5);
+  }
+}
+
+.signal-node {
+  animation: signalStep 4.8s ease-in-out infinite;
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 212, 59, 0.11),
+    transparent 70%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 /* Gentle ambient float for hero aura & portrait */
 @keyframes floatGentle {
   0%, 100% {

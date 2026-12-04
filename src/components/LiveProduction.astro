@@ -113,7 +113,10 @@ const signalChain = [
 
           <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {signalChain.map((node, idx) => (
-              <div class="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5">
+              <div
+                class="signal-node rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5"
+                style={`animation-delay: ${idx * 1.2}s;`}
+              >
                 <p class="font-mono text-[10px] text-[#ffd43b]">0{idx + 1}</p>
                 <p class="mt-0.5 font-display text-sm font-bold text-white">{node.step}</p>
                 <p class="mt-0.5 font-mono text-[10px] text-white/70">{node.detail}</p>

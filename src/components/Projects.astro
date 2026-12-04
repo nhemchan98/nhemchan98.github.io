@@ -36,12 +36,13 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
     </div>
 
     <div id="projectsGrid" class="grid gap-6 md:grid-cols-2">
-      {projects.map((project) => {
+      {projects.map((project, idx) => {
         const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         return (
           <article
             data-category={project.category}
-            class="project-card group flex flex-col justify-between rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#086979]/55 hover:shadow-xl sm:p-6"
+            class="project-card reveal-up group flex flex-col justify-between rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#086979]/55 hover:shadow-xl sm:p-6"
+            style={`transition-delay: ${(idx % 2) * 70}ms;`}
           >
             <div>
               <a
