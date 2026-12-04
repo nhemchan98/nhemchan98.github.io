@@ -4,7 +4,6 @@ const {
   description = "Nhem Chan is a software developer in Phnom Penh, Cambodia, building modern web applications, backend systems, AI tools, automation, and live production systems.",
   image = "/og.png"
 } = Astro.props;
-
 const siteUrl = "https://nhemchan.me";
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const socialImage = new URL(image, siteUrl).toString();

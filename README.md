@@ -1,6 +1,6 @@
 # Nhem Chan — Portfolio
 
-Personal portfolio built with **Astro + Tailwind CSS + TypeScript**, deployed statically to GitHub Pages at `https://nhemchan98.github.io`.
+Personal portfolio built with **Astro + Tailwind CSS + TypeScript**, deployed statically to GitHub Pages at `https://nhemchan.me`.
 
 ## Highlights
 
