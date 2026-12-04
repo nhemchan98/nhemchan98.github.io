@@ -2,9 +2,46 @@
 const {
   title = "Nhem Chan | Software Developer · Full-Stack & Live Production",
   description = "Nhem Chan's portfolio — full-stack web applications, automation systems, and live broadcast engineering.",
-  image = "/og.png"
+  image = "/og.png",
+  profilePage = false
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").toString();
+const personId = "https://nhemchan98.github.io/#person";
+const personSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      "name": "Nhem Chan",
+      "alternateName": "Chan-IT",
+      "url": "https://nhemchan98.github.io/",
+      "image": "https://nhemchan98.github.io/_astro/nhem-chan-full.s4QjfnIj_12BNkp.webp",
+      "jobTitle": "Full-Stack Software Developer and Broadcast Engineer",
+      "description": "Software developer building modern web applications, automation systems, and reliable live production systems.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Phnom Penh",
+        "addressCountry": "KH"
+      },
+      "sameAs": [
+        "https://github.com/nhemchan98",
+        "https://www.instagram.com/nhemchan98",
+        "https://www.youtube.com/@mrrchanofficial98",
+        "https://web.facebook.com/nhemchan88",
+        "https://t.me/nhemchan",
+        "https://solo.to/nhemchan"
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://nhemchan98.github.io/#profile",
+      "url": "https://nhemchan98.github.io/",
+      "name": "Nhem Chan | Personal Website",
+      "mainEntity": { "@id": personId }
+    }
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -12,11 +49,13 @@ const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").to
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content="Nhem Chan" />
     <meta name="theme-color" content="#eef3f4" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nhem Chan" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -25,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").to
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, "https://nhemchan98.github.io").toString()} />
+    {profilePage && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
