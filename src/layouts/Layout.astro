@@ -1,7 +1,8 @@
 ---
 const {
   title = "Nhem Chan | Software Developer",
-  description = "Nhem Chan is a software developer in Phnom Penh, Cambodia, building modern web applications, backend systems, AI tools, automation, and live production systems.",
+  ogTitle = "Software Developer · Full-Stack & Broadcast",
+  description = "Building modern web applications, backend systems, AI automation, and reliable live broadcast workflows in Phnom Penh, Cambodia.",
   image = "/og.png?v=3"
 } = Astro.props;
 const siteUrl = "https://nhemchan.me";
@@ -62,7 +63,7 @@ const personSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Nhem Chan" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
@@ -71,7 +72,7 @@ const personSchema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Nhem Chan — Software Developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
