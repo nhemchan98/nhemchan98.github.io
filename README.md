@@ -1,4 +1,4 @@
-# Nhem Chan | Portfolio
+# Nhem Chan
 
 Personal portfolio built with **Astro + Tailwind CSS + TypeScript**,
 
