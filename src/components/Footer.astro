@@ -1,17 +1,8 @@
 ---
 import Logo from "./Logo.astro";
-
-const socials = [
-  { label: "Solo.to", href: "https://solo.to/nhemchan" },
-  { label: "Instagram", href: "https://www.instagram.com/nhemchan98" },
-  { label: "YouTube", href: "https://www.youtube.com/@mrrchanofficial98" },
-  { label: "Facebook", href: "https://web.facebook.com/nhemchan88" },
-  { label: "GitHub", href: "https://github.com/nhemchan98" },
-  { label: "Telegram", href: "https://t.me/nhemchan" }
-];
 ---
 <footer class="tone tone-ink border-t border-[#eef3f4]/15 py-10">
-  <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-6 px-[clamp(16px,5vw,72px)] text-center text-xs text-[#aab3cf] md:flex-row md:text-left">
+  <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-5 px-[clamp(16px,5vw,72px)] text-center text-xs text-[#aab3cf] md:flex-row md:text-left">
     <a
       href="/"
       class="group inline-flex transition duration-200 hover:-translate-y-0.5"
@@ -20,18 +11,9 @@ const socials = [
       <Logo size="sm" tone="dark" />
     </a>
 
-    <nav aria-label="Social links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-      {socials.map((item) => (
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-          class="text-[#aab3cf] transition hover:text-[#ffd43b]"
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#aab3cf]/85">
+      © 2026 Nhem Chan · Phnom Penh, Cambodia
+    </p>
 
     <a
       id="backToTopBtn"
