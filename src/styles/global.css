@@ -268,6 +268,37 @@ body {
   animation: heroEnter 0.75s var(--ease) both;
 }
 
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(110deg, #086979 0%, #0ea5e9 45%, #086979 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@keyframes contourBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.015);
+  }
+}
+
+.contour-breathe {
+  animation: contourBreathe 14s ease-in-out infinite;
+}
+
 @keyframes signalStep {
   0%, 100% {
     border-color: rgba(255, 255, 255, 0.12);
