@@ -251,6 +251,23 @@ body {
   filter: blur(0);
 }
 
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.75s var(--ease) both;
+}
+
 /* Gentle ambient float for hero aura & portrait */
 @keyframes floatGentle {
   0%, 100% {
