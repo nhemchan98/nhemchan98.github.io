@@ -5,8 +5,10 @@ const {
   image = "/og.png",
   profilePage = false
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, "https://nhemchan98.github.io").toString();
-const personId = "https://nhemchan98.github.io/#person";
+import portraitImage from "../assets/nhem-chan-full.png";
+const siteUrl = "https://nhemchan.me";
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const personId = "https://nhemchan.me/#person";
 const personSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -15,9 +17,10 @@ const personSchema = {
       "@id": personId,
       "name": "Nhem Chan",
       "alternateName": "Chan-IT",
-      "url": "https://nhemchan98.github.io/",
-      "image": "https://nhemchan98.github.io/_astro/nhem-chan-full.s4QjfnIj_12BNkp.webp",
+      "url": "https://nhemchan.me/",
+      "image": new URL(portraitImage.src, siteUrl).toString(),
       "jobTitle": "Full-Stack Software Developer and Broadcast Engineer",
+      "knowsAbout": ["Full-Stack Development", "Software Engineering", "Web Applications", "AI Automation", "Cloud Computing", "Broadcast Engineering"],
       "description": "Software developer building modern web applications, automation systems, and reliable live production systems.",
       "address": {
         "@type": "PostalAddress",
@@ -35,8 +38,8 @@ const personSchema = {
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://nhemchan98.github.io/#profile",
-      "url": "https://nhemchan98.github.io/",
+      "@id": "https://nhemchan.me/#profile",
+      "url": "https://nhemchan.me/",
       "name": "Nhem Chan | Personal Website",
       "mainEntity": { "@id": personId }
     }
@@ -59,11 +62,11 @@ const personSchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, "https://nhemchan98.github.io").toString()} />
+    <meta property="og:image" content={new URL(image, "https://nhemchan.me").toString()} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, "https://nhemchan98.github.io").toString()} />
+    <meta name="twitter:image" content={new URL(image, "https://nhemchan.me").toString()} />
     {profilePage && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
