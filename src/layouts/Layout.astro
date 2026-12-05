@@ -8,7 +8,6 @@ const {
 const siteUrl = "https://nhemchan.me";
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
 const socialImage = new URL(image, siteUrl).toString();
-
 const personSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -16,6 +15,7 @@ const personSchema = {
       "@type": "Person",
       "@id": "https://nhemchan.me/#person",
       "name": "Nhem Chan",
+      "alternateName": "Chan-IT",
       "url": siteUrl,
       "image": socialImage,
       "jobTitle": "Full-Stack Developer",
@@ -43,7 +43,16 @@ const personSchema = {
       "description": description,
       "inLanguage": "en",
       "publisher": { "@id": "https://nhemchan.me/#person" }
-    }
+    },
+    ...(Astro.url.pathname === "/" ? [{
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profile`,
+      "url": `${siteUrl}/`,
+      "name": "Nhem Chan | Personal Website",
+      "mainEntity": {
+        "@id": `${siteUrl}/#person`
+      }
+    }] : [])
   ]
 };
 ---
