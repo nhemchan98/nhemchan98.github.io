@@ -3,15 +3,16 @@ import { Image } from "astro:assets";
 import portraitBaseImg from "../assets/nhem-chan-full.png";
 import portraitAltImg from "../assets/nhem-chan-black.png";
 ---
-<section id="top" class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#eef3f4] pt-16 text-[#0b1026] lg:pt-14">
+<section id="top" class="relative isolate flex items-start overflow-hidden bg-[#eef3f4] pt-12 pb-4 text-[#0b1026] lg:min-h-[100svh] lg:items-end lg:pb-0 lg:pt-14">
   <!-- Ambient soft studio glow behind portrait -->
   <div
-    class="orb-drift pointer-events-none absolute left-1/2 top-20 z-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(8,105,121,0.12)_0%,rgba(56,189,248,0.06)_45%,transparent_72%)] blur-2xl"
+    id="heroOrb"
+    class="orb-drift pointer-events-none absolute left-1/2 top-20 z-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(8,105,121,0.14)_0%,rgba(56,189,248,0.08)_45%,transparent_72%)] blur-2xl transition-transform duration-300 ease-out"
     aria-hidden="true"
   ></div>
 
   <!-- Rich topographic contour lines -->
-  <svg class="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+  <svg class="contour-breathe pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
     <path d="M-80 120 C160 40, 380 220, 660 130 C940 40, 1180 200, 1520 90" stroke="#0b1026" stroke-opacity="0.065" stroke-width="1" />
     <path d="M-80 240 C200 160, 420 340, 720 240 C1000 140, 1220 310, 1520 210" stroke="#0b1026" stroke-opacity="0.06" stroke-width="1" />
     <path d="M-80 380 C220 290, 470 470, 780 370 C1060 270, 1280 430, 1520 340" stroke="#0b1026" stroke-opacity="0.055" stroke-width="1" />
@@ -22,7 +23,8 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
 
   <!-- Giant subtle PORTFOLIO watermark behind portrait -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-[195px] z-[1] -translate-y-1/2 select-none text-center font-display text-[clamp(64px,16vw,230px)] font-extrabold uppercase leading-none tracking-[0.06em] text-[#0b1026]/[0.05] lg:top-[46%]"
+    id="heroWatermark"
+    class="pointer-events-none absolute inset-x-0 top-[185px] z-[1] -translate-y-1/2 select-none text-center font-display text-[clamp(64px,16vw,230px)] font-extrabold uppercase leading-none tracking-[0.06em] text-[#0b1026]/[0.05] transition-transform duration-300 ease-out lg:top-[46%]"
     aria-hidden="true"
   >
     PORTFOLIO
@@ -31,13 +33,13 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
   <div class="relative z-10 mx-auto w-full max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="grid items-end gap-6 lg:grid-cols-[1fr_minmax(380px,540px)_280px] lg:gap-4">
       <!-- Left: Greeting + Name + Bio + Pill CTAs -->
-      <div class="reveal-up is-visible flex flex-col justify-center pb-4 lg:h-[700px] lg:pb-24 lg:pt-0">
+      <div class="hero-enter flex flex-col justify-center pb-4 lg:h-[700px] lg:pb-24 lg:pt-0">
         <div class="grid grid-cols-[minmax(0,1fr)_48%] items-end gap-1 sm:grid-cols-[minmax(0,1fr)_260px] lg:block">
           <div class="min-w-0">
             <p class="text-base font-medium tracking-wide text-[#4b5575] sm:text-xl">Hi, I'm</p>
             <h1 class="cond mt-1 text-[clamp(44px,5.8vw,82px)] leading-[0.98]">
-              <span class="block text-[#086979]">Nhem</span>
-              <span class="block text-[#0b1026]">Chan<span class="text-[#086979]">.</span></span>
+              <span class="text-shimmer block">Nhem</span>
+              <span class="block text-[#0b1026]">Chan<span class="inline-block animate-pulse text-[#086979]">.</span></span>
             </h1>
           </div>
 
@@ -76,7 +78,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
             aria-pressed="false"
             class="group inline-flex items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#0b1026] backdrop-blur-md transition hover:border-[#086979] hover:bg-white"
           >
-            <svg class="h-3.5 w-3.5 text-[#086979]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-3.5 w-3.5 text-[#086979] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 3l4 4-4 4" />
               <path d="M20 7H4" />
               <path d="M8 21l-4-4 4-4" />
@@ -96,7 +98,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       </div>
 
       <!-- Center: Transparent Cutout Portrait Grounded to Hero Bottom (Desktop) -->
-      <div class="reveal-up is-visible mx-auto hidden w-full max-w-[540px] self-end lg:block" style="transition-delay: 80ms;">
+      <div class="hero-enter mx-auto hidden w-full max-w-[540px] self-end lg:block" style="animation-delay: 90ms;">
         <div
           class="relative -mb-[2px] flex h-[740px] items-end justify-center overflow-hidden xl:h-[780px]"
           style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);"
@@ -124,14 +126,16 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       </div>
 
       <!-- Right: Bottom-Right Role Titles + Compact Stats -->
-      <aside class="reveal-up is-visible flex flex-col justify-end pb-20 text-right lg:h-[640px] lg:pb-16" style="transition-delay: 140ms;" aria-label="Role and overview">
+      <aside class="hero-enter flex flex-col justify-end pb-20 text-right lg:h-[640px] lg:pb-16" style="animation-delay: 160ms;" aria-label="Role and overview">
         <div class="border-t border-[#0b1026]/12 pt-5 lg:border-t-0 lg:pt-0">
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#086979] sm:text-sm">
-            Full-Stack &amp; Systems
-          </p>
-          <p class="cond mt-1.5 text-[clamp(28px,3.1vw,42px)] uppercase leading-[0.95] text-[#0b1026]">
-            Software<br class="hidden lg:inline" /> Developer
-          </p>
+          <div id="heroRoleWrap" class="transition-all duration-300 ease-out">
+            <p id="heroEyebrow" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#086979] sm:text-sm">
+              Full-Stack &amp; Systems
+            </p>
+            <p id="heroRole" class="cond mt-1.5 text-[clamp(28px,3.1vw,42px)] uppercase leading-[0.95] text-[#0b1026]">
+              Software<br class="hidden lg:inline" /> Developer
+            </p>
+          </div>
           <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#4b5575]">
             13 Projects · 30 Tools · Phnom Penh
           </p>
@@ -174,4 +178,47 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       el.classList.toggle("opacity-0", showingAlt);
     });
   });
+
+  // Smooth role title cycling in Hero
+  const roleWrap = document.getElementById("heroRoleWrap");
+  const eyebrowEl = document.getElementById("heroEyebrow");
+  const roleEl = document.getElementById("heroRole");
+  const roles = [
+    { eyebrow: "Full-Stack & Systems", title: 'Software<br class="hidden lg:inline" /> Developer' },
+    { eyebrow: "Live Production & IT", title: 'Broadcast<br class="hidden lg:inline" /> Engineer' },
+    { eyebrow: "Bots & Media Tooling", title: 'AI &<br class="hidden lg:inline" /> Automation' }
+  ];
+  let roleIdx = 0;
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReduced && roleWrap && eyebrowEl && roleEl) {
+    setInterval(() => {
+      roleWrap.classList.add("opacity-0", "translate-y-1.5");
+      setTimeout(() => {
+        roleIdx = (roleIdx + 1) % roles.length;
+        eyebrowEl.textContent = roles[roleIdx].eyebrow;
+        roleEl.innerHTML = roles[roleIdx].title;
+        roleWrap.classList.remove("opacity-0", "translate-y-1.5");
+      }, 260);
+    }, 3600);
+  }
+
+  // Subtle depth parallax on Hero mouse move
+  const heroSection = document.getElementById("top");
+  const heroWatermark = document.getElementById("heroWatermark");
+  const heroOrb = document.getElementById("heroOrb");
+
+  if (!prefersReduced && heroSection && (heroWatermark || heroOrb)) {
+    heroSection.addEventListener("pointermove", (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      if (heroWatermark) {
+        heroWatermark.style.transform = `translate3d(${nx * -18}px, calc(-50% + ${ny * -10}px), 0)`;
+      }
+      if (heroOrb) {
+        heroOrb.style.transform = `translate3d(calc(-50% + ${nx * 26}px), ${ny * 18}px, 0)`;
+      }
+    });
+  }
 </script>

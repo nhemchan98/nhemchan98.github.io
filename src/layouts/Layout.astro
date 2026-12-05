@@ -1,27 +1,25 @@
 ---
 const {
-  title = "Nhem Chan | Software Developer · Full-Stack & Live Production",
-  description = "Nhem Chan's portfolio — full-stack web applications, automation systems, and live broadcast engineering.",
-  image = "/og.png",
-  profilePage = false
+  title = "Nhem Chan | Software Developer",
+  ogTitle = "Software Developer · Full-Stack & Broadcast",
+  description = "Building modern web applications, backend systems, AI automation, and reliable live broadcast workflows in Phnom Penh, Cambodia.",
+  image = "/og.png?v=3"
 } = Astro.props;
-import portraitImage from "../assets/nhem-chan-full.png";
 const siteUrl = "https://nhemchan.me";
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
-const personId = "https://nhemchan.me/#person";
+const socialImage = new URL(image, siteUrl).toString();
 const personSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": personId,
+      "@id": "https://nhemchan.me/#person",
       "name": "Nhem Chan",
       "alternateName": "Chan-IT",
-      "url": "https://nhemchan.me/",
-      "image": new URL(portraitImage.src, siteUrl).toString(),
-      "jobTitle": "Full-Stack Software Developer and Broadcast Engineer",
-      "knowsAbout": ["Full-Stack Development", "Software Engineering", "Web Applications", "AI Automation", "Cloud Computing", "Broadcast Engineering"],
-      "description": "Software developer building modern web applications, automation systems, and reliable live production systems.",
+      "url": siteUrl,
+      "image": socialImage,
+      "jobTitle": "Full-Stack Developer",
+      "description": "Software developer building web applications, backend services, AI tools, automation, and live production systems.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Phnom Penh",
@@ -29,20 +27,32 @@ const personSchema = {
       },
       "sameAs": [
         "https://github.com/nhemchan98",
+        "https://t.me/nhemchan",
+        "https://solo.to/nhemchan",
         "https://www.instagram.com/nhemchan98",
         "https://www.youtube.com/@mrrchanofficial98",
-        "https://web.facebook.com/nhemchan88",
-        "https://t.me/nhemchan",
-        "https://solo.to/nhemchan"
+        "https://web.facebook.com/nhemchan88"
       ]
     },
     {
-      "@type": "ProfilePage",
-      "@id": "https://nhemchan.me/#profile",
+      "@type": "WebSite",
+      "@id": "https://nhemchan.me/#website",
       "url": "https://nhemchan.me/",
+      "name": "Nhem Chan",
+      "alternateName": "Nhem Chan Portfolio",
+      "description": description,
+      "inLanguage": "en",
+      "publisher": { "@id": "https://nhemchan.me/#person" }
+    },
+    ...(Astro.url.pathname === "/" ? [{
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profile`,
+      "url": `${siteUrl}/`,
       "name": "Nhem Chan | Personal Website",
-      "mainEntity": { "@id": personId }
-    }
+      "mainEntity": {
+        "@id": `${siteUrl}/#person`
+      }
+    }] : [])
   ]
 };
 ---
@@ -51,23 +61,30 @@ const personSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
     <meta name="author" content="Nhem Chan" />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#eef3f4" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Nhem Chan" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, "https://nhemchan.me").toString()} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nhem Chan — Software Developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, "https://nhemchan.me").toString()} />
-    {profilePage && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -132,6 +149,14 @@ const personSchema = {
         window.addEventListener("scroll", updateProgress, { passive: true });
         updateProgress();
       }
+
+      document.querySelectorAll<HTMLElement>(".spotlight-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
     </script>
   </body>
 </html>

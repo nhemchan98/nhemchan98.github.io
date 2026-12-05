@@ -274,7 +274,8 @@ const filters = [
         return (
           <button
             type="button"
-            class={`gallery-item group relative overflow-hidden rounded-2xl border border-[#0b1026]/12 bg-[#0b1026] text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#086979] hover:shadow-xl ${spanClass}`}
+            class={`gallery-item reveal-up group relative overflow-hidden rounded-2xl border border-[#0b1026]/12 bg-[#0b1026] text-left shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#086979] hover:shadow-xl ${spanClass}`}
+            style={`transition-delay: ${(index % 4) * 55}ms;`}
             data-index={index}
             data-span={spanClass}
             data-src={item.modalSrc}

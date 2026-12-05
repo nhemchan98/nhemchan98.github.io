@@ -251,6 +251,93 @@ body {
   filter: blur(0);
 }
 
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.75s var(--ease) both;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(110deg, #086979 0%, #0ea5e9 45%, #086979 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+@keyframes contourBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.015);
+  }
+}
+
+.contour-breathe {
+  animation: contourBreathe 14s ease-in-out infinite;
+}
+
+@keyframes signalStep {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  18%, 32% {
+    border-color: rgba(255, 212, 59, 0.72);
+    background-color: rgba(255, 212, 59, 0.12);
+    box-shadow: 0 0 20px -8px rgba(255, 212, 59, 0.5);
+  }
+}
+
+.signal-node {
+  animation: signalStep 4.8s ease-in-out infinite;
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 212, 59, 0.11),
+    transparent 70%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 /* Gentle ambient float for hero aura & portrait */
 @keyframes floatGentle {
   0%, 100% {
