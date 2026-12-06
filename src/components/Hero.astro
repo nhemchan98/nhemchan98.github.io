@@ -21,6 +21,16 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
     <ellipse cx="1220" cy="540" rx="230" ry="135" stroke="#0b1026" stroke-opacity="0.055" stroke-width="1" />
   </svg>
 
+  <!-- Floating Plus (+) Geometric Particles -->
+  <div class="pointer-events-none absolute inset-0 z-[2] overflow-hidden select-none" aria-hidden="true">
+    <span class="plus-particle absolute left-[10%] top-[22%] font-mono text-sm font-bold text-[#086979]/55" style="animation-delay: 0s;">+</span>
+    <span class="plus-particle absolute left-[28%] top-[16%] font-mono text-xs font-bold text-[#38bdf8]/70" style="animation-delay: 1.4s;">+</span>
+    <span class="plus-particle absolute right-[24%] top-[20%] font-mono text-base font-bold text-[#086979]/50" style="animation-delay: 2.6s;">+</span>
+    <span class="plus-particle absolute right-[11%] top-[36%] font-mono text-sm font-bold text-[#ffd43b]/85" style="animation-delay: 0.8s;">+</span>
+    <span class="plus-particle absolute left-[18%] bottom-[26%] font-mono text-xs font-bold text-[#0b1026]/35" style="animation-delay: 3.3s;">+</span>
+    <span class="plus-particle absolute right-[30%] bottom-[28%] font-mono text-sm font-bold text-[#086979]/55" style="animation-delay: 1.9s;">+</span>
+  </div>
+
   <!-- Giant subtle PORTFOLIO watermark behind portrait -->
   <div
     id="heroWatermark"
@@ -89,7 +99,7 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
 
           <a
             href="#work"
-            class="inline-flex items-center gap-2 rounded-full border border-[#086979] bg-[#086979] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#0b1026] hover:bg-[#0b1026]"
+            class="light-sweep inline-flex items-center gap-2 rounded-full border border-[#086979] bg-[#086979] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#0b1026] hover:bg-[#0b1026]"
           >
             <span>View Projects</span>
             <span aria-hidden="true">↗</span>
@@ -143,6 +153,9 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
       </aside>
     </div>
   </div>
+
+  <!-- Saber Energy Line along Hero bottom edge -->
+  <div class="saber-track pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-[#0b1026]/10" aria-hidden="true"></div>
 
   <!-- Bottom center scroll cue -->
   <a

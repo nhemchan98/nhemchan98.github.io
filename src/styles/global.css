@@ -299,6 +299,97 @@ body {
   animation: contourBreathe 14s ease-in-out infinite;
 }
 
+/* Saber Energy Line traveling along hairline tracks */
+.saber-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.saber-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(8, 105, 121, 0.4) 25%,
+    #38bdf8 65%,
+    #ffd43b 90%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+  animation: saberRun 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes saberRun {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* Floating Plus (+) geometric particles */
+@keyframes plusFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(45deg) scale(1.18);
+    opacity: 0.75;
+  }
+}
+
+.plus-particle {
+  animation: plusFloat 7s ease-in-out infinite;
+}
+
+/* Auto + Hover Light Sweep for primary CTA */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -75%;
+  width: 50%;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent
+  );
+  animation: lightSweepAuto 5.5s ease-in-out infinite;
+}
+
+@keyframes lightSweepAuto {
+  0%, 62% {
+    left: -75%;
+  }
+  100% {
+    left: 145%;
+  }
+}
+
 @keyframes signalStep {
   0%, 100% {
     border-color: rgba(255, 255, 255, 0.12);
