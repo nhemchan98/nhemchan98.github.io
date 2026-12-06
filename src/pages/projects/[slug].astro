@@ -24,10 +24,26 @@ export function getStaticPaths() {
 }
 
 const { project, prevProject, nextProject } = Astro.props;
+const slug = toSlug(project.title);
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": `https://nhemchan.me/projects/${slug}#work`,
+  "name": project.title,
+  "description": project.description,
+  "url": `https://nhemchan.me/projects/${slug}`,
+  "datePublished": project.year,
+  "keywords": project.tags.join(", "),
+  "author": {
+    "@id": "https://nhemchan.me/#person"
+  },
+  "sameAs": project.href
+};
 ---
-<Layout title={`${project.title} | Nhem Chan`} description={project.description}>
+<Layout title={`${project.title} | Nhem Chan`} ogTitle={project.title} description={project.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(projectSchema)} />
   <Navbar />
-  <main id="main-content" class="mx-auto min-h-screen max-w-[1120px] px-[clamp(16px,5vw,72px)] py-16">
+  <main id="main-content" class="mx-auto min-h-screen max-w-[1120px] px-[clamp(16px,5vw,72px)] pt-24 pb-16">
     <a href="/#work" class="cut-btn">
       ← Back to work
     </a>
