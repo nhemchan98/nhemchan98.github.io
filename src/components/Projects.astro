@@ -15,7 +15,7 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
         href="https://github.com/nhemchan98?tab=repositories"
         target="_blank"
         rel="noreferrer"
-        class="cut-btn self-start sm:self-auto"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/80 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b1026] transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]"
       >
         All repositories ↗
       </a>
@@ -38,10 +38,12 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
     <div id="projectsGrid" class="grid gap-6 md:grid-cols-2">
       {projects.map((project, idx) => {
         const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const isExtra = idx >= 6;
         return (
           <article
             data-category={project.category}
-            class="project-card reveal-up group flex flex-col justify-between rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#086979]/55 hover:shadow-xl sm:p-6"
+            data-extra={isExtra ? "true" : "false"}
+            class={`project-card reveal-up group flex flex-col justify-between rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#086979]/55 hover:shadow-xl sm:p-6 ${isExtra ? "hidden" : ""}`}
             style={`transition-delay: ${(idx % 2) * 70}ms;`}
           >
             <div>
@@ -115,25 +117,73 @@ const categories = ["All", "AI & Bots", "Web & Systems", "Production & Tools"] a
         );
       })}
     </div>
+
+    {projects.length > 6 && (
+      <div id="projectsToggleWrap" class="mt-8 flex justify-center">
+        <button
+          id="projectsToggleBtn"
+          type="button"
+          aria-expanded="false"
+          class="inline-flex items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/85 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0b1026] shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]"
+        >
+          <span id="projectsToggleLabel">Show All {projects.length} Projects</span>
+          <span id="projectsToggleArrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    )}
   </div>
 </section>
 
 <script>
   const filterBtns = document.querySelectorAll<HTMLButtonElement>(".project-filter-btn");
   const projectCards = document.querySelectorAll<HTMLElement>("#projectsGrid .project-card");
+  const toggleWrap = document.getElementById("projectsToggleWrap");
+  const toggleBtn = document.getElementById("projectsToggleBtn");
+  const toggleLabel = document.getElementById("projectsToggleLabel");
+  const toggleArrow = document.getElementById("projectsToggleArrow");
+  let showAll = false;
+  let activeCategory = "All";
+
+  const applyProjectsVisibility = () => {
+    projectCards.forEach((card) => {
+      const matchesCategory = activeCategory === "All" || card.dataset.category === activeCategory;
+      const isExtra = card.dataset.extra === "true";
+      const visible = matchesCategory && (activeCategory !== "All" || showAll || !isExtra);
+      card.classList.toggle("hidden", !visible);
+      if (visible) {
+        card.classList.remove("reveal-pending");
+        card.classList.add("is-visible");
+      }
+    });
+
+    if (toggleWrap) {
+      toggleWrap.classList.toggle("hidden", activeCategory !== "All");
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", String(showAll));
+    }
+    if (toggleLabel) {
+      toggleLabel.textContent = showAll ? "Show Fewer Projects" : `Show All ${projectCards.length} Projects`;
+    }
+    if (toggleArrow) {
+      toggleArrow.textContent = showAll ? "↑" : "↓";
+    }
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    showAll = !showAll;
+    applyProjectsVisibility();
+  });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const selected = btn.dataset.filter || "All";
+      activeCategory = btn.dataset.filter || "All";
 
       filterBtns.forEach((b) => {
         b.setAttribute("aria-selected", String(b === btn));
       });
 
-      projectCards.forEach((card) => {
-        const matches = selected === "All" || card.dataset.category === selected;
-        card.classList.toggle("hidden", !matches);
-      });
+      applyProjectsVisibility();
     });
   });
 </script>

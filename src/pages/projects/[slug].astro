@@ -44,11 +44,11 @@ const projectSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(projectSchema)} />
   <Navbar />
   <main id="main-content" class="mx-auto min-h-screen max-w-[1120px] px-[clamp(16px,5vw,72px)] pt-24 pb-16">
-    <a href="/#work" class="cut-btn">
+    <a href="/#work" class="inline-flex items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/80 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b1026] transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]">
       ← Back to work
     </a>
 
-    <div class="cut-frame mt-8 overflow-hidden border border-[#0b1026]/15 bg-[#0b1026]">
+    <div class="mt-8 overflow-hidden rounded-2xl border border-[#0b1026]/12 bg-[#0b1026] shadow-sm">
       <Image src={project.image} alt={project.title} width={1120} format="webp" quality={90} class="aspect-[16/9] w-full object-cover" />
     </div>
 
@@ -58,10 +58,10 @@ const projectSchema = {
           <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#086979]">
             {project.number} / Case Study
           </span>
-          <span class="border border-[#0b1026]/20 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">
+          <span class="rounded-full border border-[#0b1026]/15 bg-white/80 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">
             {project.category}
           </span>
-          <span class="border border-[#086979]/30 bg-[#086979]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#086979]">
+          <span class="rounded-full border border-[#086979]/30 bg-[#086979]/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#086979]">
             {project.status}
           </span>
         </div>
@@ -87,16 +87,16 @@ const projectSchema = {
         </div>
 
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href={project.href} target="_blank" rel="noreferrer" class="cut-btn-solid">
+          <a href={project.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#086979] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#0b1026]">
             {project.href.includes("github.com") ? "Open repository ↗" : "Visit live site ↗"}
           </a>
-          <a href="/#contact" class="cut-btn">
+          <a href="/#contact" class="inline-flex items-center gap-2 rounded-full border border-[#0b1026]/20 bg-white/80 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b1026] transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]">
             Discuss a similar build
           </a>
         </div>
       </div>
 
-      <aside class="hud h-fit p-6">
+      <aside class="h-fit rounded-2xl border border-[#0b1026]/12 bg-white/85 p-6 shadow-sm backdrop-blur-sm">
         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#086979]">Project Details</p>
 
         <div class="mt-5 space-y-4 border-t border-[#0b1026]/15 pt-4">
@@ -116,7 +116,7 @@ const projectSchema = {
             <p class="font-mono text-xs uppercase tracking-wider text-[#4b5575]">Stack</p>
             <div class="mt-2 flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
-                <span class="border border-[#0b1026]/15 bg-white/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#0b1026]">
+                <span class="rounded-md bg-[#eef3f4] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#0b1026]">
                   {tag}
                 </span>
               ))}
@@ -127,13 +127,13 @@ const projectSchema = {
     </div>
 
     <div class="mt-16 grid gap-4 border-t border-[#0b1026]/15 pt-8 sm:grid-cols-2">
-      <a href={`/projects/${toSlug(prevProject.title)}`} class="hud p-5">
+      <a href={`/projects/${toSlug(prevProject.title)}`} class="group rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]">
         <p class="font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">← Previous project</p>
-        <p class="mt-1 font-display text-lg font-bold text-[#0b1026]">{prevProject.title}</p>
+        <p class="mt-1 font-display text-lg font-bold text-[#0b1026] group-hover:text-[#086979]">{prevProject.title}</p>
       </a>
-      <a href={`/projects/${toSlug(nextProject.title)}`} class="hud p-5 text-right">
+      <a href={`/projects/${toSlug(nextProject.title)}`} class="group rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 text-right shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]">
         <p class="font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Next project →</p>
-        <p class="mt-1 font-display text-lg font-bold text-[#0b1026]">{nextProject.title}</p>
+        <p class="mt-1 font-display text-lg font-bold text-[#0b1026] group-hover:text-[#086979]">{nextProject.title}</p>
       </a>
     </div>
   </main>
