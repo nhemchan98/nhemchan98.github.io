@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import portraitImg from "../assets/nhem-chan-full.png";
+import { projects } from "../data/projects";
+import "../styles/global.css";
+
+const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
+
+const officialProfiles = [
+  { platform: "GitHub", handle: "@nhemchan98", status: "Verified", href: "https://github.com/nhemchan98" },
+  { platform: "YouTube", handle: "@nhem.chan.98", status: "Verified", href: "https://www.youtube.com/@nhem.chan.98" },
+  { platform: "Facebook", handle: "nhemchan88", status: "Official", href: "https://web.facebook.com/nhemchan88" },
+  { platform: "Instagram", handle: "@nhemchan98", status: "Official", href: "https://www.instagram.com/nhemchan98" },
+  { platform: "Spotify", handle: "Artist Profile", status: "Official", href: "https://open.spotify.com/artist/5lKbQxZPoCA3OrxMdL3Pv9" },
+  { platform: "Buy Me a Coffee", handle: "channhem20b", status: "Official", href: "https://buymeacoffee.com/channhem20b" },
+  { platform: "Solo.to", handle: "solo.to/nhemchan", status: "Official", href: "https://solo.to/nhemchan" }
+];
+
+const expertise = [
+  {
+    area: "Full-Stack Development",
+    summary: "End-to-end web applications, REST/edge APIs, and desktop tooling using TypeScript, Astro, Next.js, React, Node.js, Hono, and PostgreSQL."
+  },
+  {
+    area: "AI & Automation",
+    summary: "LLM-powered workflows, Telegram bots, neural voice cloning interfaces, and automated media/content pipelines with Python, Gemini, and Ollama."
+  },
+  {
+    area: "IT & Live Production",
+    summary: "Multi-camera broadcast switching, hardware encoding, Windows workstations, Docker containers, and zero-drop live event engineering."
+  }
+];
+---
+<Layout
+  title="About Nhem Chan | Software Developer"
+  ogTitle="About Nhem Chan — Software Engineer"
+  description="Official profile of Nhem Chan (Chan-IT): full-stack software developer, AI automation builder, and live broadcast engineer based in Phnom Penh, Cambodia."
+>
+  <Navbar />
+  <main id="main-content" class="bg-[#eef3f4] pt-24 pb-16 text-[#0b1026]">
+    <div class="mx-auto max-w-[1120px] px-[clamp(16px,5vw,72px)]">
+      <a href="/" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#086979] transition hover:text-[#0b1026]">
+        ← Back to Portfolio
+      </a>
+
+      <!-- 1. Introduction -->
+      <section class="mt-6 grid items-center gap-8 rounded-3xl border border-[#0b1026]/12 bg-white/85 p-6 shadow-sm sm:p-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#086979]">
+            Official Profile · Chan-IT
+          </p>
+          <h1 class="cond mt-3 text-[clamp(38px,5vw,64px)] text-[#0b1026]">
+            Who is Nhem Chan?
+          </h1>
+          <p class="mt-4 text-base leading-7 text-[#4b5575]">
+            Nhem Chan is a software developer and broadcast engineer based in Phnom Penh, Cambodia, with a Computer Science background from the Royal University of Phnom Penh (RUPP). He builds full-stack web applications, AI automation workflows, desktop media tools, and reliable live production systems.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2.5 font-mono text-xs">
+            <span class="rounded-full bg-[#086979] px-3.5 py-1.5 font-semibold text-white">Software Engineer</span>
+            <span class="rounded-full border border-[#0b1026]/15 bg-[#eef3f4] px-3.5 py-1.5 text-[#0b1026]">Phnom Penh, Cambodia</span>
+            <span class="rounded-full border border-[#0b1026]/15 bg-[#eef3f4] px-3.5 py-1.5 text-[#0b1026]">RUPP Computer Science</span>
+          </div>
+        </div>
+
+        <div class="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#0b1026]/10 bg-[#eef3f4] pt-4">
+          <Image
+            src={portraitImg}
+            alt="Nhem Chan portrait"
+            width={560}
+            format="webp"
+            quality={90}
+            class="h-full w-full object-contain object-bottom"
+          />
+        </div>
+      </section>
+
+      <!-- 2 & 3. Professional Profile & Technical Expertise -->
+      <section class="mt-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#086979]">Professional Profile</p>
+        <h2 class="cond mt-2 text-3xl text-[#0b1026]">Technical Expertise</h2>
+        <div class="mt-5 grid gap-5 md:grid-cols-3">
+          {expertise.map((item) => (
+            <div class="rounded-2xl border border-[#0b1026]/12 bg-white/85 p-6 shadow-sm">
+              <h3 class="font-display text-lg font-bold text-[#0b1026]">{item.area}</h3>
+              <p class="mt-2.5 text-sm leading-6 text-[#4b5575]">{item.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 4. Projects -->
+      <section class="mt-12">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#086979]">Shipped Work</p>
+            <h2 class="cond mt-2 text-3xl text-[#0b1026]">Selected Software Projects</h2>
+          </div>
+          <a href="/#work" class="font-mono text-xs font-semibold uppercase tracking-wider text-[#086979] hover:text-[#0b1026]">
+            View All 13 Projects ↗
+          </a>
+        </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          {featuredProjects.map((project) => {
+            const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            return (
+              <a
+                href={`/projects/${slug}`}
+                class="group rounded-2xl border border-[#0b1026]/12 bg-white/85 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]"
+              >
+                <div class="flex items-center justify-between font-mono text-xs text-[#4b5575]">
+                  <span class="font-bold text-[#086979]">{project.number} · {project.category}</span>
+                  <span>{project.year}</span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-[#0b1026] group-hover:text-[#086979]">{project.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#4b5575]">{project.description}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- 5. Experience -->
+      <section class="mt-12 rounded-3xl border border-[#0b1026]/12 bg-[#0b1026] p-6 text-[#eef3f4] sm:p-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">Background</p>
+        <h2 class="cond mt-2 text-3xl text-white">Experience &amp; Engineering Focus</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-[#eef3f4]/15 bg-[#eef3f4]/[0.04] p-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#ffd43b]">Software &amp; AI Systems</p>
+            <p class="mt-2 text-sm leading-6 text-[#aab3cf]">
+              Designing full-stack platforms, e-commerce and business management systems, Telegram research and weather bots, and cross-platform media utilities.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[#eef3f4]/15 bg-[#eef3f4]/[0.04] p-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#ffd43b]">Live Broadcast &amp; IT</p>
+            <p class="mt-2 text-sm leading-6 text-[#aab3cf]">
+              Operating multi-camera control rooms, hardware capture workstations, show-control automation scripts, and real-time on-air diagnostics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Official Profiles -->
+      <section class="mt-12">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#086979]">Identity Registry</p>
+        <h2 class="cond mt-2 text-3xl text-[#0b1026]">Official Profiles</h2>
+        <div class="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {officialProfiles.map((profile) => (
+            <a
+              href={profile.href}
+              target="_blank"
+              rel="noreferrer me"
+              class="group flex flex-col justify-between rounded-2xl border border-[#0b1026]/12 bg-white/85 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#086979]">{profile.platform}</span>
+                <span class="rounded-full bg-[#eef3f4] px-2 py-0.5 font-mono text-[10px] text-[#4b5575]">{profile.status}</span>
+              </div>
+              <p class="mt-3 truncate font-display text-base font-bold text-[#0b1026] group-hover:text-[#086979]">{profile.handle} ↗</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>
