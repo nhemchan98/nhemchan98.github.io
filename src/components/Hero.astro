@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import portraitBaseImg from "../assets/nhem-chan-full.png";
 import portraitAltImg from "../assets/nhem-chan-black.png";
+import Hero3D from "./Hero3D.astro";
 ---
 <section id="top" class="relative isolate flex items-start overflow-hidden bg-[#eef3f4] pt-12 pb-4 text-[#0b1026] lg:min-h-[100svh] lg:items-end lg:pb-0 lg:pt-14">
   <!-- Ambient soft studio glow behind portrait -->
@@ -30,6 +31,9 @@ import portraitAltImg from "../assets/nhem-chan-black.png";
     <span class="plus-particle absolute left-[18%] bottom-[26%] font-mono text-xs font-bold text-[#0b1026]/35" style="animation-delay: 3.3s;">+</span>
     <span class="plus-particle absolute right-[30%] bottom-[28%] font-mono text-sm font-bold text-[#086979]/55" style="animation-delay: 1.9s;">+</span>
   </div>
+
+  <!-- Interactive Three.js 3D Objects -->
+  <Hero3D />
 
   <!-- Giant subtle PORTFOLIO watermark behind portrait -->
   <div

@@ -1,0 +1,388 @@
+---
+---
+
+<canvas
+  id="hero3dCanvas"
+  class="pointer-events-none absolute inset-0 z-[3] h-full w-full"
+  aria-hidden="true"></canvas>
+
+<script>
+  import * as THREE from "three";
+
+  function initHero3D() {
+    const canvas = document.getElementById("hero3dCanvas") as HTMLCanvasElement | null;
+    const heroSection = document.getElementById("top");
+    if (!canvas || !heroSection) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0, 9.5);
+
+    // Lighting matching the #eef3f4 / #086979 / #38bdf8 / #ffd43b editorial palette
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.35);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(5, 6, 7);
+    scene.add(keyLight);
+
+    const tealFill = new THREE.PointLight(0x38bdf8, 3.2, 18);
+    tealFill.position.set(-5, 2, 4);
+    scene.add(tealFill);
+
+    const goldRim = new THREE.PointLight(0xffd43b, 2.6, 16);
+    goldRim.position.set(5, -2, 4);
+    scene.add(goldRim);
+
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    type InteractiveItem = {
+      mesh: THREE.Object3D;
+      basePos: THREE.Vector3;
+      baseScale: number;
+      floatSpeed: number;
+      floatAmp: number;
+      floatPhase: number;
+      rotSpeed: THREE.Vector3;
+      hoverProgress: number;
+      impulse: number;
+      hitMesh: THREE.Mesh;
+    };
+
+    const interactiveItems: InteractiveItem[] = [];
+    const hitTargets: THREE.Mesh[] = [];
+
+    // 1. Left-upper: Teal / Sky Geometric Icosahedron (wireframe + translucent core)
+    const icoGroup = new THREE.Group();
+    const icoSolid = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.76, 0),
+      new THREE.MeshStandardMaterial({
+        color: 0x086979,
+        roughness: 0.28,
+        metalness: 0.62,
+        transparent: true,
+        opacity: 0.24,
+      })
+    );
+    const icoWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.8, 0),
+      new THREE.MeshBasicMaterial({
+        color: 0x086979,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.48,
+      })
+    );
+    icoGroup.add(icoSolid, icoWire);
+    worldGroup.add(icoGroup);
+    interactiveItems.push({
+      mesh: icoGroup,
+      basePos: new THREE.Vector3(-4.1, 1.85, -0.6),
+      baseScale: 1,
+      floatSpeed: 1.05,
+      floatAmp: 0.2,
+      floatPhase: 0.4,
+      rotSpeed: new THREE.Vector3(0.004, 0.007, 0.002),
+      hoverProgress: 0,
+      impulse: 0,
+      hitMesh: icoSolid,
+    });
+    hitTargets.push(icoSolid);
+
+    // 2. Right-upper: Warm Gold / Amber Torus Knot
+    const torusKnot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.5, 0.16, 84, 16),
+      new THREE.MeshStandardMaterial({
+        color: 0x0e7490,
+        emissive: 0x086979,
+        emissiveIntensity: 0.22,
+        roughness: 0.22,
+        metalness: 0.78,
+        transparent: true,
+        opacity: 0.85,
+      })
+    );
+    worldGroup.add(torusKnot);
+    interactiveItems.push({
+      mesh: torusKnot,
+      basePos: new THREE.Vector3(4.15, 1.7, -0.4),
+      baseScale: 1,
+      floatSpeed: 0.9,
+      floatAmp: 0.22,
+      floatPhase: 2.1,
+      rotSpeed: new THREE.Vector3(0.005, -0.006, 0.003),
+      hoverProgress: 0,
+      impulse: 0,
+      hitMesh: torusKnot,
+    });
+    hitTargets.push(torusKnot);
+
+    // 3. Right-lower: Gold & Sky Faceted Octahedron Crystal
+    const octaGroup = new THREE.Group();
+    const octaCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.55, 0),
+      new THREE.MeshStandardMaterial({
+        color: 0xffd43b,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.18,
+        roughness: 0.2,
+        metalness: 0.72,
+        transparent: true,
+        opacity: 0.88,
+      })
+    );
+    const octaWire = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.66, 0),
+      new THREE.MeshBasicMaterial({
+        color: 0x086979,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35,
+      })
+    );
+    octaGroup.add(octaCore, octaWire);
+    worldGroup.add(octaGroup);
+    interactiveItems.push({
+      mesh: octaGroup,
+      basePos: new THREE.Vector3(3.85, -1.75, 0.1),
+      baseScale: 1,
+      floatSpeed: 1.25,
+      floatAmp: 0.18,
+      floatPhase: 3.7,
+      rotSpeed: new THREE.Vector3(-0.006, 0.008, 0.004),
+      hoverProgress: 0,
+      impulse: 0,
+      hitMesh: octaCore,
+    });
+    hitTargets.push(octaCore);
+
+    // 4. Left-lower: Dual-ring Gyroscope Torus
+    const ringGroup = new THREE.Group();
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.56, 0.045, 16, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        roughness: 0.25,
+        metalness: 0.8,
+        transparent: true,
+        opacity: 0.8,
+      })
+    );
+    const innerCore = new THREE.Mesh(
+      new THREE.DodecahedronGeometry(0.24, 0),
+      new THREE.MeshStandardMaterial({
+        color: 0x086979,
+        roughness: 0.2,
+        metalness: 0.7,
+      })
+    );
+    ringGroup.add(outerRing, innerCore);
+    worldGroup.add(ringGroup);
+    interactiveItems.push({
+      mesh: ringGroup,
+      basePos: new THREE.Vector3(-3.95, -1.55, 0.15),
+      baseScale: 1,
+      floatSpeed: 1.12,
+      floatAmp: 0.16,
+      floatPhase: 1.3,
+      rotSpeed: new THREE.Vector3(0.007, 0.005, -0.004),
+      hoverProgress: 0,
+      impulse: 0,
+      hitMesh: outerRing,
+    });
+    hitTargets.push(outerRing);
+
+    // 5. Subtle 3D Orbiting Particle Halo
+    const particleCount = 72;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      const angle = (i / particleCount) * Math.PI * 2;
+      const radius = 3.2 + (i % 5) * 0.55;
+      const yOffset = ((i % 7) - 3) * 0.55;
+      particlePositions[i * 3] = Math.cos(angle) * radius;
+      particlePositions[i * 3 + 1] = yOffset;
+      particlePositions[i * 3 + 2] = Math.sin(angle) * radius * 0.45 - 1.2;
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0x086979,
+      size: 0.055,
+      transparent: true,
+      opacity: 0.42,
+      sizeAttenuation: true,
+    });
+    const particleRing = new THREE.Points(particleGeo, particleMat);
+    worldGroup.add(particleRing);
+
+    // Responsive sizing & placement
+    let width = 0;
+    let height = 0;
+    const updateSize = () => {
+      const rect = heroSection.getBoundingClientRect();
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+
+      // Keep 3D objects framed nicely on mobile vs desktop
+      const isCompact = width < 960;
+      const spreadX = isCompact ? 0.54 : 1;
+      const scaleFactor = isCompact ? 0.68 : 1;
+      interactiveItems[0].basePos.set(-4.1 * spreadX, isCompact ? 2.15 : 1.85, -0.6);
+      interactiveItems[1].basePos.set(4.15 * spreadX, isCompact ? 2.0 : 1.7, -0.4);
+      interactiveItems[2].basePos.set(3.85 * spreadX, isCompact ? -1.95 : -1.75, 0.1);
+      interactiveItems[3].basePos.set(-3.95 * spreadX, isCompact ? -1.85 : -1.55, 0.15);
+      interactiveItems.forEach((item) => {
+        item.baseScale = scaleFactor;
+      });
+    };
+    updateSize();
+
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(heroSection);
+
+    // Pointer parallax & Raycaster hover/click interaction
+    const pointerNdc = new THREE.Vector2(99, 99);
+    const targetParallax = new THREE.Vector2(0, 0);
+    const currentParallax = new THREE.Vector2(0, 0);
+    const raycaster = new THREE.Raycaster();
+    let hoveredHit: THREE.Object3D | null = null;
+
+    const updatePointer = (e: PointerEvent) => {
+      const rect = heroSection.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      pointerNdc.set(nx, ny);
+      targetParallax.set(nx * 0.42, ny * 0.28);
+    };
+
+    const handlePointerLeave = () => {
+      pointerNdc.set(99, 99);
+      targetParallax.set(0, 0);
+      hoveredHit = null;
+    };
+
+    const handleClick = (e: PointerEvent) => {
+      updatePointer(e);
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(hitTargets, false);
+      if (hits.length > 0) {
+        const hitObj = hits[0].object;
+        const matched = interactiveItems.find((item) => item.hitMesh === hitObj);
+        if (matched) matched.impulse = 1;
+      } else {
+        // Gentle ripple impulse across all objects on hero click
+        interactiveItems.forEach((item, idx) => {
+          item.impulse = Math.max(item.impulse, 0.45 - idx * 0.05);
+        });
+      }
+    };
+
+    heroSection.addEventListener("pointermove", updatePointer, { passive: true });
+    heroSection.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+    heroSection.addEventListener("pointerdown", handleClick, { passive: true });
+
+    // Pause rendering when Hero is scrolled out of view
+    let isVisible = true;
+    let rafId = 0;
+    const clock = new THREE.Clock();
+
+    const renderFrame = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+
+      const elapsed = clock.getElapsedTime();
+
+      currentParallax.lerp(targetParallax, 0.06);
+      worldGroup.rotation.y = currentParallax.x * 0.25;
+      worldGroup.rotation.x = -currentParallax.y * 0.18;
+      worldGroup.position.x = currentParallax.x * 0.35;
+      worldGroup.position.y = currentParallax.y * 0.22;
+
+      // Raycast for hover state
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(hitTargets, false);
+      hoveredHit = hits.length > 0 ? hits[0].object : null;
+
+      interactiveItems.forEach((item) => {
+        const isHovered = hoveredHit === item.hitMesh;
+        item.hoverProgress += ((isHovered ? 1 : 0) - item.hoverProgress) * 0.1;
+        item.impulse *= 0.92;
+
+        const floatY = prefersReducedMotion
+          ? 0
+          : Math.sin(elapsed * item.floatSpeed + item.floatPhase) * item.floatAmp;
+
+        item.mesh.position.set(
+          item.basePos.x,
+          item.basePos.y + floatY,
+          item.basePos.z + item.hoverProgress * 0.35
+        );
+
+        const targetScale =
+          item.baseScale * (1 + item.hoverProgress * 0.22 + item.impulse * 0.28);
+        item.mesh.scale.setScalar(targetScale);
+
+        if (!prefersReducedMotion) {
+          const speedBoost = 1 + item.hoverProgress * 2.4 + item.impulse * 5.5;
+          item.mesh.rotation.x += item.rotSpeed.x * speedBoost;
+          item.mesh.rotation.y += item.rotSpeed.y * speedBoost;
+          item.mesh.rotation.z += item.rotSpeed.z * speedBoost;
+        }
+      });
+
+      if (!prefersReducedMotion) {
+        particleRing.rotation.y = elapsed * 0.08 + currentParallax.x * 0.15;
+        particleRing.rotation.z = Math.sin(elapsed * 0.2) * 0.06;
+      }
+
+      renderer.render(scene, camera);
+
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !rafId) {
+          clock.getDelta();
+          renderFrame();
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(heroSection);
+
+    renderFrame();
+  }
+
+  initHero3D();
+</script>
