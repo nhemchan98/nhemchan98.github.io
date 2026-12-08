@@ -1,388 +1,541 @@
 ---
+import { Image } from "astro:assets";
+import portraitWhite from "../assets/nhem-chan-full.png";
+
+const socials = [
+  {
+    label: "GitHub",
+    href: "https://github.com/nhemchan98",
+    icon: "github",
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@mrrchanofficial98",
+    icon: "youtube",
+  },
+  {
+    label: "Facebook",
+    href: "https://web.facebook.com/nhemchan88",
+    icon: "facebook",
+  },
+  {
+    label: "Email",
+    href: "mailto:nhemchan11@gmail.com",
+    icon: "mail",
+  },
+];
 ---
 
-<canvas
-  id="hero3dCanvas"
-  class="pointer-events-none absolute inset-0 z-[3] h-full w-full"
-  aria-hidden="true"></canvas>
+<section
+  id="hero"
+  class="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#080d17] text-white select-none"
+>
+  <!-- Ambient Teal & Purple Rim Lighting Glows (behind 3D canvas & portrait) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute left-1/2 top-[56%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/25 blur-[110px] sm:h-[560px] sm:w-[560px]"></div>
+    <div class="absolute left-[58%] top-[44%] h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/25 blur-[120px] sm:h-[420px] sm:w-[420px]"></div>
+    <div class="absolute right-[-6%] top-[38%] h-[280px] w-[280px] rounded-full bg-teal-400/15 blur-[100px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_25%,rgba(8,13,23,0.88)_85%)]"></div>
+  </div>
+
+  <!-- Interactive Three.js 3D Objects Canvas -->
+  <canvas
+    id="hero3dCanvas"
+    class="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
+    aria-label="Interactive 3D objects scene — drag to rotate or click objects to spin"
+  ></canvas>
+
+  <!-- Subtle Top Brand / Handle Row (positioned cleanly below/around floating navbar) -->
+  <div class="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pt-6 sm:px-10">
+    <a
+      href="/"
+      class="pointer-events-auto text-sm font-bold tracking-[0.18em] text-white/90 transition hover:text-teal-300"
+    >
+      NC
+    </a>
+    <a
+      href="https://github.com/nhemchan98"
+      target="_blank"
+      rel="noreferrer"
+      class="pointer-events-auto hidden text-xs font-medium tracking-wide text-slate-400 transition hover:text-teal-300 md:inline-block"
+    >
+      github.com/nhemchan98
+    </a>
+    <span class="w-6 md:hidden" aria-hidden="true"></span>
+  </div>
+
+  <!-- Center Hero Stage -->
+  <div class="pointer-events-none relative z-20 mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-1 items-center gap-6 px-6 pt-12 pb-6 sm:px-10 md:grid-cols-12 md:pt-4">
+    <!-- Left Identity Block -->
+    <div class="order-1 flex flex-col items-center text-center md:col-span-4 md:items-start md:text-left">
+      <p class="text-base font-medium tracking-wide text-teal-400 sm:text-lg">
+        Hello! I'm
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        NHEM
+        <span class="block">CHAN</span>
+      </h1>
+      <p class="mt-3 max-w-[260px] text-xs leading-relaxed text-slate-400 sm:text-sm">
+        Building interactive web apps, AI automation systems &amp; live broadcast tech in Cambodia.
+      </p>
+      <div class="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+        <a
+          href="#work"
+          class="inline-flex items-center gap-2 rounded-full bg-teal-500 px-5 py-2.5 text-xs font-semibold text-[#080d17] shadow-[0_0_24px_rgba(20,184,166,0.4)] transition hover:bg-teal-400"
+        >
+          Explore Work
+          <span aria-hidden="true">↓</span>
+        </a>
+        <span class="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] text-slate-300 backdrop-blur-sm sm:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+          Drag &amp; click 3D objects
+        </span>
+      </div>
+    </div>
+
+    <!-- Center White-Shirt Portrait with 3D Perspective Tilt -->
+    <div class="order-3 relative flex items-end justify-center self-end md:order-2 md:col-span-4">
+      <div
+        id="heroPortraitWrap"
+        class="relative flex items-end justify-center transition-transform duration-200 ease-out will-change-transform"
+      >
+        <!-- Teal & Purple Rim Glow Halo behind White Shirt Portrait -->
+        <div
+          class="pointer-events-none absolute bottom-10 left-1/2 h-[260px] w-[260px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-teal-400/35 via-cyan-300/15 to-purple-500/35 blur-2xl sm:h-[340px] sm:w-[340px]"
+          aria-hidden="true"
+        ></div>
+
+        <Image
+          src={portraitWhite}
+          alt="Nhem Chan — Software Developer in white shirt"
+          widths={[480, 720, 896]}
+          sizes="(max-width: 768px) 82vw, 400px"
+          loading="eager"
+          fetchpriority="high"
+          class="relative z-10 max-h-[54svh] w-auto object-contain object-bottom drop-shadow-[0_0_28px_rgba(45,212,191,0.28)] sm:max-h-[68svh] md:max-h-[76svh]"
+        />
+
+        <!-- Smooth bottom fade into #080d17 -->
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#080d17] via-[#080d17]/70 to-transparent"
+          aria-hidden="true"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Right Role Block (matching Tech Lead & ENGINEER / AI) -->
+    <div class="order-2 flex flex-col items-center text-center md:order-3 md:col-span-4 md:items-end md:text-right">
+      <p class="text-base font-medium tracking-wide text-teal-400 sm:text-lg">
+        Full-Stack &amp;
+      </p>
+      <div class="relative mt-1 flex flex-col items-center md:items-end">
+        <span
+          class="font-display text-3xl font-extrabold uppercase tracking-wider bg-gradient-to-b from-teal-300/90 via-teal-400/50 to-transparent bg-clip-text text-transparent sm:text-4xl lg:text-5xl"
+        >
+          DEVELOPER
+        </span>
+        <span class="-mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          AI &amp; 3D
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Social Icons Left & Resume/Scroll Right -->
+  <div class="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1320px] items-end justify-between px-6 pb-6 sm:px-10 sm:pb-8">
+    <!-- Left Vertical / Row Social Icons -->
+    <nav aria-label="Social links" class="pointer-events-auto flex flex-row gap-3 sm:flex-col sm:gap-3.5">
+      {socials.map((item) => (
+        <a
+          href={item.href}
+          target={item.href.startsWith("http") ? "_blank" : undefined}
+          rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+          aria-label={item.label}
+          title={item.label}
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 backdrop-blur-sm transition hover:border-teal-400/60 hover:bg-teal-400/15 hover:text-teal-300"
+        >
+          {item.icon === "github" && (
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          )}
+          {item.icon === "youtube" && (
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          )}
+          {item.icon === "facebook" && (
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            </svg>
+          )}
+          {item.icon === "mail" && (
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Bottom Right About / Resume Link -->
+    <a
+      href="/about/"
+      class="pointer-events-auto inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-slate-400 uppercase transition hover:text-teal-300"
+    >
+      <span>ABOUT</span>
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+      </svg>
+    </a>
+  </div>
+</section>
 
 <script>
   import * as THREE from "three";
 
-  function initHero3D() {
-    const canvas = document.getElementById("hero3dCanvas") as HTMLCanvasElement | null;
-    const heroSection = document.getElementById("top");
-    if (!canvas || !heroSection) return;
+  const canvas = document.getElementById("hero3dCanvas") as HTMLCanvasElement | null;
+  const heroSection = document.getElementById("hero");
+  const portraitWrap = document.getElementById("heroPortraitWrap");
 
+  if (canvas && heroSection) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance",
-      });
-    } catch {
-      return;
-    }
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      heroSection.clientWidth / heroSection.clientHeight,
+      0.1,
+      100
+    );
     camera.position.set(0, 0, 9.5);
 
-    // Lighting matching the #eef3f4 / #086979 / #38bdf8 / #ffd43b editorial palette
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.35);
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
+
+    // Lighting matching teal + purple rim aesthetic
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(5, 6, 7);
-    scene.add(keyLight);
+    const tealLight = new THREE.PointLight(0x2dd4bf, 18, 25);
+    tealLight.position.set(-4.5, 2.5, 4);
+    scene.add(tealLight);
 
-    const tealFill = new THREE.PointLight(0x38bdf8, 3.2, 18);
-    tealFill.position.set(-5, 2, 4);
-    scene.add(tealFill);
+    const purpleLight = new THREE.PointLight(0xc084fc, 22, 25);
+    purpleLight.position.set(4.5, 2, 4.5);
+    scene.add(purpleLight);
 
-    const goldRim = new THREE.PointLight(0xffd43b, 2.6, 16);
-    goldRim.position.set(5, -2, 4);
-    scene.add(goldRim);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
+    rimLight.position.set(0, 5, -3);
+    scene.add(rimLight);
 
-    const worldGroup = new THREE.Group();
-    scene.add(worldGroup);
+    const cluster = new THREE.Group();
+    scene.add(cluster);
 
-    type InteractiveItem = {
+    interface InteractiveObj {
       mesh: THREE.Object3D;
       basePos: THREE.Vector3;
-      baseScale: number;
+      rotSpeed: THREE.Vector3;
       floatSpeed: number;
       floatAmp: number;
-      floatPhase: number;
-      rotSpeed: THREE.Vector3;
-      hoverProgress: number;
-      impulse: number;
-      hitMesh: THREE.Mesh;
-    };
+      phase: number;
+      spinBurst: number;
+      baseScale: number;
+    }
 
-    const interactiveItems: InteractiveItem[] = [];
-    const hitTargets: THREE.Mesh[] = [];
+    const interactiveObjects: InteractiveObj[] = [];
 
-    // 1. Left-upper: Teal / Sky Geometric Icosahedron (wireframe + translucent core)
-    const icoGroup = new THREE.Group();
-    const icoSolid = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.76, 0),
-      new THREE.MeshStandardMaterial({
-        color: 0x086979,
-        roughness: 0.28,
-        metalness: 0.62,
-        transparent: true,
-        opacity: 0.24,
-      })
-    );
-    const icoWire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.8, 0),
-      new THREE.MeshBasicMaterial({
-        color: 0x086979,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.48,
-      })
-    );
-    icoGroup.add(icoSolid, icoWire);
-    worldGroup.add(icoGroup);
-    interactiveItems.push({
-      mesh: icoGroup,
-      basePos: new THREE.Vector3(-4.1, 1.85, -0.6),
-      baseScale: 1,
-      floatSpeed: 1.05,
-      floatAmp: 0.2,
-      floatPhase: 0.4,
-      rotSpeed: new THREE.Vector3(0.004, 0.007, 0.002),
-      hoverProgress: 0,
-      impulse: 0,
-      hitMesh: icoSolid,
+    // 1. Glowing Lavender/Purple Orb (right side, matching reference image)
+    const orbGeo = new THREE.SphereGeometry(0.42, 32, 32);
+    const orbMat = new THREE.MeshStandardMaterial({
+      color: 0xe9d5ff,
+      emissive: 0xc084fc,
+      emissiveIntensity: 1.15,
+      roughness: 0.15,
+      metalness: 0.2,
     });
-    hitTargets.push(icoSolid);
-
-    // 2. Right-upper: Warm Gold / Amber Torus Knot
-    const torusKnot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(0.5, 0.16, 84, 16),
-      new THREE.MeshStandardMaterial({
-        color: 0x0e7490,
-        emissive: 0x086979,
-        emissiveIntensity: 0.22,
-        roughness: 0.22,
-        metalness: 0.78,
-        transparent: true,
-        opacity: 0.85,
-      })
-    );
-    worldGroup.add(torusKnot);
-    interactiveItems.push({
-      mesh: torusKnot,
-      basePos: new THREE.Vector3(4.15, 1.7, -0.4),
-      baseScale: 1,
-      floatSpeed: 0.9,
+    const orbMesh = new THREE.Mesh(orbGeo, orbMat);
+    const orbBase = new THREE.Vector3(4.1, 1.35, 0.5);
+    orbMesh.position.copy(orbBase);
+    cluster.add(orbMesh);
+    interactiveObjects.push({
+      mesh: orbMesh,
+      basePos: orbBase,
+      rotSpeed: new THREE.Vector3(0.003, 0.005, 0),
+      floatSpeed: 1.1,
       floatAmp: 0.22,
-      floatPhase: 2.1,
-      rotSpeed: new THREE.Vector3(0.005, -0.006, 0.003),
-      hoverProgress: 0,
-      impulse: 0,
-      hitMesh: torusKnot,
+      phase: 0.4,
+      spinBurst: 0,
+      baseScale: 1,
     });
-    hitTargets.push(torusKnot);
 
-    // 3. Right-lower: Gold & Sky Faceted Octahedron Crystal
-    const octaGroup = new THREE.Group();
-    const octaCore = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.55, 0),
-      new THREE.MeshStandardMaterial({
-        color: 0xffd43b,
-        emissive: 0xd97706,
-        emissiveIntensity: 0.18,
-        roughness: 0.2,
-        metalness: 0.72,
-        transparent: true,
-        opacity: 0.88,
-      })
-    );
-    const octaWire = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.66, 0),
+    // 2. Wireframe Cyan Icosahedron (upper-left)
+    const icoGroup = new THREE.Group();
+    const icoOuter = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.62, 0),
       new THREE.MeshBasicMaterial({
-        color: 0x086979,
+        color: 0x2dd4bf,
         wireframe: true,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.75,
       })
     );
-    octaGroup.add(octaCore, octaWire);
-    worldGroup.add(octaGroup);
-    interactiveItems.push({
-      mesh: octaGroup,
-      basePos: new THREE.Vector3(3.85, -1.75, 0.1),
-      baseScale: 1,
-      floatSpeed: 1.25,
-      floatAmp: 0.18,
-      floatPhase: 3.7,
-      rotSpeed: new THREE.Vector3(-0.006, 0.008, 0.004),
-      hoverProgress: 0,
-      impulse: 0,
-      hitMesh: octaCore,
-    });
-    hitTargets.push(octaCore);
-
-    // 4. Left-lower: Dual-ring Gyroscope Torus
-    const ringGroup = new THREE.Group();
-    const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.56, 0.045, 16, 48),
+    const icoInner = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.38, 0),
       new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
+        color: 0x0f766e,
+        emissive: 0x14b8a6,
+        emissiveIntensity: 0.45,
         roughness: 0.25,
         metalness: 0.8,
-        transparent: true,
-        opacity: 0.8,
       })
     );
-    const innerCore = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(0.24, 0),
-      new THREE.MeshStandardMaterial({
-        color: 0x086979,
-        roughness: 0.2,
-        metalness: 0.7,
-      })
-    );
-    ringGroup.add(outerRing, innerCore);
-    worldGroup.add(ringGroup);
-    interactiveItems.push({
-      mesh: ringGroup,
-      basePos: new THREE.Vector3(-3.95, -1.55, 0.15),
+    icoGroup.add(icoOuter, icoInner);
+    const icoBase = new THREE.Vector3(-4.0, 1.9, -0.4);
+    icoGroup.position.copy(icoBase);
+    cluster.add(icoGroup);
+    interactiveObjects.push({
+      mesh: icoGroup,
+      basePos: icoBase,
+      rotSpeed: new THREE.Vector3(0.004, 0.006, 0.002),
+      floatSpeed: 0.9,
+      floatAmp: 0.25,
+      phase: 1.8,
+      spinBurst: 0,
       baseScale: 1,
-      floatSpeed: 1.12,
-      floatAmp: 0.16,
-      floatPhase: 1.3,
-      rotSpeed: new THREE.Vector3(0.007, 0.005, -0.004),
-      hoverProgress: 0,
-      impulse: 0,
-      hitMesh: outerRing,
     });
-    hitTargets.push(outerRing);
 
-    // 5. Subtle 3D Orbiting Particle Halo
-    const particleCount = 72;
-    const particlePositions = new Float32Array(particleCount * 3);
+    // 3. Metallic Torus Ring (lower-left mid)
+    const torusMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.35,
+      metalness: 0.85,
+      roughness: 0.2,
+    });
+    const torusMesh = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.14, 20, 48), torusMat);
+    const torusBase = new THREE.Vector3(-3.3, -1.65, 0.3);
+    torusMesh.position.copy(torusBase);
+    torusMesh.rotation.set(0.6, 0.4, 0.2);
+    cluster.add(torusMesh);
+    interactiveObjects.push({
+      mesh: torusMesh,
+      basePos: torusBase,
+      rotSpeed: new THREE.Vector3(0.005, 0.004, 0.003),
+      floatSpeed: 1.05,
+      floatAmp: 0.18,
+      phase: 3.1,
+      spinBurst: 0,
+      baseScale: 1,
+    });
+
+    // 4. Tech Octahedron (lower-right)
+    const octaMat = new THREE.MeshStandardMaterial({
+      color: 0xa855f7,
+      emissive: 0x7e22ce,
+      emissiveIntensity: 0.5,
+      metalness: 0.75,
+      roughness: 0.22,
+    });
+    const octaMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), octaMat);
+    const octaBase = new THREE.Vector3(3.4, -1.55, 0.2);
+    octaMesh.position.copy(octaBase);
+    cluster.add(octaMesh);
+    interactiveObjects.push({
+      mesh: octaMesh,
+      basePos: octaBase,
+      rotSpeed: new THREE.Vector3(0.006, 0.007, 0.002),
+      floatSpeed: 1.25,
+      floatAmp: 0.2,
+      phase: 4.5,
+      spinBurst: 0,
+      baseScale: 1,
+    });
+
+    // 5. Floating 3D Particle Starfield
+    const particleCount = 220;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const palette = [
+      new THREE.Color(0x2dd4bf),
+      new THREE.Color(0xc084fc),
+      new THREE.Color(0x94a3b8),
+    ];
+
     for (let i = 0; i < particleCount; i++) {
-      const angle = (i / particleCount) * Math.PI * 2;
-      const radius = 3.2 + (i % 5) * 0.55;
-      const yOffset = ((i % 7) - 3) * 0.55;
-      particlePositions[i * 3] = Math.cos(angle) * radius;
-      particlePositions[i * 3 + 1] = yOffset;
-      particlePositions[i * 3 + 2] = Math.sin(angle) * radius * 0.45 - 1.2;
+      positions[i * 3] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
     }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: 0x086979,
+
+    const particlesGeo = new THREE.BufferGeometry();
+    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particlesGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    const particlesMat = new THREE.PointsMaterial({
       size: 0.055,
+      vertexColors: true,
       transparent: true,
-      opacity: 0.42,
-      sizeAttenuation: true,
+      opacity: 0.72,
     });
-    const particleRing = new THREE.Points(particleGeo, particleMat);
-    worldGroup.add(particleRing);
+    const particles = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particles);
 
-    // Responsive sizing & placement
-    let width = 0;
-    let height = 0;
-    const updateSize = () => {
-      const rect = heroSection.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height, false);
-
-      // Keep 3D objects framed nicely on mobile vs desktop
-      const isCompact = width < 960;
-      const spreadX = isCompact ? 0.54 : 1;
-      const scaleFactor = isCompact ? 0.68 : 1;
-      interactiveItems[0].basePos.set(-4.1 * spreadX, isCompact ? 2.15 : 1.85, -0.6);
-      interactiveItems[1].basePos.set(4.15 * spreadX, isCompact ? 2.0 : 1.7, -0.4);
-      interactiveItems[2].basePos.set(3.85 * spreadX, isCompact ? -1.95 : -1.75, 0.1);
-      interactiveItems[3].basePos.set(-3.95 * spreadX, isCompact ? -1.85 : -1.55, 0.15);
-      interactiveItems.forEach((item) => {
-        item.baseScale = scaleFactor;
+    // Responsive X-offset adjustment for narrow viewports
+    const updateObjectSpread = () => {
+      const aspect = heroSection.clientWidth / Math.max(heroSection.clientHeight, 1);
+      const spread = aspect < 0.85 ? 0.55 : aspect < 1.15 ? 0.78 : 1;
+      interactiveObjects.forEach((obj) => {
+        obj.mesh.position.x = obj.basePos.x * spread;
       });
     };
-    updateSize();
+    updateObjectSpread();
 
-    const resizeObserver = new ResizeObserver(updateSize);
-    resizeObserver.observe(heroSection);
-
-    // Pointer parallax & Raycaster hover/click interaction
-    const pointerNdc = new THREE.Vector2(99, 99);
-    const targetParallax = new THREE.Vector2(0, 0);
-    const currentParallax = new THREE.Vector2(0, 0);
+    // Pointer, Drag & Raycaster Interaction
     const raycaster = new THREE.Raycaster();
-    let hoveredHit: THREE.Object3D | null = null;
+    const pointer = new THREE.Vector2(99, 99);
+    let targetRotX = 0;
+    let targetRotY = 0;
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let hoveredObj: InteractiveObj | null = null;
 
-    const updatePointer = (e: PointerEvent) => {
-      const rect = heroSection.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      pointerNdc.set(nx, ny);
-      targetParallax.set(nx * 0.42, ny * 0.28);
+    const updatePointer = (clientX: number, clientY: number) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      pointer.set(nx, ny);
+      targetRotY = nx * 0.22;
+      targetRotX = -ny * 0.14;
+
+      if (portraitWrap && !prefersReducedMotion) {
+        portraitWrap.style.transform = `perspective(1000px) rotateY(${nx * 3.5}deg) rotateX(${ny * 2.5}deg)`;
+      }
     };
 
-    const handlePointerLeave = () => {
-      pointerNdc.set(99, 99);
-      targetParallax.set(0, 0);
-      hoveredHit = null;
-    };
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
 
-    const handleClick = (e: PointerEvent) => {
-      updatePointer(e);
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(hitTargets, false);
+    window.addEventListener("pointerup", () => {
+      isDragging = false;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      updatePointer(e.clientX, e.clientY);
+      if (isDragging) {
+        dragOffsetY += (e.clientX - prevX) * 0.005;
+        dragOffsetX += (e.clientY - prevY) * 0.003;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      }
+    });
+
+    canvas.addEventListener("click", (e) => {
+      updatePointer(e.clientX, e.clientY);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(
+        interactiveObjects.map((o) => o.mesh),
+        true
+      );
       if (hits.length > 0) {
-        const hitObj = hits[0].object;
-        const matched = interactiveItems.find((item) => item.hitMesh === hitObj);
-        if (matched) matched.impulse = 1;
-      } else {
-        // Gentle ripple impulse across all objects on hero click
-        interactiveItems.forEach((item, idx) => {
-          item.impulse = Math.max(item.impulse, 0.45 - idx * 0.05);
-        });
+        const hitRoot = hits[0].object;
+        const found = interactiveObjects.find(
+          (o) => o.mesh === hitRoot || o.mesh.children.includes(hitRoot)
+        );
+        if (found) {
+          found.spinBurst = 0.28;
+        }
       }
+    });
+
+    const onResize = () => {
+      if (!heroSection) return;
+      const w = heroSection.clientWidth;
+      const h = Math.max(heroSection.clientHeight, 1);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      updateObjectSpread();
     };
+    window.addEventListener("resize", onResize);
 
-    heroSection.addEventListener("pointermove", updatePointer, { passive: true });
-    heroSection.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-    heroSection.addEventListener("pointerdown", handleClick, { passive: true });
-
-    // Pause rendering when Hero is scrolled out of view
-    let isVisible = true;
-    let rafId = 0;
     const clock = new THREE.Clock();
+    let rafId = 0;
 
-    const renderFrame = () => {
-      if (!isVisible) {
-        rafId = 0;
-        return;
-      }
-
+    const animate = () => {
       const elapsed = clock.getElapsedTime();
 
-      currentParallax.lerp(targetParallax, 0.06);
-      worldGroup.rotation.y = currentParallax.x * 0.25;
-      worldGroup.rotation.x = -currentParallax.y * 0.18;
-      worldGroup.position.x = currentParallax.x * 0.35;
-      worldGroup.position.y = currentParallax.y * 0.22;
+      // Smoothly damp cluster rotation
+      cluster.rotation.y += (targetRotY + dragOffsetY - cluster.rotation.y) * 0.06;
+      cluster.rotation.x += (targetRotX + dragOffsetX - cluster.rotation.x) * 0.06;
+      dragOffsetX *= 0.96;
+      dragOffsetY *= 0.96;
 
-      // Raycast for hover state
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(hitTargets, false);
-      hoveredHit = hits.length > 0 ? hits[0].object : null;
+      // Raycast hover check
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(
+        interactiveObjects.map((o) => o.mesh),
+        true
+      );
+      hoveredObj = null;
+      if (hits.length > 0) {
+        const hitRoot = hits[0].object;
+        hoveredObj =
+          interactiveObjects.find(
+            (o) => o.mesh === hitRoot || o.mesh.children.includes(hitRoot)
+          ) ?? null;
+      }
+      canvas.style.cursor = hoveredObj ? "pointer" : isDragging ? "grabbing" : "grab";
 
-      interactiveItems.forEach((item) => {
-        const isHovered = hoveredHit === item.hitMesh;
-        item.hoverProgress += ((isHovered ? 1 : 0) - item.hoverProgress) * 0.1;
-        item.impulse *= 0.92;
+      interactiveObjects.forEach((obj) => {
+        obj.mesh.rotation.x += obj.rotSpeed.x + obj.spinBurst * 0.35;
+        obj.mesh.rotation.y += obj.rotSpeed.y + obj.spinBurst;
+        obj.mesh.rotation.z += obj.rotSpeed.z;
+        obj.spinBurst *= 0.94;
 
-        const floatY = prefersReducedMotion
-          ? 0
-          : Math.sin(elapsed * item.floatSpeed + item.floatPhase) * item.floatAmp;
+        obj.mesh.position.y =
+          obj.basePos.y + Math.sin(elapsed * obj.floatSpeed + obj.phase) * obj.floatAmp;
 
-        item.mesh.position.set(
-          item.basePos.x,
-          item.basePos.y + floatY,
-          item.basePos.z + item.hoverProgress * 0.35
-        );
-
-        const targetScale =
-          item.baseScale * (1 + item.hoverProgress * 0.22 + item.impulse * 0.28);
-        item.mesh.scale.setScalar(targetScale);
-
-        if (!prefersReducedMotion) {
-          const speedBoost = 1 + item.hoverProgress * 2.4 + item.impulse * 5.5;
-          item.mesh.rotation.x += item.rotSpeed.x * speedBoost;
-          item.mesh.rotation.y += item.rotSpeed.y * speedBoost;
-          item.mesh.rotation.z += item.rotSpeed.z * speedBoost;
-        }
+        const targetScale = hoveredObj === obj ? 1.22 : 1;
+        obj.baseScale += (targetScale - obj.baseScale) * 0.12;
+        obj.mesh.scale.setScalar(obj.baseScale);
       });
 
-      if (!prefersReducedMotion) {
-        particleRing.rotation.y = elapsed * 0.08 + currentParallax.x * 0.15;
-        particleRing.rotation.z = Math.sin(elapsed * 0.2) * 0.06;
-      }
+      particles.rotation.y = elapsed * 0.02;
+      particles.rotation.x = Math.sin(elapsed * 0.15) * 0.05;
 
       renderer.render(scene, camera);
-
-      if (!prefersReducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
-      }
+      rafId = requestAnimationFrame(animate);
     };
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible && !rafId) {
-          clock.getDelta();
-          renderFrame();
-        } else if (!isVisible && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      },
-      { threshold: 0.05 }
-    );
-    intersectionObserver.observe(heroSection);
+    if (prefersReducedMotion) {
+      renderer.render(scene, camera);
+    } else {
+      animate();
+    }
 
-    renderFrame();
+    window.addEventListener("pagehide", () => {
+      cancelAnimationFrame(rafId);
+      renderer.dispose();
+    });
   }
-
-  initHero3D();
 </script>
