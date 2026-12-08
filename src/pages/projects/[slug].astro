@@ -44,42 +44,42 @@ const projectSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(projectSchema)} />
   <Navbar />
   <main id="main-content" class="mx-auto min-h-screen max-w-[1120px] px-[clamp(16px,5vw,72px)] pt-24 pb-16">
-    <a href="/#work" class="inline-flex items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/80 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b1026] transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]">
+    <a href="/#work" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/15 bg-white/80 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]">
       ← Back to work
     </a>
 
-    <div class="mt-8 overflow-hidden rounded-2xl border border-[#0b1026]/12 bg-[#0b1026] shadow-sm">
+    <div class="mt-8 overflow-hidden rounded-2xl border border-[#0f172a]/12 bg-[#0f172a] shadow-sm">
       <Image src={project.image} alt={project.title} width={1120} format="webp" quality={90} class="aspect-[16/9] w-full object-cover" />
     </div>
 
     <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_300px]">
       <div>
         <div class="flex flex-wrap items-center gap-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#086979]">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0d9488]">
             {project.number} / Case Study
           </span>
-          <span class="rounded-full border border-[#0b1026]/15 bg-white/80 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">
+          <span class="rounded-full border border-[#0f172a]/15 bg-white/80 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#475569]">
             {project.category}
           </span>
-          <span class="rounded-full border border-[#086979]/30 bg-[#086979]/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#086979]">
+          <span class="rounded-full border border-[#0d9488]/30 bg-[#0d9488]/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#0d9488]">
             {project.status}
           </span>
         </div>
 
-        <h1 class="cond mt-4 text-[clamp(44px,6vw,76px)] text-[#0b1026]">
+        <h1 class="cond mt-4 text-[clamp(44px,6vw,76px)] text-[#0f172a]">
           {project.title}
         </h1>
 
-        <p class="mt-6 text-lg leading-8 text-[#4b5575]">
+        <p class="mt-6 text-lg leading-8 text-[#475569]">
           {project.description}
         </p>
 
-        <div class="mt-8 border-t border-[#0b1026]/15 pt-6">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0b1026]">Key Highlights</h2>
+        <div class="mt-8 border-t border-[#0f172a]/15 pt-6">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0f172a]">Key Highlights</h2>
           <ul class="mt-4 space-y-3">
             {project.highlights.map((item) => (
-              <li class="flex items-start gap-3 text-[15px] leading-7 text-[#4b5575]">
-                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#086979]" aria-hidden="true"></span>
+              <li class="flex items-start gap-3 text-[15px] leading-7 text-[#475569]">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#0d9488]" aria-hidden="true"></span>
                 <span>{item}</span>
               </li>
             ))}
@@ -87,36 +87,36 @@ const projectSchema = {
         </div>
 
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href={project.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#086979] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#0b1026]">
+          <a href={project.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#0d9488] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#0f172a]">
             {project.href.includes("github.com") ? "Open repository ↗" : "Visit live site ↗"}
           </a>
-          <a href="/#contact" class="inline-flex items-center gap-2 rounded-full border border-[#0b1026]/20 bg-white/80 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0b1026] transition hover:-translate-y-0.5 hover:border-[#086979] hover:text-[#086979]">
+          <a href="/#contact" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/20 bg-white/80 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]">
             Discuss a similar build
           </a>
         </div>
       </div>
 
-      <aside class="h-fit rounded-2xl border border-[#0b1026]/12 bg-white/85 p-6 shadow-sm backdrop-blur-sm">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#086979]">Project Details</p>
+      <aside class="h-fit rounded-2xl border border-[#0f172a]/12 bg-white/85 p-6 shadow-sm backdrop-blur-sm">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0d9488]">Project Details</p>
 
-        <div class="mt-5 space-y-4 border-t border-[#0b1026]/15 pt-4">
+        <div class="mt-5 space-y-4 border-t border-[#0f172a]/15 pt-4">
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-[#4b5575]">Role</p>
-            <p class="mt-1 text-sm font-semibold text-[#0b1026]">{project.role}</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-[#475569]">Role</p>
+            <p class="mt-1 text-sm font-semibold text-[#0f172a]">{project.role}</p>
           </div>
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-[#4b5575]">Year</p>
-            <p class="mt-1 font-mono text-sm font-semibold text-[#0b1026]">{project.year}</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-[#475569]">Year</p>
+            <p class="mt-1 font-mono text-sm font-semibold text-[#0f172a]">{project.year}</p>
           </div>
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-[#4b5575]">Category</p>
-            <p class="mt-1 text-sm font-semibold text-[#0b1026]">{project.category}</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-[#475569]">Category</p>
+            <p class="mt-1 text-sm font-semibold text-[#0f172a]">{project.category}</p>
           </div>
           <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-[#4b5575]">Stack</p>
+            <p class="font-mono text-xs uppercase tracking-wider text-[#475569]">Stack</p>
             <div class="mt-2 flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
-                <span class="rounded-md bg-[#eef3f4] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#0b1026]">
+                <span class="rounded-md bg-[#fafcfd] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#0f172a]">
                   {tag}
                 </span>
               ))}
@@ -126,14 +126,14 @@ const projectSchema = {
       </aside>
     </div>
 
-    <div class="mt-16 grid gap-4 border-t border-[#0b1026]/15 pt-8 sm:grid-cols-2">
-      <a href={`/projects/${toSlug(prevProject.title)}`} class="group rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]">
-        <p class="font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">← Previous project</p>
-        <p class="mt-1 font-display text-lg font-bold text-[#0b1026] group-hover:text-[#086979]">{prevProject.title}</p>
+    <div class="mt-16 grid gap-4 border-t border-[#0f172a]/15 pt-8 sm:grid-cols-2">
+      <a href={`/projects/${toSlug(prevProject.title)}`} class="group rounded-2xl border border-[#0f172a]/12 bg-white/80 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">← Previous project</p>
+        <p class="mt-1 font-display text-lg font-bold text-[#0f172a] group-hover:text-[#0d9488]">{prevProject.title}</p>
       </a>
-      <a href={`/projects/${toSlug(nextProject.title)}`} class="group rounded-2xl border border-[#0b1026]/12 bg-white/80 p-5 text-right shadow-sm transition hover:-translate-y-0.5 hover:border-[#086979]">
-        <p class="font-mono text-[11px] uppercase tracking-wider text-[#4b5575]">Next project →</p>
-        <p class="mt-1 font-display text-lg font-bold text-[#0b1026] group-hover:text-[#086979]">{nextProject.title}</p>
+      <a href={`/projects/${toSlug(nextProject.title)}`} class="group rounded-2xl border border-[#0f172a]/12 bg-white/80 p-5 text-right shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-[#475569]">Next project →</p>
+        <p class="mt-1 font-display text-lg font-bold text-[#0f172a] group-hover:text-[#0d9488]">{nextProject.title}</p>
       </a>
     </div>
   </main>

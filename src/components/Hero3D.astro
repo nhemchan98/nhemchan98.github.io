@@ -1,196 +1,202 @@
 ---
 import { Image } from "astro:assets";
-import portraitWhite from "../assets/nhem-chan-full.png";
-
-const socials = [
-  {
-    label: "GitHub",
-    href: "https://github.com/nhemchan98",
-    icon: "github",
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/@mrrchanofficial98",
-    icon: "youtube",
-  },
-  {
-    label: "Facebook",
-    href: "https://web.facebook.com/nhemchan88",
-    icon: "facebook",
-  },
-  {
-    label: "Email",
-    href: "mailto:nhemchan11@gmail.com",
-    icon: "mail",
-  },
-];
+import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
 ---
 
 <section
-  id="hero"
-  class="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#080d17] text-white select-none"
+  id="top"
+  aria-label="Nhem Chan — Modern Developer Portfolio"
+  class="hero3d-section relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#fafcfd] text-[#0f172a] select-none md:block"
 >
-  <!-- Ambient Teal & Purple Rim Lighting Glows (behind 3D canvas & portrait) -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute left-1/2 top-[56%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-500/25 blur-[110px] sm:h-[560px] sm:w-[560px]"></div>
-    <div class="absolute left-[58%] top-[44%] h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-500/25 blur-[120px] sm:h-[420px] sm:w-[420px]"></div>
-    <div class="absolute right-[-6%] top-[38%] h-[280px] w-[280px] rounded-full bg-teal-400/15 blur-[100px]"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_25%,rgba(8,13,23,0.88)_85%)]"></div>
-  </div>
+  <!-- Soft Atmospheric Aura (Apple/Linear style clean light depth) -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0"
+    style="
+      background:
+        radial-gradient(48% 54% at 52% 58%, rgba(20, 184, 166, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 78%),
+        radial-gradient(36% 42% at 88% 18%, rgba(99, 102, 241, 0.08) 0%, transparent 72%);
+    "
+  ></div>
 
-  <!-- Interactive Three.js 3D Objects Canvas -->
+  <!-- Minimal Three.js 3D WebGL Canvas -->
   <canvas
-    id="hero3dCanvas"
-    class="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
-    aria-label="Interactive 3D objects scene — drag to rotate or click objects to spin"
+    id="hero3d-canvas"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-[1] h-full w-full"
   ></canvas>
 
-  <!-- Subtle Top Brand / Handle Row (positioned cleanly below/around floating navbar) -->
-  <div class="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pt-6 sm:px-10">
+  <!-- Ultra-Clean Minimal Top Bar -->
+  <header
+    class="hero-enter relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pt-6 sm:px-10 md:px-12 md:pt-8"
+    style="--d: 40ms"
+  >
     <a
-      href="/"
-      class="pointer-events-auto text-sm font-bold tracking-[0.18em] text-white/90 transition hover:text-teal-300"
+      href="#top"
+      class="inline-flex items-center gap-3 text-sm font-semibold tracking-[-0.02em] text-[#0f172a] transition-opacity hover:opacity-75"
     >
-      NC
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#0f172a] text-[11px] font-bold tracking-[0.08em] text-white">
+        NC
+      </span>
+      <span class="hidden sm:inline">Nhem Chan</span>
     </a>
-    <a
-      href="https://github.com/nhemchan98"
-      target="_blank"
-      rel="noreferrer"
-      class="pointer-events-auto hidden text-xs font-medium tracking-wide text-slate-400 transition hover:text-teal-300 md:inline-block"
-    >
-      github.com/nhemchan98
-    </a>
-    <span class="w-6 md:hidden" aria-hidden="true"></span>
-  </div>
 
-  <!-- Center Hero Stage -->
-  <div class="pointer-events-none relative z-20 mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-1 items-center gap-6 px-6 pt-12 pb-6 sm:px-10 md:grid-cols-12 md:pt-4">
-    <!-- Left Identity Block -->
-    <div class="order-1 flex flex-col items-center text-center md:col-span-4 md:items-start md:text-left">
-      <p class="text-base font-medium tracking-wide text-teal-400 sm:text-lg">
-        Hello! I'm
-      </p>
-      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
-        NHEM
-        <span class="block">CHAN</span>
-      </h1>
-      <p class="mt-3 max-w-[260px] text-xs leading-relaxed text-slate-400 sm:text-sm">
-        Building interactive web apps, AI automation systems &amp; live broadcast tech in Cambodia.
-      </p>
-      <div class="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-        <a
-          href="#work"
-          class="inline-flex items-center gap-2 rounded-full bg-teal-500 px-5 py-2.5 text-xs font-semibold text-[#080d17] shadow-[0_0_24px_rgba(20,184,166,0.4)] transition hover:bg-teal-400"
-        >
-          Explore Work
-          <span aria-hidden="true">↓</span>
-        </a>
-        <span class="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[11px] text-slate-300 backdrop-blur-sm sm:inline-flex">
-          <span class="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse"></span>
-          Drag &amp; click 3D objects
-        </span>
-      </div>
-    </div>
-
-    <!-- Center White-Shirt Portrait with 3D Perspective Tilt -->
-    <div class="order-3 relative flex items-end justify-center self-end md:order-2 md:col-span-4">
-      <div
-        id="heroPortraitWrap"
-        class="relative flex items-end justify-center transition-transform duration-200 ease-out will-change-transform"
-      >
-        <!-- Teal & Purple Rim Glow Halo behind White Shirt Portrait -->
-        <div
-          class="pointer-events-none absolute bottom-10 left-1/2 h-[260px] w-[260px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-teal-400/35 via-cyan-300/15 to-purple-500/35 blur-2xl sm:h-[340px] sm:w-[340px]"
-          aria-hidden="true"
-        ></div>
-
-        <Image
-          src={portraitWhite}
-          alt="Nhem Chan — Software Developer in white shirt"
-          widths={[480, 720, 896]}
-          sizes="(max-width: 768px) 82vw, 400px"
-          loading="eager"
-          fetchpriority="high"
-          class="relative z-10 max-h-[54svh] w-auto object-contain object-bottom drop-shadow-[0_0_28px_rgba(45,212,191,0.28)] sm:max-h-[68svh] md:max-h-[76svh]"
-        />
-
-        <!-- Smooth bottom fade into #080d17 -->
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#080d17] via-[#080d17]/70 to-transparent"
-          aria-hidden="true"
-        ></div>
-      </div>
-    </div>
-
-    <!-- Right Role Block (matching Tech Lead & ENGINEER / AI) -->
-    <div class="order-2 flex flex-col items-center text-center md:order-3 md:col-span-4 md:items-end md:text-right">
-      <p class="text-base font-medium tracking-wide text-teal-400 sm:text-lg">
-        Full-Stack &amp;
-      </p>
-      <div class="relative mt-1 flex flex-col items-center md:items-end">
-        <span
-          class="font-display text-3xl font-extrabold uppercase tracking-wider bg-gradient-to-b from-teal-300/90 via-teal-400/50 to-transparent bg-clip-text text-transparent sm:text-4xl lg:text-5xl"
-        >
-          DEVELOPER
-        </span>
-        <span class="-mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-          AI &amp; 3D
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Row: Social Icons Left & Resume/Scroll Right -->
-  <div class="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1320px] items-end justify-between px-6 pb-6 sm:px-10 sm:pb-8">
-    <!-- Left Vertical / Row Social Icons -->
-    <nav aria-label="Social links" class="pointer-events-auto flex flex-row gap-3 sm:flex-col sm:gap-3.5">
-      {socials.map((item) => (
-        <a
-          href={item.href}
-          target={item.href.startsWith("http") ? "_blank" : undefined}
-          rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-          aria-label={item.label}
-          title={item.label}
-          class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 backdrop-blur-sm transition hover:border-teal-400/60 hover:bg-teal-400/15 hover:text-teal-300"
-        >
-          {item.icon === "github" && (
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-          )}
-          {item.icon === "youtube" && (
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-            </svg>
-          )}
-          {item.icon === "facebook" && (
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-            </svg>
-          )}
-          {item.icon === "mail" && (
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-          )}
-        </a>
-      ))}
+    <nav aria-label="Hero navigation" class="hidden items-center gap-8 text-[13px] font-medium text-[#475569] md:flex">
+      <a href="/#about" class="transition-colors hover:text-[#0f172a]">About</a>
+      <a href="/#stack" class="transition-colors hover:text-[#0f172a]">Stack</a>
+      <a href="/#work" class="transition-colors hover:text-[#0f172a]">Work</a>
+      <a href="/#production" class="transition-colors hover:text-[#0f172a]">Live</a>
     </nav>
 
-    <!-- Bottom Right About / Resume Link -->
+    <div class="flex items-center gap-3">
+      <a
+        href="/#contact"
+        class="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-4 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0d9488]"
+      >
+        Let&rsquo;s Talk
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Center White-Shirt Portrait (flex-centered on mobile, grounded bottom-center on desktop) -->
+  <div
+    id="hero3d-portrait-wrap"
+    class="pointer-events-none relative z-[3] mt-4 flex justify-center will-change-transform md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
+  >
+    <div class="relative flex items-end justify-center">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-[12%] left-1/2 h-[62%] w-[86%] -translate-x-1/2 rounded-full bg-[#14b8a6]/20 blur-[72px]"
+      ></div>
+
+      <Image
+        src={portraitWhiteImg}
+        alt="Nhem Chan — Full-Stack Developer wearing white shirt"
+        widths={[480, 720, 896]}
+        sizes="(max-width: 768px) 78vw, 520px"
+        loading="eager"
+        fetchpriority="high"
+        class="relative z-[3] h-[38svh] max-h-[760px] w-auto object-contain object-bottom contrast-[1.02] drop-shadow-[0_24px_44px_rgba(15,23,42,0.12)] sm:h-[46svh] md:h-[80svh] lg:h-[84svh]"
+      />
+    </div>
+  </div>
+
+  <!-- Crisp Light Bottom Fade -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-14 bg-gradient-to-t from-[#fafcfd] via-[#fafcfd]/60 to-transparent"
+  ></div>
+
+  <!-- Left Editorial Headline & Actions -->
+  <div
+    class="hero-enter relative z-10 mx-auto mt-8 max-w-[1320px] px-6 text-center md:pointer-events-none md:absolute md:inset-x-0 md:top-[48%] md:mt-0 md:-translate-y-1/2 md:px-12 md:text-left"
+    style="--d: 100ms"
+  >
+    <div class="md:pointer-events-auto md:max-w-[36%]">
+      <p class="mb-3 inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[#0f766e]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span>
+        Available for projects &middot; Phnom Penh
+      </p>
+
+      <h1
+        class="cond text-[clamp(3.3rem,6vw,5.4rem)] leading-[0.88] font-extrabold tracking-[-0.02em] text-[#0f172a] uppercase"
+      >
+        NHEM
+        <span class="block text-[#0d9488]">CHAN</span>
+      </h1>
+
+      <p class="mt-4 mx-auto max-w-[320px] text-sm leading-relaxed text-[#475569] md:mx-0">
+        Full-Stack Developer crafting scalable web applications, workflow automation, and reliable live broadcast systems.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+        <a
+          href="/#work"
+          class="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_14px_28px_-12px_rgba(15,23,42,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[#0d9488]"
+        >
+          View Projects
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="/about/"
+          class="text-xs font-semibold text-[#0f172a] underline decoration-[#0f172a]/25 underline-offset-4 transition-colors hover:text-[#0d9488] hover:decoration-[#0d9488]"
+        >
+          About Me
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Clean Editorial Specs (Minimal, Borderless) -->
+  <div
+    class="hero-enter relative z-10 mx-auto mt-6 hidden max-w-[1320px] px-6 md:pointer-events-none md:absolute md:inset-x-0 md:top-[48%] md:mt-0 md:block md:-translate-y-1/2 md:px-12"
+    style="--d: 160ms"
+  >
+    <div class="ml-auto w-[250px] space-y-5 text-left md:pointer-events-auto lg:w-[270px]">
+      <div class="border-l-2 border-[#0d9488] pl-4">
+        <p class="text-[11px] font-semibold tracking-[0.14em] text-[#64748b] uppercase">
+          Specialty
+        </p>
+        <p
+          id="hero3d-role"
+          class="cond mt-1 text-2xl leading-none font-bold tracking-[0.02em] text-[#0f172a] uppercase transition-all duration-300"
+        >
+          SMART AUTOMATION
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 border-t border-[#0f172a]/10 pt-4">
+        <div>
+          <p class="cond text-2xl leading-none font-extrabold text-[#0f172a]">13+</p>
+          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Shipped Apps</p>
+        </div>
+        <div>
+          <p class="cond text-2xl leading-none font-extrabold text-[#0d9488]">24/7</p>
+          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Live Systems</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Minimal Bottom Strip -->
+  <div
+    class="hero-enter relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pb-6 pt-3 sm:px-10 md:absolute md:inset-x-0 md:bottom-6 md:px-12 md:py-0"
+    style="--d: 220ms"
+  >
+    <nav aria-label="Official Profiles" class="flex items-center gap-5 text-xs font-medium text-[#475569]">
+      <a
+        href="https://github.com/nhemchan98"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#0f172a]"
+      >
+        GitHub
+      </a>
+      <a
+        href="https://www.youtube.com/@mrrchanofficial98"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#0f172a]"
+      >
+        YouTube
+      </a>
+      <a
+        href="https://solo.to/nhemchan"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#0f172a]"
+      >
+        Solo.to
+      </a>
+    </nav>
+
     <a
-      href="/about/"
-      class="pointer-events-auto inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-slate-400 uppercase transition hover:text-teal-300"
+      href="/#about"
+      class="group inline-flex items-center gap-2 text-xs font-medium text-[#475569] transition-colors hover:text-[#0f172a]"
     >
-      <span>ABOUT</span>
-      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </svg>
+      <span>Scroll</span>
+      <span aria-hidden="true" class="transition-transform group-hover:translate-y-0.5">&darr;</span>
     </a>
   </div>
 </section>
@@ -198,344 +204,189 @@ const socials = [
 <script>
   import * as THREE from "three";
 
-  const canvas = document.getElementById("hero3dCanvas") as HTMLCanvasElement | null;
-  const heroSection = document.getElementById("hero");
-  const portraitWrap = document.getElementById("heroPortraitWrap");
+  const canvas = document.getElementById("hero3d-canvas") as HTMLCanvasElement | null;
+  const roleEl = document.getElementById("hero3d-role");
+  const portraitWrap = document.getElementById("hero3d-portrait-wrap");
 
-  if (canvas && heroSection) {
+  const roleList = ["SMART AUTOMATION", "FULL-STACK WEB", "LIVE PRODUCTION", "CLOUD SYSTEMS"];
+  let roleIndex = 0;
+  let roleTimer: number | undefined;
+
+  if (roleEl) {
+    roleTimer = window.setInterval(() => {
+      roleEl.style.opacity = "0.25";
+      roleEl.style.transform = "translateY(4px)";
+      window.setTimeout(() => {
+        roleIndex = (roleIndex + 1) % roleList.length;
+        roleEl.textContent = roleList[roleIndex];
+        roleEl.style.opacity = "1";
+        roleEl.style.transform = "translateY(0)";
+      }, 160);
+    }, 3400);
+  }
+
+  // Minimalist Three.js 3D Scene (clean floating glass-like rings + subtle depth)
+  if (canvas) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      45,
-      heroSection.clientWidth / heroSection.clientHeight,
-      0.1,
-      100
-    );
-    camera.position.set(0, 0, 9.5);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
-
-    // Lighting matching teal + purple rim aesthetic
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(ambientLight);
-
-    const tealLight = new THREE.PointLight(0x2dd4bf, 18, 25);
-    tealLight.position.set(-4.5, 2.5, 4);
-    scene.add(tealLight);
-
-    const purpleLight = new THREE.PointLight(0xc084fc, 22, 25);
-    purpleLight.position.set(4.5, 2, 4.5);
-    scene.add(purpleLight);
-
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
-    rimLight.position.set(0, 5, -3);
-    scene.add(rimLight);
-
-    const cluster = new THREE.Group();
-    scene.add(cluster);
-
-    interface InteractiveObj {
-      mesh: THREE.Object3D;
-      basePos: THREE.Vector3;
-      rotSpeed: THREE.Vector3;
-      floatSpeed: number;
-      floatAmp: number;
-      phase: number;
-      spinBurst: number;
-      baseScale: number;
+    let renderer: THREE.WebGLRenderer | null = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      renderer = null;
     }
 
-    const interactiveObjects: InteractiveObj[] = [];
+    if (renderer) {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        46,
+        canvas.clientWidth / Math.max(1, canvas.clientHeight),
+        0.1,
+        100
+      );
+      camera.position.set(0, 0, 8.5);
 
-    // 1. Glowing Lavender/Purple Orb (right side, matching reference image)
-    const orbGeo = new THREE.SphereGeometry(0.42, 32, 32);
-    const orbMat = new THREE.MeshStandardMaterial({
-      color: 0xe9d5ff,
-      emissive: 0xc084fc,
-      emissiveIntensity: 1.15,
-      roughness: 0.15,
-      metalness: 0.2,
-    });
-    const orbMesh = new THREE.Mesh(orbGeo, orbMat);
-    const orbBase = new THREE.Vector3(4.1, 1.35, 0.5);
-    orbMesh.position.copy(orbBase);
-    cluster.add(orbMesh);
-    interactiveObjects.push({
-      mesh: orbMesh,
-      basePos: orbBase,
-      rotSpeed: new THREE.Vector3(0.003, 0.005, 0),
-      floatSpeed: 1.1,
-      floatAmp: 0.22,
-      phase: 0.4,
-      spinBurst: 0,
-      baseScale: 1,
-    });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 
-    // 2. Wireframe Cyan Icosahedron (upper-left)
-    const icoGroup = new THREE.Group();
-    const icoOuter = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.62, 0),
-      new THREE.MeshBasicMaterial({
-        color: 0x2dd4bf,
-        wireframe: true,
+      const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const tealLight = new THREE.PointLight(0x14b8a6, 8, 22);
+      tealLight.position.set(-3, 2, 4);
+      scene.add(tealLight);
+
+      // Sleek Translucent 3D Ring behind center stage
+      const torusGeo = new THREE.TorusGeometry(2.35, 0.035, 24, 120);
+      const torusMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0d9488,
+        roughness: 0.15,
+        metalness: 0.1,
+        clearcoat: 1.0,
         transparent: true,
-        opacity: 0.75,
-      })
-    );
-    const icoInner = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.38, 0),
-      new THREE.MeshStandardMaterial({
-        color: 0x0f766e,
-        emissive: 0x14b8a6,
-        emissiveIntensity: 0.45,
-        roughness: 0.25,
-        metalness: 0.8,
-      })
-    );
-    icoGroup.add(icoOuter, icoInner);
-    const icoBase = new THREE.Vector3(-4.0, 1.9, -0.4);
-    icoGroup.position.copy(icoBase);
-    cluster.add(icoGroup);
-    interactiveObjects.push({
-      mesh: icoGroup,
-      basePos: icoBase,
-      rotSpeed: new THREE.Vector3(0.004, 0.006, 0.002),
-      floatSpeed: 0.9,
-      floatAmp: 0.25,
-      phase: 1.8,
-      spinBurst: 0,
-      baseScale: 1,
-    });
-
-    // 3. Metallic Torus Ring (lower-left mid)
-    const torusMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.35,
-      metalness: 0.85,
-      roughness: 0.2,
-    });
-    const torusMesh = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.14, 20, 48), torusMat);
-    const torusBase = new THREE.Vector3(-3.3, -1.65, 0.3);
-    torusMesh.position.copy(torusBase);
-    torusMesh.rotation.set(0.6, 0.4, 0.2);
-    cluster.add(torusMesh);
-    interactiveObjects.push({
-      mesh: torusMesh,
-      basePos: torusBase,
-      rotSpeed: new THREE.Vector3(0.005, 0.004, 0.003),
-      floatSpeed: 1.05,
-      floatAmp: 0.18,
-      phase: 3.1,
-      spinBurst: 0,
-      baseScale: 1,
-    });
-
-    // 4. Tech Octahedron (lower-right)
-    const octaMat = new THREE.MeshStandardMaterial({
-      color: 0xa855f7,
-      emissive: 0x7e22ce,
-      emissiveIntensity: 0.5,
-      metalness: 0.75,
-      roughness: 0.22,
-    });
-    const octaMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), octaMat);
-    const octaBase = new THREE.Vector3(3.4, -1.55, 0.2);
-    octaMesh.position.copy(octaBase);
-    cluster.add(octaMesh);
-    interactiveObjects.push({
-      mesh: octaMesh,
-      basePos: octaBase,
-      rotSpeed: new THREE.Vector3(0.006, 0.007, 0.002),
-      floatSpeed: 1.25,
-      floatAmp: 0.2,
-      phase: 4.5,
-      spinBurst: 0,
-      baseScale: 1,
-    });
-
-    // 5. Floating 3D Particle Starfield
-    const particleCount = 220;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const palette = [
-      new THREE.Color(0x2dd4bf),
-      new THREE.Color(0xc084fc),
-      new THREE.Color(0x94a3b8),
-    ];
-
-    for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 18;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
-      const c = palette[i % palette.length];
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    particlesGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      size: 0.055,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.72,
-    });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    scene.add(particles);
-
-    // Responsive X-offset adjustment for narrow viewports
-    const updateObjectSpread = () => {
-      const aspect = heroSection.clientWidth / Math.max(heroSection.clientHeight, 1);
-      const spread = aspect < 0.85 ? 0.55 : aspect < 1.15 ? 0.78 : 1;
-      interactiveObjects.forEach((obj) => {
-        obj.mesh.position.x = obj.basePos.x * spread;
+        opacity: 0.28,
       });
-    };
-    updateObjectSpread();
+      const heroRing = new THREE.Mesh(torusGeo, torusMat);
+      heroRing.position.set(0, 0.1, -1.6);
+      heroRing.rotation.set(0.42, -0.25, 0.12);
+      scene.add(heroRing);
 
-    // Pointer, Drag & Raycaster Interaction
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2(99, 99);
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let isDragging = false;
-    let prevX = 0;
-    let prevY = 0;
-    let dragOffsetX = 0;
-    let dragOffsetY = 0;
-    let hoveredObj: InteractiveObj | null = null;
+      // Minimalist 3D Floating Sphere Accent (upper right)
+      const orbGeo = new THREE.SphereGeometry(0.22, 36, 36);
+      const orbMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0d9488,
+        emissiveIntensity: 0.15,
+        roughness: 0.12,
+        metalness: 0.15,
+        clearcoat: 1.0,
+      });
+      const orb = new THREE.Mesh(orbGeo, orbMat);
+      orb.position.set(3.4, 1.65, -0.4);
+      scene.add(orb);
 
-    const updatePointer = (clientX: number, clientY: number) => {
-      const rect = canvas.getBoundingClientRect();
-      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
-      pointer.set(nx, ny);
-      targetRotY = nx * 0.22;
-      targetRotX = -ny * 0.14;
-
-      if (portraitWrap && !prefersReducedMotion) {
-        portraitWrap.style.transform = `perspective(1000px) rotateY(${nx * 3.5}deg) rotateX(${ny * 2.5}deg)`;
+      // Subtle Sparse 3D Particles
+      const particleCount = 70;
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 16;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 2;
       }
-    };
 
-    canvas.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
-    });
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
-    window.addEventListener("pointerup", () => {
-      isDragging = false;
-    });
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x0d9488,
+        size: 0.038,
+        transparent: true,
+        opacity: 0.2,
+        depthWrite: false,
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
 
-    canvas.addEventListener("pointermove", (e) => {
-      updatePointer(e.clientX, e.clientY);
-      if (isDragging) {
-        dragOffsetY += (e.clientX - prevX) * 0.005;
-        dragOffsetX += (e.clientY - prevY) * 0.003;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      }
-    });
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
 
-    canvas.addEventListener("click", (e) => {
-      updatePointer(e.clientX, e.clientY);
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(
-        interactiveObjects.map((o) => o.mesh),
-        true
-      );
-      if (hits.length > 0) {
-        const hitRoot = hits[0].object;
-        const found = interactiveObjects.find(
-          (o) => o.mesh === hitRoot || o.mesh.children.includes(hitRoot)
-        );
-        if (found) {
-          found.spinBurst = 0.28;
+      const onPointerMove = (e: PointerEvent) => {
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        targetX = nx * 0.3;
+        targetY = -ny * 0.2;
+      };
+
+      const onResize = () => {
+        if (!renderer || !canvas) return;
+        const w = canvas.clientWidth;
+        const h = Math.max(1, canvas.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      };
+
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("resize", onResize);
+
+      let rafId = 0;
+      const startTime = performance.now();
+
+      const renderFrame = () => {
+        if (!renderer) return;
+        const elapsed = (performance.now() - startTime) * 0.001;
+
+        currentX += (targetX - currentX) * 0.05;
+        currentY += (targetY - currentY) * 0.05;
+
+        camera.position.x = currentX;
+        camera.position.y = currentY;
+        camera.lookAt(0, 0, 0);
+
+        if (!prefersReducedMotion) {
+          particles.rotation.y = elapsed * 0.012;
+          heroRing.rotation.z = 0.12 + elapsed * 0.04;
+          heroRing.rotation.x = 0.42 + Math.sin(elapsed * 0.5) * 0.06;
+          orb.position.y = 1.65 + Math.sin(elapsed * 1.1) * 0.14;
+
+          if (portraitWrap) {
+            portraitWrap.style.transform = `translate3d(${(-currentX * 10).toFixed(1)}px, ${(currentY * 5).toFixed(1)}px, 0)`;
+          }
         }
-      }
-    });
 
-    const onResize = () => {
-      if (!heroSection) return;
-      const w = heroSection.clientWidth;
-      const h = Math.max(heroSection.clientHeight, 1);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      updateObjectSpread();
-    };
-    window.addEventListener("resize", onResize);
+        renderer.render(scene, camera);
 
-    const clock = new THREE.Clock();
-    let rafId = 0;
+        if (!prefersReducedMotion) {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+      };
 
-    const animate = () => {
-      const elapsed = clock.getElapsedTime();
+      renderFrame();
 
-      // Smoothly damp cluster rotation
-      cluster.rotation.y += (targetRotY + dragOffsetY - cluster.rotation.y) * 0.06;
-      cluster.rotation.x += (targetRotX + dragOffsetX - cluster.rotation.x) * 0.06;
-      dragOffsetX *= 0.96;
-      dragOffsetY *= 0.96;
-
-      // Raycast hover check
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(
-        interactiveObjects.map((o) => o.mesh),
-        true
-      );
-      hoveredObj = null;
-      if (hits.length > 0) {
-        const hitRoot = hits[0].object;
-        hoveredObj =
-          interactiveObjects.find(
-            (o) => o.mesh === hitRoot || o.mesh.children.includes(hitRoot)
-          ) ?? null;
-      }
-      canvas.style.cursor = hoveredObj ? "pointer" : isDragging ? "grabbing" : "grab";
-
-      interactiveObjects.forEach((obj) => {
-        obj.mesh.rotation.x += obj.rotSpeed.x + obj.spinBurst * 0.35;
-        obj.mesh.rotation.y += obj.rotSpeed.y + obj.spinBurst;
-        obj.mesh.rotation.z += obj.rotSpeed.z;
-        obj.spinBurst *= 0.94;
-
-        obj.mesh.position.y =
-          obj.basePos.y + Math.sin(elapsed * obj.floatSpeed + obj.phase) * obj.floatAmp;
-
-        const targetScale = hoveredObj === obj ? 1.22 : 1;
-        obj.baseScale += (targetScale - obj.baseScale) * 0.12;
-        obj.mesh.scale.setScalar(obj.baseScale);
+      window.addEventListener("pagehide", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        if (roleTimer) window.clearInterval(roleTimer);
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("resize", onResize);
+        torusGeo.dispose();
+        torusMat.dispose();
+        orbGeo.dispose();
+        orbMat.dispose();
+        particleGeo.dispose();
+        particleMat.dispose();
+        renderer?.dispose();
       });
-
-      particles.rotation.y = elapsed * 0.02;
-      particles.rotation.x = Math.sin(elapsed * 0.15) * 0.05;
-
-      renderer.render(scene, camera);
-      rafId = requestAnimationFrame(animate);
-    };
-
-    if (prefersReducedMotion) {
-      renderer.render(scene, camera);
-    } else {
-      animate();
     }
-
-    window.addEventListener("pagehide", () => {
-      cancelAnimationFrame(rafId);
-      renderer.dispose();
-    });
   }
 </script>

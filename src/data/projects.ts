@@ -16,7 +16,7 @@ import kongciImg from "../assets/projects/kongci.png";
 export interface Project {
   number: string;
   title: string;
-  category: "AI & Bots" | "Web & Systems" | "Production & Tools";
+  category: "Automation & Bots" | "Web & Systems" | "Production & Tools";
   year: string;
   role: string;
   status: string;
@@ -32,11 +32,11 @@ export const projects: Project[] = [
   {
     number: "01",
     title: "TG Research Bot",
-    category: "AI & Bots",
+    category: "Automation & Bots",
     year: "2026",
-    role: "AI & Automation",
+    role: "Automation & Bots",
     status: "Active",
-    description: "AI-assisted research and Telegram notification workflow built to collect useful information and deliver automated updates.",
+    description: "Automated research and Telegram notification workflow built to collect useful information and deliver scheduled updates.",
     highlights: [
       "Automated topic monitoring and structured summarization using Gemini and local Ollama models.",
       "Scheduled Telegram delivery pipeline with clean, scannable digest formatting.",
@@ -86,17 +86,17 @@ export const projects: Project[] = [
   {
     number: "04",
     title: "Clone Voice Studio",
-    category: "AI & Bots",
+    category: "Automation & Bots",
     year: "2026",
-    role: "AI & Audio",
+    role: "Audio & Synthesis",
     status: "Active",
-    description: "AI voice cloning and neural speech synthesis studio for generating clean, reusable voiceovers from reference audio.",
+    description: "Voice cloning and neural speech synthesis studio for generating clean, reusable voiceovers from reference audio.",
     highlights: [
       "Reference audio profiling and neural text-to-speech synthesis pipeline in Python.",
       "Clean studio interface for managing voice presets, waveform previews, and WAV exports.",
       "Built for fast content localization and media production workflows."
     ],
-    tags: ["Python", "AI Audio", "TTS", "Web UI"],
+    tags: ["Python", "Neural Audio", "TTS", "Web UI"],
     image: cloneVoiceImg,
     href: "https://github.com/nhemchan98",
     featured: true
@@ -104,7 +104,7 @@ export const projects: Project[] = [
   {
     number: "05",
     title: "Weather Telegram Bot",
-    category: "AI & Bots",
+    category: "Automation & Bots",
     year: "2025",
     role: "Backend & Bot",
     status: "Open Source",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     title: "Content Generator",
     category: "Web & Systems",
     year: "2025",
-    role: "Full-Stack & AI",
+    role: "Full-Stack & Automation",
     status: "Production",
     description: "A practical web application for generating reusable social and business content from structured templates.",
     highlights: [
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       "Lightweight Hono + SQLite backend for saving and reusing prompt presets.",
       "Streamlined workflow that cuts repetitive drafting time."
     ],
-    tags: ["Node.js", "Hono", "SQLite", "AI"],
+    tags: ["Node.js", "Hono", "SQLite", "Automation"],
     image: contentGenImg,
     href: "https://github.com/nhemchan98",
     featured: false
@@ -176,17 +176,17 @@ export const projects: Project[] = [
   {
     number: "09",
     title: "VoxStudio",
-    category: "AI & Bots",
+    category: "Automation & Bots",
     year: "2026",
-    role: "Desktop & AI Engineering",
+    role: "Desktop & Media Engineering",
     status: "Live",
-    description: "AI Documentary & Animation Studio for Windows featuring 7 automated documentary and short-form video engines with local GPU rendering.",
+    description: "Automated Documentary & Animation Studio for Windows featuring 7 video production engines with local GPU rendering.",
     highlights: [
-      "Seven automated AI documentary and short-form video generation engines.",
+      "Seven automated documentary and short-form video generation engines.",
       "Local GPU-accelerated rendering pipeline built for Windows workstations.",
       "End-to-end creative workflow from script and voiceover to final export."
     ],
-    tags: ["AI Video", "Windows", "GPU Render"],
+    tags: ["Video Engine", "Windows", "GPU Render"],
     image: voxstudioImg,
     href: "https://voxapp.pro/",
     featured: true
@@ -194,17 +194,17 @@ export const projects: Project[] = [
   {
     number: "10",
     title: "KCut",
-    category: "AI & Bots",
+    category: "Automation & Bots",
     year: "2026",
-    role: "Full-Stack & AI Product",
+    role: "Full-Stack & Media Product",
     status: "Live",
-    description: "Next-Gen AI Video Editor designed to speed up cutting, timeline assembly, and automated content workflows.",
+    description: "Next-gen smart video editor designed to speed up cutting, timeline assembly, and automated content workflows.",
     highlights: [
-      "AI-assisted editing tools for faster video cuts and scene workflows.",
+      "Automated editing tools for faster video cuts and scene workflows.",
       "Clean modern web interface built for creators and editors.",
       "Deployed and accessible directly online at kcut.net."
     ],
-    tags: ["AI Editor", "Video", "Web App"],
+    tags: ["Video Editor", "Media", "Web App"],
     image: kcutImg,
     href: "https://www.kcut.net/",
     featured: false

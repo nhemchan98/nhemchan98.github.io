@@ -6,8 +6,8 @@ interface Props {
 
 const { size = "md", tone = "light" } = Astro.props;
 const textSize = size === "sm" ? "text-lg" : "text-xl";
-const textColor = tone === "dark" ? "text-[#eef3f4]" : "text-[#0b1026]";
-const dotColor = tone === "dark" ? "text-[#ffd43b]" : "text-[#086979]";
+const textColor = tone === "dark" ? "text-[#fafcfd]" : "text-[#0f172a]";
+const dotColor = tone === "dark" ? "text-[#2dd4bf]" : "text-[#0d9488]";
 ---
 <span class={`cond inline-flex items-baseline ${textSize} tracking-[-0.01em] ${textColor}`}>
   Nhem Chan<span class={dotColor}>.</span>

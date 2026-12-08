@@ -2,9 +2,8 @@
 import { Image } from "astro:assets";
 import portraitBaseImg from "../assets/nhem-chan-full.png";
 import portraitAltImg from "../assets/nhem-chan-black.png";
-import Hero3D from "./Hero3D.astro";
 ---
-<section id="top" class="relative isolate flex items-start overflow-hidden bg-[#eef3f4] pt-12 pb-4 text-[#0b1026] lg:min-h-[100svh] lg:items-end lg:pb-0 lg:pt-14">
+<section id="top" class="relative isolate flex items-start overflow-hidden bg-[#fafcfd] pt-12 pb-4 text-[#0f172a] lg:min-h-[100svh] lg:items-end lg:pb-0 lg:pt-14">
   <!-- Ambient soft studio glow behind portrait -->
   <div
     id="heroOrb"
@@ -14,31 +13,28 @@ import Hero3D from "./Hero3D.astro";
 
   <!-- Rich topographic contour lines -->
   <svg class="contour-breathe pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-    <path d="M-80 120 C160 40, 380 220, 660 130 C940 40, 1180 200, 1520 90" stroke="#0b1026" stroke-opacity="0.065" stroke-width="1" />
-    <path d="M-80 240 C200 160, 420 340, 720 240 C1000 140, 1220 310, 1520 210" stroke="#0b1026" stroke-opacity="0.06" stroke-width="1" />
-    <path d="M-80 380 C220 290, 470 470, 780 370 C1060 270, 1280 430, 1520 340" stroke="#0b1026" stroke-opacity="0.055" stroke-width="1" />
-    <path d="M-80 540 C240 450, 500 630, 820 520 C1100 420, 1320 570, 1520 490" stroke="#0b1026" stroke-opacity="0.05" stroke-width="1" />
-    <ellipse cx="210" cy="210" rx="190" ry="115" stroke="#0b1026" stroke-opacity="0.055" stroke-width="1" />
-    <ellipse cx="1220" cy="540" rx="230" ry="135" stroke="#0b1026" stroke-opacity="0.055" stroke-width="1" />
+    <path d="M-80 120 C160 40, 380 220, 660 130 C940 40, 1180 200, 1520 90" stroke="#0f172a" stroke-opacity="0.065" stroke-width="1" />
+    <path d="M-80 240 C200 160, 420 340, 720 240 C1000 140, 1220 310, 1520 210" stroke="#0f172a" stroke-opacity="0.06" stroke-width="1" />
+    <path d="M-80 380 C220 290, 470 470, 780 370 C1060 270, 1280 430, 1520 340" stroke="#0f172a" stroke-opacity="0.055" stroke-width="1" />
+    <path d="M-80 540 C240 450, 500 630, 820 520 C1100 420, 1320 570, 1520 490" stroke="#0f172a" stroke-opacity="0.05" stroke-width="1" />
+    <ellipse cx="210" cy="210" rx="190" ry="115" stroke="#0f172a" stroke-opacity="0.055" stroke-width="1" />
+    <ellipse cx="1220" cy="540" rx="230" ry="135" stroke="#0f172a" stroke-opacity="0.055" stroke-width="1" />
   </svg>
 
   <!-- Floating Plus (+) Geometric Particles -->
   <div class="pointer-events-none absolute inset-0 z-[2] overflow-hidden select-none" aria-hidden="true">
-    <span class="plus-particle absolute left-[10%] top-[22%] font-mono text-sm font-bold text-[#086979]/55" style="animation-delay: 0s;">+</span>
+    <span class="plus-particle absolute left-[10%] top-[22%] font-mono text-sm font-bold text-[#0d9488]/55" style="animation-delay: 0s;">+</span>
     <span class="plus-particle absolute left-[28%] top-[16%] font-mono text-xs font-bold text-[#38bdf8]/70" style="animation-delay: 1.4s;">+</span>
-    <span class="plus-particle absolute right-[24%] top-[20%] font-mono text-base font-bold text-[#086979]/50" style="animation-delay: 2.6s;">+</span>
-    <span class="plus-particle absolute right-[11%] top-[36%] font-mono text-sm font-bold text-[#ffd43b]/85" style="animation-delay: 0.8s;">+</span>
-    <span class="plus-particle absolute left-[18%] bottom-[26%] font-mono text-xs font-bold text-[#0b1026]/35" style="animation-delay: 3.3s;">+</span>
-    <span class="plus-particle absolute right-[30%] bottom-[28%] font-mono text-sm font-bold text-[#086979]/55" style="animation-delay: 1.9s;">+</span>
+    <span class="plus-particle absolute right-[24%] top-[20%] font-mono text-base font-bold text-[#0d9488]/50" style="animation-delay: 2.6s;">+</span>
+    <span class="plus-particle absolute right-[11%] top-[36%] font-mono text-sm font-bold text-[#2dd4bf]/85" style="animation-delay: 0.8s;">+</span>
+    <span class="plus-particle absolute left-[18%] bottom-[26%] font-mono text-xs font-bold text-[#0f172a]/35" style="animation-delay: 3.3s;">+</span>
+    <span class="plus-particle absolute right-[30%] bottom-[28%] font-mono text-sm font-bold text-[#0d9488]/55" style="animation-delay: 1.9s;">+</span>
   </div>
-
-  <!-- Interactive Three.js 3D Objects -->
-  <Hero3D />
 
   <!-- Giant subtle PORTFOLIO watermark behind portrait -->
   <div
     id="heroWatermark"
-    class="pointer-events-none absolute inset-x-0 top-[185px] z-[1] -translate-y-1/2 select-none text-center font-display text-[clamp(64px,16vw,230px)] font-extrabold uppercase leading-none tracking-[0.06em] text-[#0b1026]/[0.05] transition-transform duration-300 ease-out lg:top-[46%]"
+    class="pointer-events-none absolute inset-x-0 top-[185px] z-[1] -translate-y-1/2 select-none text-center font-display text-[clamp(64px,16vw,230px)] font-extrabold uppercase leading-none tracking-[0.06em] text-[#0f172a]/[0.05] transition-transform duration-300 ease-out lg:top-[46%]"
     aria-hidden="true"
   >
     PORTFOLIO
@@ -50,10 +46,10 @@ import Hero3D from "./Hero3D.astro";
       <div class="hero-enter flex flex-col justify-center pb-4 lg:h-[700px] lg:pb-24 lg:pt-0">
         <div class="grid grid-cols-[minmax(0,1fr)_48%] items-end gap-1 sm:grid-cols-[minmax(0,1fr)_260px] lg:block">
           <div class="min-w-0">
-            <p class="text-base font-medium tracking-wide text-[#4b5575] sm:text-xl">Hi, I'm</p>
+            <p class="text-base font-medium tracking-wide text-[#475569] sm:text-xl">Hi, I'm</p>
             <h1 class="cond mt-1 text-[clamp(44px,5.8vw,82px)] leading-[0.98]">
               <span class="text-shimmer block">Nhem</span>
-              <span class="block text-[#0b1026]">Chan<span class="inline-block animate-pulse text-[#086979]">.</span></span>
+              <span class="block text-[#0f172a]">Chan<span class="inline-block animate-pulse text-[#0d9488]">.</span></span>
             </h1>
           </div>
 
@@ -81,7 +77,7 @@ import Hero3D from "./Hero3D.astro";
           </div>
         </div>
 
-        <p class="mt-5 max-w-[38ch] text-sm leading-relaxed text-[#4b5575] sm:text-[15px]">
+        <p class="mt-5 max-w-[38ch] text-sm leading-relaxed text-[#475569] sm:text-[15px]">
           Software developer building modern web applications and reliable live production systems from Phnom Penh, Cambodia.
         </p>
 
@@ -90,9 +86,9 @@ import Hero3D from "./Hero3D.astro";
             id="portraitToggleBtn"
             type="button"
             aria-pressed="false"
-            class="group inline-flex items-center gap-2 rounded-full border border-[#0b1026]/15 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#0b1026] backdrop-blur-md transition hover:border-[#086979] hover:bg-white"
+            class="group inline-flex items-center gap-2 rounded-full border border-[#0f172a]/15 bg-white/80 px-4 py-2.5 text-xs font-semibold text-[#0f172a] backdrop-blur-md transition hover:border-[#0d9488] hover:bg-white"
           >
-            <svg class="h-3.5 w-3.5 text-[#086979] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-3.5 w-3.5 text-[#0d9488] transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 3l4 4-4 4" />
               <path d="M20 7H4" />
               <path d="M8 21l-4-4 4-4" />
@@ -103,7 +99,7 @@ import Hero3D from "./Hero3D.astro";
 
           <a
             href="#work"
-            class="light-sweep inline-flex items-center gap-2 rounded-full border border-[#086979] bg-[#086979] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#0b1026] hover:bg-[#0b1026]"
+            class="light-sweep inline-flex items-center gap-2 rounded-full border border-[#0d9488] bg-[#0d9488] px-5 py-2.5 text-xs font-semibold text-white transition hover:border-[#0f172a] hover:bg-[#0f172a]"
           >
             <span>View Projects</span>
             <span aria-hidden="true">↗</span>
@@ -141,16 +137,16 @@ import Hero3D from "./Hero3D.astro";
 
       <!-- Right: Bottom-Right Role Titles + Compact Stats -->
       <aside class="hero-enter flex flex-col justify-end pb-20 text-right lg:h-[640px] lg:pb-16" style="animation-delay: 160ms;" aria-label="Role and overview">
-        <div class="border-t border-[#0b1026]/12 pt-5 lg:border-t-0 lg:pt-0">
+        <div class="border-t border-[#0f172a]/12 pt-5 lg:border-t-0 lg:pt-0">
           <div id="heroRoleWrap" class="transition-all duration-300 ease-out">
-            <p id="heroEyebrow" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#086979] sm:text-sm">
+            <p id="heroEyebrow" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0d9488] sm:text-sm">
               Full-Stack &amp; Systems
             </p>
-            <p id="heroRole" class="cond mt-1.5 text-[clamp(28px,3.1vw,42px)] uppercase leading-[0.95] text-[#0b1026]">
+            <p id="heroRole" class="cond mt-1.5 text-[clamp(28px,3.1vw,42px)] uppercase leading-[0.95] text-[#0f172a]">
               Software<br class="hidden lg:inline" /> Developer
             </p>
           </div>
-          <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#4b5575]">
+          <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#475569]">
             13 Projects · 30 Tools · Phnom Penh
           </p>
         </div>
@@ -159,12 +155,12 @@ import Hero3D from "./Hero3D.astro";
   </div>
 
   <!-- Saber Energy Line along Hero bottom edge -->
-  <div class="saber-track pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-[#0b1026]/10" aria-hidden="true"></div>
+  <div class="saber-track pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-[#0f172a]/10" aria-hidden="true"></div>
 
   <!-- Bottom center scroll cue -->
   <a
     href="#about"
-    class="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[#4b5575] transition hover:text-[#0b1026] lg:bottom-5"
+    class="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[#475569] transition hover:text-[#0f172a] lg:bottom-5"
     aria-label="Scroll down to About section"
   >
     <span class="flex h-6 w-4 justify-center rounded-full border border-current p-1">

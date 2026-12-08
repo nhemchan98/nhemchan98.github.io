@@ -30,7 +30,7 @@ export const techGroups = [
     ]
   },
   {
-    title: "AI & Automation",
+    title: "Automation & Bots",
     items: [
       ["Google Gemini", "googlegemini", "#8E75B2"],
       ["Ollama", "ollama", "#FFFFFF"],

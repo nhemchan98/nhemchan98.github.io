@@ -2,7 +2,7 @@
 const {
   title = "Nhem Chan | Software Developer",
   ogTitle = "Software Developer · Full-Stack & Broadcast",
-  description = "Building modern web applications, backend systems, AI automation, and reliable live broadcast workflows in Phnom Penh, Cambodia.",
+  description = "Building modern web applications, backend systems, workflow automation, and reliable live broadcast infrastructure in Phnom Penh, Cambodia.",
   image = "/og.png?v=3"
 } = Astro.props;
 const siteUrl = "https://nhemchan.me";
@@ -28,13 +28,13 @@ const personSchema = {
         "Live Production Engineer"
       ],
       "description":
-        "Nhem Chan is a software developer specializing in full-stack web development, AI automation, IT systems, and live production engineering in Cambodia.",
+        "Nhem Chan is a software developer specializing in full-stack web development, workflow automation, IT systems, and live production engineering in Cambodia.",
       "knowsAbout": [
         "Software Engineering",
         "Full-Stack Development",
         "Web Development",
-        "Artificial Intelligence",
-        "AI Automation",
+        "Software Architecture",
+        "Workflow Automation",
         "Backend Development",
         "Cloud Computing",
         "Live Production",
@@ -92,7 +92,7 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Nhem Chan" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#eef3f4" />
+    <meta name="theme-color" content="#fafcfd" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" sizes="144x144" href="/favicon.png" />
@@ -119,15 +119,15 @@ const personSchema = {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
-  <body class="bg-[#eef3f4] text-[#0b1026]">
+  <body class="bg-[#fafcfd] text-[#0f172a]">
     <div
       id="scrollProgress"
-      class="pointer-events-none fixed left-0 top-0 z-[110] h-[2.5px] w-0 bg-gradient-to-r from-[#086979] via-[#38bdf8] to-[#ffd43b] transition-[width] duration-75"
+      class="pointer-events-none fixed left-0 top-0 z-[110] h-[2.5px] w-0 bg-gradient-to-r from-[#0d9488] via-[#38bdf8] to-[#2dd4bf] transition-[width] duration-75"
       aria-hidden="true"
     ></div>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#0b1026] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#0f172a] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
     >
       Skip to content
     </a>

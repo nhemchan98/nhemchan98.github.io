@@ -46,18 +46,18 @@ const signalChain = [
     <!-- Section Header -->
     <div class="reveal-up mb-[clamp(28px,4vw,40px)] flex flex-col justify-between gap-6 border-b border-white/20 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#ffd43b]">05 / Live Production</p>
+        <p class="sec-sub font-mono text-[#2dd4bf]">05 / Live Production</p>
         <h2 class="cond sec-title mt-3 text-white">On-Air Reliability</h2>
       </div>
       <div class="flex flex-col items-start gap-2 sm:items-end">
-        <span class="inline-flex items-center gap-2 rounded-full border border-[#ffd43b]/40 bg-[#0b1026]/35 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffd43b]">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/40 bg-[#0f172a]/45 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2dd4bf]">
           <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffd43b] opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#ffd43b]"></span>
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2dd4bf] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#2dd4bf]"></span>
           </span>
           Zero-Drop Broadcast Engineering
         </span>
-        <p class="text-sm text-[#eef3f4]/85">Broadcast · Systems · Automation</p>
+        <p class="text-sm text-[#fafcfd]/85">Broadcast · Systems · Automation</p>
       </div>
     </div>
 
@@ -66,16 +66,16 @@ const signalChain = [
       <div class="reveal-up flex flex-col justify-between gap-5">
         <div class="space-y-3">
           <p class="font-display text-2xl font-bold leading-snug text-white sm:text-[26px]">
-            When the stream is live, <span class="text-[#ffd43b]">reliability matters.</span>
+            When the stream is live, <span class="text-[#2dd4bf]">reliability matters.</span>
           </p>
-          <p class="text-base leading-7 text-[#eef3f4]/90">
+          <p class="text-base leading-7 text-[#fafcfd]/90">
             I work with Windows PCs, multi-camera setups, and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
           </p>
         </div>
 
         <!-- Real Live Broadcast Photos -->
         <div class="grid grid-cols-2 gap-3.5">
-          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0b1026]">
+          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0f172a]">
             <Image
               src={controlRoomImg}
               alt="Live broadcast control room crew"
@@ -85,11 +85,11 @@ const signalChain = [
               loading="lazy"
               class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0b1026]/85 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Control Room</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Control Room</span>
           </div>
 
-          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0b1026]">
+          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0f172a]">
             <Image
               src={eventStageImg}
               alt="Multi-monitor live event switching desk"
@@ -99,15 +99,15 @@ const signalChain = [
               loading="lazy"
               class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0b1026]/85 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Event Switching</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Event Switching</span>
           </div>
         </div>
 
         <!-- Signal Chain Card -->
-        <div class="rounded-2xl border border-white/15 bg-[#0b1026]/35 p-5 backdrop-blur-md">
+        <div class="rounded-2xl border border-white/15 bg-[#0f172a]/35 p-5 backdrop-blur-md">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ffd43b]">Live Signal Pipeline</span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2dd4bf]">Live Signal Pipeline</span>
             <span class="font-mono text-[10px] uppercase tracking-wider text-white/60">End-to-End</span>
           </div>
 
@@ -117,7 +117,7 @@ const signalChain = [
                 class="signal-node rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5"
                 style={`animation-delay: ${idx * 1.2}s;`}
               >
-                <p class="font-mono text-[10px] text-[#ffd43b]">0{idx + 1}</p>
+                <p class="font-mono text-[10px] text-[#2dd4bf]">0{idx + 1}</p>
                 <p class="mt-0.5 font-display text-sm font-bold text-white">{node.step}</p>
                 <p class="mt-0.5 font-mono text-[10px] text-white/70">{node.detail}</p>
               </div>
@@ -126,11 +126,11 @@ const signalChain = [
 
           <div class="mt-4 grid gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
             <div class="flex items-center justify-between rounded-xl bg-white/[0.04] px-3.5 py-2.5">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Focus</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Focus</span>
               <span class="text-xs font-semibold text-white">Reliable Live Broadcasts</span>
             </div>
             <div class="flex items-center justify-between rounded-xl bg-white/[0.04] px-3.5 py-2.5">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#ffd43b]">Approach</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Approach</span>
               <span class="text-xs font-semibold text-white">Real-Time Diagnostics</span>
             </div>
           </div>
@@ -140,10 +140,10 @@ const signalChain = [
       <!-- Right Column: 2x2 Glassmorphic Capability Cards -->
       <div class="grid gap-4 sm:grid-cols-2">
         {capabilities.map((cap) => (
-          <div class="reveal-up group flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#ffd43b]/60 hover:bg-white/[0.11]">
+          <div class="reveal-up group flex h-full flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#2dd4bf]/60 hover:bg-white/[0.11]">
             <div>
               <div class="flex items-center justify-between">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#ffd43b]/35 bg-[#ffd43b]/15 text-[#ffd43b]">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#2dd4bf]/35 bg-[#2dd4bf]/15 text-[#2dd4bf]">
                   {cap.icon === "camera" && (
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -176,15 +176,15 @@ const signalChain = [
                     </svg>
                   )}
                 </span>
-                <span class="font-mono text-xs text-white/45 transition group-hover:text-[#ffd43b]">{cap.num}</span>
+                <span class="font-mono text-xs text-white/45 transition group-hover:text-[#2dd4bf]">{cap.num}</span>
               </div>
 
               <h3 class="mt-4 font-display text-lg font-bold text-white">{cap.title}</h3>
-              <p class="mt-2 text-sm leading-6 text-[#eef3f4]/85">{cap.desc}</p>
+              <p class="mt-2 text-sm leading-6 text-[#fafcfd]/85">{cap.desc}</p>
             </div>
 
             <div class="mt-5 border-t border-white/10 pt-3">
-              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ffd43b]/90">{cap.tag}</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#2dd4bf]/90">{cap.tag}</span>
             </div>
           </div>
         ))}

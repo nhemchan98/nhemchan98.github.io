@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: light;
-  --paper: #eef3f4;
-  --ink: #0b1026;
-  --ink-soft: #4b5575;
-  --teal: #086979;
-  --yellow: #ffd43b;
-  --accent: #086979;
-  --rule: rgba(11, 16, 38, 0.14);
+  --paper: #fafcfd;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --teal: #0d9488;
+  --yellow: #2dd4bf;
+  --accent: #0d9488;
+  --rule: rgba(15, 23, 42, 0.09);
   --display: "Plus Jakarta Sans", system-ui, sans-serif;
   --body: "Inter", system-ui, sans-serif;
   --gutter: clamp(16px, 5vw, 72px);
@@ -79,21 +79,21 @@ body {
 }
 
 .tone-ink {
-  --paper: #0b1026;
-  --ink: #eef3f4;
-  --ink-soft: #aab3cf;
-  --teal: #ffd43b;
-  --accent: #ffd43b;
-  --rule: rgba(238, 243, 244, 0.18);
+  --paper: #0f172a;
+  --ink: #f8fafc;
+  --ink-soft: #94a3b8;
+  --teal: #2dd4bf;
+  --accent: #2dd4bf;
+  --rule: rgba(248, 250, 252, 0.12);
 }
 
 .tone-teal {
-  --paper: #075866;
-  --ink: #ffffff;
-  --ink-soft: #eef3f4;
-  --teal: #ffffff;
-  --accent: #ffd43b;
-  --rule: rgba(255, 255, 255, 0.26);
+  --paper: #0f2933;
+  --ink: #f8fafc;
+  --ink-soft: #cbd5e1;
+  --teal: #2dd4bf;
+  --accent: #2dd4bf;
+  --rule: rgba(248, 250, 252, 0.14);
 }
 
 /* Signature 4-corner HUD bracket cards */
