@@ -71,15 +71,46 @@ const projectSchema = {
         </h1>
 
         <p class="mt-6 text-lg leading-8 text-[#475569]">
-          {project.description}
+          {project.overview ?? project.description}
         </p>
 
+        {(project.problem || project.solution) && (
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {project.problem && (
+              <div class="rounded-2xl border border-[#0f172a]/12 bg-white p-5 shadow-sm">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#64748B]">Problem</p>
+                <p class="mt-2 text-sm leading-6 text-[#475569]">{project.problem}</p>
+              </div>
+            )}
+            {project.solution && (
+              <div class="rounded-2xl border border-[#119B8D]/25 bg-[#e6faf6]/60 p-5 shadow-sm">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#119B8D]">Solution</p>
+                <p class="mt-2 text-sm leading-6 text-[#101829]">{project.solution}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {project.architecture && project.architecture.length > 0 && (
+          <div class="mt-8 border-t border-[#0f172a]/15 pt-6">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#101829]">Architecture</h2>
+            <div class="mt-4 space-y-2.5">
+              {project.architecture.map((layer, idx) => (
+                <div class="flex items-start gap-3 rounded-xl border border-[#0f172a]/10 bg-white px-4 py-3 text-sm leading-6 text-[#475569]">
+                  <span class="mt-0.5 font-mono text-xs font-bold text-[#119B8D]">0{idx + 1}</span>
+                  <span>{layer}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div class="mt-8 border-t border-[#0f172a]/15 pt-6">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0f172a]">Key Highlights</h2>
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0f172a]">Key Features</h2>
           <ul class="mt-4 space-y-3">
             {project.highlights.map((item) => (
               <li class="flex items-start gap-3 text-[15px] leading-7 text-[#475569]">
-                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#0d9488]" aria-hidden="true"></span>
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#119B8D]" aria-hidden="true"></span>
                 <span>{item}</span>
               </li>
             ))}
@@ -87,10 +118,27 @@ const projectSchema = {
         </div>
 
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href={project.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-[#0d9488] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#0f172a]">
-            {project.href.includes("github.com") ? "Open repository ↗" : "Visit live site ↗"}
-          </a>
-          <a href="/#contact" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/20 bg-white/80 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]">
+          {(project.repoUrl || project.href.includes("github.com")) && (
+            <a
+              href={project.repoUrl ?? project.href}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#101829] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#119B8D]"
+            >
+              GitHub Repository ↗
+            </a>
+          )}
+          {(project.liveUrl || !project.href.includes("github.com")) && (
+            <a
+              href={project.liveUrl ?? project.href}
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-[#119B8D] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#101829]"
+            >
+              Live Demo ↗
+            </a>
+          )}
+          <a href="/#contact" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/20 bg-white/80 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#119B8D] hover:text-[#119B8D]">
             Discuss a similar build
           </a>
         </div>

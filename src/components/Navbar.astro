@@ -1,11 +1,11 @@
 <header id="siteNavbar" class="fixed inset-x-0 top-4 z-50 px-4 transition-all duration-300 ease-out">
-  <div class="ml-auto flex w-fit items-center justify-end rounded-full border border-white/65 bg-white/60 p-1.5 shadow-[0_12px_36px_-12px_rgba(11,16,38,0.22),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl backdrop-saturate-150 md:mx-auto md:w-full md:max-w-[640px] md:justify-between md:px-5 md:py-2">
+  <div class="ml-auto flex w-fit items-center justify-end md:mx-auto md:w-full md:max-w-[640px] md:justify-between md:rounded-full md:border md:border-[#101829]/12 md:bg-white/95 md:px-5 md:py-2 md:shadow-[0_12px_32px_-8px_rgba(16,24,41,0.22)] md:backdrop-blur-xl">
 
     <nav aria-label="Primary navigation" class="hidden items-center gap-6 text-[13px] font-medium text-[#475569] md:flex">
       <a class="nav-spy transition hover:text-[#0f172a]" data-section="about" href="/#about">About</a>
       <a class="nav-spy transition hover:text-[#0f172a]" data-section="stack" href="/#stack">Stack</a>
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="experience" href="/#experience">Gallery</a>
       <a class="nav-spy transition hover:text-[#0f172a]" data-section="work" href="/#work">Work</a>
+      <a class="nav-spy transition hover:text-[#0f172a]" data-section="experience" href="/#experience">Gallery</a>
       <a class="nav-spy transition hover:text-[#0f172a]" data-section="production" href="/#production">Live</a>
     </nav>
 
@@ -21,22 +21,25 @@
       <button
         id="menuBtn"
         type="button"
-        aria-label="Toggle menu"
+        aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobileMenu"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0f172a]/15 bg-[#fafcfd] text-[#0f172a] md:hidden"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#101829] shadow-md transition-all duration-200 hover:border-[#119B8D] hover:text-[#119B8D] active:scale-95 active:border-[#119B8D] active:text-[#119B8D] md:hidden"
       >
-        <svg id="menuIconOpen" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
+        <svg id="menuIconOpen" class="h-5 w-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
         </svg>
-        <svg id="menuIconClose" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6l-12 12" />
+        <svg id="menuIconClose" class="hidden h-5 w-5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
         </svg>
       </button>
     </div>
   </div>
 
-  <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-[780px] rounded-3xl border border-[#0f172a]/10 bg-white/95 p-4 shadow-xl backdrop-blur-md md:hidden">
+  <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-[780px] origin-top rounded-3xl border border-[#101829]/10 bg-white/95 p-4 opacity-0 -translate-y-2 shadow-xl backdrop-blur-md transition-all duration-200 ease-out md:hidden">
     <div class="grid gap-1">
       <a class="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0f172a] hover:bg-[#fafcfd]" href="/#about">About</a>
       <a class="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0f172a] hover:bg-[#fafcfd]" href="/#work">Work</a>
@@ -57,8 +60,24 @@
   const iconClose = document.getElementById("menuIconClose");
 
   const setMenu = (open: boolean) => {
-    menu?.classList.toggle("hidden", !open);
+    if (!menu) return;
+    if (open) {
+      menu.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        menu.classList.remove("opacity-0", "-translate-y-2");
+        menu.classList.add("opacity-100", "translate-y-0");
+      });
+    } else {
+      menu.classList.remove("opacity-100", "translate-y-0");
+      menu.classList.add("opacity-0", "-translate-y-2");
+      window.setTimeout(() => {
+        if (btn?.getAttribute("aria-expanded") !== "true") {
+          menu.classList.add("hidden");
+        }
+      }, 180);
+    }
     btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
   };
@@ -103,7 +122,7 @@
     sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  // Auto-hide navbar when scrolling down, reveal when scrolling up or at top
+  // Auto-hide navbar when scrolling down, reveal when scrolling up
   // On Hero3D homepage, keep floating navbar hidden while inside the Hero viewport
   const navbar = document.getElementById("siteNavbar");
   const hasHero3D = Boolean(document.getElementById("hero3d-canvas"));
@@ -116,9 +135,9 @@
 
     if (hasHero3D && !menuOpen && currentY < window.innerHeight * 0.65) {
       navbar.classList.add("-translate-y-24", "opacity-0", "pointer-events-none");
-    } else if (!menuOpen && currentY > 80 && currentY > lastScrollY) {
+    } else if (!menuOpen && currentY > 80 && currentY > lastScrollY + 4) {
       navbar.classList.add("-translate-y-24", "opacity-0", "pointer-events-none");
-    } else {
+    } else if (menuOpen || currentY < lastScrollY - 4 || currentY <= 80) {
       navbar.classList.remove("-translate-y-24", "opacity-0", "pointer-events-none");
     }
 

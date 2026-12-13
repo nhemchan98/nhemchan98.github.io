@@ -1,32 +1,55 @@
 ---
 import { Image } from "astro:assets";
-import teamImg from "../assets/gallery/live-production-team.jpg";
-import workspaceImg from "../assets/gallery/development-workspace.jpg";
-import cameraImg from "../assets/gallery/camera-setup.jpg";
+import teamImg from "../assets/gallery/live-control-room.jpg";
+import workspaceImg from "../assets/gallery/video-editing.jpg";
+import cameraImg from "../assets/gallery/production-desk.jpg";
 ---
 <section id="about" class="tone tone-ink !border-t-0 overflow-hidden py-[clamp(44px,5vw,64px)]">
   <svg class="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-    <path d="M-120 180 C180 90, 420 290, 740 170 C1020 65, 1260 220, 1560 130" stroke="#fafcfd" stroke-opacity="0.06" stroke-width="1" />
-    <path d="M-120 420 C240 330, 510 530, 860 410 C1140 310, 1360 460, 1560 380" stroke="#fafcfd" stroke-opacity="0.055" stroke-width="1" />
-    <ellipse cx="1140" cy="240" rx="220" ry="130" stroke="#fafcfd" stroke-opacity="0.05" stroke-width="1" />
+    <path d="M-120 180 C180 90, 420 290, 740 170 C1020 65, 1260 220, 1560 130" stroke="#fafcfd" stroke-opacity="0.025" stroke-width="1" />
+    <path d="M-120 420 C240 330, 510 530, 860 410 C1140 310, 1360 460, 1560 380" stroke="#fafcfd" stroke-opacity="0.02" stroke-width="1" />
   </svg>
 
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <!-- Section Header -->
     <div class="reveal-up mb-[clamp(28px,4vw,40px)] flex flex-col justify-between gap-6 border-b border-[#fafcfd]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#2dd4bf]">01 / Who I Am</p>
-        <h2 class="cond sec-title mt-3 text-[#f8fafc]">About</h2>
+        <div class="flex items-center gap-3">
+          <p class="sec-sub font-mono text-[#94a3b8]">01 / About Me</p>
+          <span class="h-px w-8 bg-[#2dd4bf]" aria-hidden="true"></span>
+        </div>
+        <h2 class="cond sec-title mt-3 text-[#f8fafc]">
+          About<span class="text-[#2dd4bf]">.</span>
+        </h2>
       </div>
-      <div class="flex flex-col items-start gap-2 sm:items-end">
-        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-mono text-xs text-[#f8fafc]">
+      <div class="flex flex-col items-start gap-2.5 sm:items-end">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-1.5 font-mono text-xs text-[#f8fafc]">
           <svg class="h-3.5 w-3.5 shrink-0 text-[#2dd4bf]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
             <path d="M6 12v5c3 3 9 3 12 0v-5" />
           </svg>
           <span>RUPP — Computer Science</span>
         </div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94a3b8]">Phnom Penh, Cambodia · Code &amp; Broadcast</p>
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.06em] text-[#94a3b8]">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-[#94a3b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Phnom Penh, Cambodia
+          </span>
+          <span class="text-white/20" aria-hidden="true">|</span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-[#94a3b8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+              <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+            </svg>
+            Code &amp; Broadcast
+          </span>
+        </div>
       </div>
     </div>
 
@@ -35,60 +58,89 @@ import cameraImg from "../assets/gallery/camera-setup.jpg";
       <div class="reveal-up flex flex-col gap-6">
         <div class="space-y-4">
           <p class="font-display text-2xl font-bold leading-snug text-[#f8fafc] sm:text-[26px]">
-            Building modern web software, automation systems, and <span class="text-[#2dd4bf]">zero-drop broadcast infrastructure.</span>
+            Building modern web software, automation systems, and <span class="text-[#2dd4bf]">reliable broadcast infrastructure.</span>
           </p>
           <p class="text-[16px] leading-7 text-[#94a3b8]">
-            With a Computer Science background from the Royal University of Phnom Penh (RUPP), I focus on shipping practical software and solving real-world technical challenges — from full-stack platforms and payment integrations to desktop media tools and live production setups.
+            With a Computer Science background from the Royal University of Phnom Penh (RUPP), I focus on delivering practical software solutions and solving real-world technical challenges — from full-stack platforms and payment integrations to desktop applications and live production systems.
           </p>
-          <div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <a
-              href="/about"
-              class="inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/45 bg-[#2dd4bf]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#2dd4bf] transition hover:-translate-y-0.5 hover:bg-[#2dd4bf] hover:text-[#0f172a]"
+              href="/about/"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2dd4bf] px-5 py-2.5 text-xs font-bold tracking-[0.04em] text-[#0f172a] transition hover:-translate-y-0.5 hover:bg-[#5eead4]"
             >
-              <span>Full Profile &amp; Bio</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="5" />
+                <path d="M20 21a8 8 0 0 0-16 0" />
+              </svg>
+              <span>Explore My Profile</span>
               <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/about/#background"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#f8fafc] transition hover:-translate-y-0.5 hover:border-[#2dd4bf] hover:text-[#2dd4bf]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Read Biography</span>
             </a>
           </div>
         </div>
 
-        <!-- 3 Pillar Cards -->
-        <div class="grid gap-3.5 sm:grid-cols-3">
-          <div class="spotlight-card group rounded-2xl border border-[#fafcfd]/15 bg-[#fafcfd]/[0.04] p-4 transition hover:-translate-y-0.5 hover:border-[#38bdf8]/50 hover:bg-[#fafcfd]/[0.07]">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#38bdf8]/30 bg-[#38bdf8]/15 text-[#38bdf8]">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </span>
-            <p class="mt-3 font-display text-sm font-bold text-[#fafcfd]">Software Dev</p>
-            <p class="mt-1 text-xs leading-5 text-[#94a3b8]">Web Apps · APIs · Desktop · TypeScript</p>
+        <!-- 3 Pillar Cards (Software Engineering = Primary Highlight) -->
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="spotlight-card group flex h-full flex-col justify-between rounded-[16px] border border-[#2dd4bf]/45 bg-gradient-to-br from-[#2dd4bf]/[0.12] via-white/[0.04] to-transparent p-[18px] transition hover:-translate-y-0.5 hover:border-[#2dd4bf] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2dd4bf]/40 bg-[#2dd4bf]/15 text-[#2dd4bf]">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2dd4bf]">01 / Primary</span>
+              </div>
+              <p class="mt-3.5 font-display text-sm font-bold text-[#fafcfd]">Software Engineering</p>
+              <p class="mt-1.5 text-xs leading-5 text-[#cbd5e1]">Web Applications · REST APIs · Desktop Software</p>
+            </div>
           </div>
 
-          <div class="spotlight-card group rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:-translate-y-0.5 hover:border-[#2dd4bf]/50 hover:bg-white/[0.07]">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#2dd4bf]/30 bg-[#2dd4bf]/15 text-[#2dd4bf]">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
-                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
-                <circle cx="12" cy="12" r="2" />
-                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
-                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
-              </svg>
-            </span>
-            <p class="mt-3 font-display text-sm font-bold text-[#fafcfd]">Live Production</p>
-            <p class="mt-1 text-xs leading-5 text-[#94a3b8]">Multi-Cam · Switching · Audio Systems</p>
+          <div class="spotlight-card group flex h-full flex-col justify-between rounded-[16px] border border-white/12 bg-white/[0.03] p-[18px] transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#94a3b8]">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+                    <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+                    <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#94a3b8]">02 / Secondary</span>
+              </div>
+              <p class="mt-3.5 font-display text-sm font-bold text-[#fafcfd]">Live Broadcast Production</p>
+              <p class="mt-1.5 text-xs leading-5 text-[#94a3b8]">Multi-Camera · Video Switching · Audio Systems</p>
+            </div>
           </div>
 
-          <div class="spotlight-card group rounded-2xl border border-[#fafcfd]/15 bg-[#fafcfd]/[0.04] p-4 transition hover:-translate-y-0.5 hover:border-[#34d399]/50 hover:bg-[#fafcfd]/[0.07]">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#34d399]/30 bg-[#34d399]/15 text-[#34d399]">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="16" height="16" x="4" y="4" rx="2" />
-                <rect width="6" height="6" x="9" y="9" rx="1" />
-                <path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" />
-                <path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" />
-              </svg>
-            </span>
-            <p class="mt-3 font-display text-sm font-bold text-[#fafcfd]">IT &amp; Infra</p>
-            <p class="mt-1 text-xs leading-5 text-[#94a3b8]">Windows · Docker · Networking</p>
+          <div class="spotlight-card group flex h-full flex-col justify-between rounded-[16px] border border-white/12 bg-white/[0.03] p-[18px] transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06] sm:p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#94a3b8]">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                    <line x1="6" x2="6.01" y1="18" y2="18" />
+                  </svg>
+                </span>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#94a3b8]">03 / Supporting</span>
+              </div>
+              <p class="mt-3.5 font-display text-sm font-bold text-[#fafcfd]">IT Infrastructure &amp; Systems</p>
+              <p class="mt-1.5 text-xs leading-5 text-[#94a3b8]">Windows · Docker · Networking · Server Administration</p>
+            </div>
           </div>
         </div>
       </div>

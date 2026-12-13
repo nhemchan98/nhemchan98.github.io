@@ -1,7 +1,12 @@
 ---
-import { Image } from "astro:assets";
-import controlRoomImg from "../assets/gallery/live-control-room.jpg";
-import eventStageImg from "../assets/gallery/live-event-stage.jpg";
+const coreSystems = [
+  "Multi-Camera Switching",
+  "Broadcast Engineering",
+  "Audio & Video Routing",
+  "Encoding & Streaming",
+  "Network Infrastructure",
+  "Automation & Troubleshooting"
+];
 
 const capabilities = [
   {
@@ -22,7 +27,7 @@ const capabilities = [
     num: "03",
     title: "Troubleshooting",
     desc: "Fast root-cause diagnosis and failover recovery under real-time on-air pressure.",
-    tag: "Zero-Drop · Failover",
+    tag: "Live Diagnostics · Failover",
     icon: "wrench"
   },
   {
@@ -38,7 +43,7 @@ const signalChain = [
   { step: "Capture", detail: "Multi-Cam" },
   { step: "Switch", detail: "vMix / Graphics" },
   { step: "Encode", detail: "HW Pipeline" },
-  { step: "Stream", detail: "RTMP / 24-7" }
+  { step: "Stream", detail: "RTMP / Live" }
 ];
 ---
 <section id="production" class="tone tone-teal py-[clamp(44px,5vw,64px)]">
@@ -51,57 +56,39 @@ const signalChain = [
       </div>
       <div class="flex flex-col items-start gap-2 sm:items-end">
         <span class="inline-flex items-center gap-2 rounded-full border border-[#2dd4bf]/40 bg-[#0f172a]/45 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2dd4bf]">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2dd4bf] opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#2dd4bf]"></span>
-          </span>
-          Zero-Drop Broadcast Engineering
+          <svg class="h-3.5 w-3.5 text-[#2dd4bf]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+          </svg>
+          Live Broadcast &amp; Systems Engineering
         </span>
         <p class="text-sm text-[#fafcfd]/85">Broadcast · Systems · Automation</p>
       </div>
     </div>
 
     <div class="grid items-stretch gap-8 lg:grid-cols-[0.95fr_1.15fr]">
-      <!-- Left Column: Narrative + Real Photos + Signal Chain Pipeline -->
+      <!-- Left Column: Narrative + Core Systems + Signal Chain Pipeline -->
       <div class="reveal-up flex flex-col justify-between gap-5">
         <div class="space-y-3">
           <p class="font-display text-2xl font-bold leading-snug text-white sm:text-[26px]">
             When the stream is live, <span class="text-[#2dd4bf]">reliability matters.</span>
           </p>
           <p class="text-base leading-7 text-[#fafcfd]/90">
-            I work with Windows PCs, multi-camera setups, and real-time troubleshooting. It's a different kind of engineering because there isn't much time to debug when a show is already on air.
+            Engineering reliable live broadcast systems through multi-camera production, signal management, and real-time troubleshooting.
           </p>
         </div>
 
-        <!-- Real Live Broadcast Photos -->
-        <div class="grid grid-cols-2 gap-3.5">
-          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0f172a]">
-            <Image
-              src={controlRoomImg}
-              alt="Live broadcast control room crew"
-              width={640}
-              format="webp"
-              quality={85}
-              loading="lazy"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Control Room</span>
-          </div>
-
-          <div class="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/20 bg-[#0f172a]">
-            <Image
-              src={eventStageImg}
-              alt="Multi-monitor live event switching desk"
-              width={640}
-              format="webp"
-              quality={85}
-              loading="lazy"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[10px] uppercase tracking-wider text-[#2dd4bf]">Event Switching</span>
-          </div>
+        <!-- Core Broadcast Systems Grid (no duplicate photos from Section 04) -->
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {coreSystems.map((system) => (
+            <div class="flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#0f172a]/35 px-3.5 py-2.5 text-xs font-semibold text-white">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[#2dd4bf]" aria-hidden="true"></span>
+              <span>{system}</span>
+            </div>
+          ))}
         </div>
 
         <!-- Signal Chain Card -->

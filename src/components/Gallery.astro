@@ -35,7 +35,7 @@ const rawGallery = [
     workflow: "Live Event · RTMP"
   },
   {
-    img: cameraSetup,
+    img: productionDesk,
     title: "Camera Setup",
     type: "Camera & Drone",
     group: "Camera & Drone",
@@ -46,7 +46,7 @@ const rawGallery = [
     workflow: "Capture · Routing"
   },
   {
-    img: productionDesk,
+    img: developmentWorkspace,
     title: "Production Desk",
     type: "IT & Infrastructure",
     group: "IT & Infrastructure",
@@ -57,29 +57,40 @@ const rawGallery = [
     workflow: "Infra · Networking"
   },
   {
-    img: developmentWorkspace,
+    img: videoEditing,
     title: "Software Workspace",
     type: "Software & Development",
     group: "Software & Development",
     subtitle: "TypeScript · Python · Automation",
     desc: "Daily software engineering environment for building web applications, Telegram bots, and automated data pipelines.",
     equipment: "Node.js · Python",
-    role: "Software Developer",
+    role: "Software Engineer",
     workflow: "Code · Automation"
   },
   {
-    img: videoEditing,
+    img: cameraSetup,
+    title: "Event Venue & Stage",
+    type: "Behind the Scenes",
+    group: "Behind the Scenes",
+    subtitle: "Stage · Lighting · Venue",
+    desc: "Main event hall lighting, stage framing, and live broadcast camera positions before doors open.",
+    equipment: "Stage · Multi-Cam",
+    role: "Technical Crew",
+    workflow: "Venue · Setup"
+  },
+  {
+    img: landscape,
     title: "Video Editing",
     type: "Software & Development",
     group: "Software & Development",
-    subtitle: "Post Production · MP4Box",
-    desc: "Post-production editing, clip segmentation, and FFmpeg/MP4Box media processing for fast content delivery.",
-    equipment: "FFmpeg · MP4Box",
+    subtitle: "Post Production · Timeline",
+    desc: "Post-production video editing, multi-track color and audio mixing, and media export workflows.",
+    equipment: "Premiere Pro · FFmpeg",
     role: "Media Tooling",
     workflow: "Post · Encoding"
   },
   {
-    img: landscape,
+    img: studioShoot,
     title: "Location & Visuals",
     type: "Behind the Scenes",
     group: "Behind the Scenes",
@@ -90,37 +101,26 @@ const rawGallery = [
     workflow: "Location · Visuals"
   },
   {
-    img: studioShoot,
+    img: droneOperation,
     title: "Studio Production",
     type: "Behind the Scenes",
     group: "Behind the Scenes",
     subtitle: "Lighting · Framing · Audio",
-    desc: "Controlled studio shoot setup balancing key lighting, multi-angle framing, and clean audio capture.",
+    desc: "Controlled indoor shoot setup balancing key lighting, multi-angle framing, and clean audio capture.",
     equipment: "Studio Lights · Mic",
     role: "Production Setup",
     workflow: "Studio · Capture"
   },
   {
-    img: droneOperation,
+    img: liveProductionTeam,
     title: "Aerial Production",
     type: "Camera & Drone",
     group: "Camera & Drone",
     subtitle: "Aerial · Gimbal · Visuals",
-    desc: "Aerial drone operation for establishing shots, venue overviews, and outdoor cinematography.",
-    equipment: "Drone · Gimbal",
+    desc: "Aerial drone operation and controller telemetry for establishing shots, venue overviews, and outdoor cinematography.",
+    equipment: "Drone · Controller",
     role: "Drone Operator",
     workflow: "Aerial · 4K"
-  },
-  {
-    img: liveProductionTeam,
-    title: "Production Team",
-    type: "Behind the Scenes",
-    group: "Behind the Scenes",
-    subtitle: "Crew · Coordination · Live",
-    desc: "Coordinating with camera operators, audio engineers, and technical crew during live event broadcasts.",
-    equipment: "Comms · Multi-Cam",
-    role: "Technical Crew",
-    workflow: "Live Coordination"
   }
 ];
 
@@ -145,12 +145,21 @@ const filters = [
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(28px,4vw,44px)] flex flex-col justify-between gap-6 border-b border-[#0f172a]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#0d9488]">03 / Behind the Work</p>
+        <div class="flex items-center gap-3">
+          <p class="sec-sub font-mono text-[#0d9488]">04 / Behind the Scenes</p>
+          <span class="h-px w-8 bg-[#0d9488]" aria-hidden="true"></span>
+        </div>
         <h2 class="cond sec-title mt-3 text-[#0f172a]">Real Setups</h2>
       </div>
-      <div class="text-left sm:text-right">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#0d9488]">Field &amp; Studio</p>
-        <p class="mt-1 text-sm text-[#475569]">Real equipment, live setups &amp; technical roles</p>
+      <div class="flex flex-col items-start gap-2 sm:items-end">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/12 bg-white px-4 py-1.5 text-xs font-semibold text-[#0f172a] shadow-sm">
+          <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 8-6 4 6 4V8Z" />
+            <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+          </svg>
+          Field &amp; Studio
+        </span>
+        <p class="max-w-md text-sm text-[#475569] sm:text-right">A closer look at real production environments, equipment, and technical work behind live events.</p>
       </div>
     </div>
 
@@ -221,7 +230,12 @@ const filters = [
       </div>
 
       <div class="py-1">
-        <span class="inline-flex items-center rounded-full bg-[#0d9488]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[#0d9488]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2" />
+            <line x1="8" x2="16" y1="21" y2="21" />
+            <line x1="12" x2="12" y1="17" y2="21" />
+          </svg>
           Field &amp; Control Room
         </span>
         <h3 id="carouselTitle" class="cond mt-3 text-[clamp(32px,4vw,50px)] text-[#0f172a]">
@@ -232,18 +246,72 @@ const filters = [
           {featuredSlides[0].desc}
         </p>
 
-        <div class="mt-5 flex flex-wrap gap-2">
-          <span class="rounded-md bg-[#fafcfd] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#475569]">Live Streaming</span>
-          <span class="rounded-md bg-[#fafcfd] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#475569]">Camera Work</span>
-          <span class="rounded-md bg-[#fafcfd] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#475569]">Automation</span>
+        <!-- 4 Capability Icons matching spec -->
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-2.5 py-3 text-center">
+            <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+              <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+            </svg>
+            <span class="mt-1.5 text-[11px] font-semibold text-[#0f172a]">Live Streaming</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-2.5 py-3 text-center">
+            <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 8-6 4 6 4V8Z" />
+              <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
+            </svg>
+            <span class="mt-1.5 text-[11px] font-semibold text-[#0f172a]">Multi-Camera</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-2.5 py-3 text-center">
+            <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="4" y1="21" y2="14" />
+              <line x1="4" x2="4" y1="10" y2="3" />
+              <line x1="12" x2="12" y1="21" y2="12" />
+              <line x1="12" x2="12" y1="8" y2="3" />
+              <line x1="20" x2="20" y1="21" y2="16" />
+              <line x1="20" x2="20" y1="12" y2="3" />
+              <line x1="2" x2="6" y1="14" y2="14" />
+              <line x1="10" x2="14" y1="8" y2="8" />
+              <line x1="18" x2="22" y1="16" y2="16" />
+            </svg>
+            <span class="mt-1.5 text-[11px] font-semibold text-[#0f172a]">System Setup</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-2.5 py-3 text-center">
+            <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span class="mt-1.5 text-[11px] font-semibold text-[#0f172a]">Automation</span>
+          </div>
         </div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3 pb-1">
-          <a href="#galleryGrid" class="inline-flex items-center gap-2 rounded-full bg-[#0d9488] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition hover:-translate-y-0.5 hover:bg-[#0f172a]">
-            Browse All Photos ↗
+          <a href="#galleryGrid" class="inline-flex items-center gap-2 rounded-full bg-[#0d9488] px-5 py-2.5 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0f172a]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span>Browse All Photos</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="#production" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/20 bg-white px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]">
-            Production Details →
+          <a href="#production" class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/20 bg-white px-5 py-2.5 text-xs font-semibold text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="8" x2="21" y1="6" y2="6" />
+              <line x1="8" x2="21" y1="12" y2="12" />
+              <line x1="8" x2="21" y1="18" y2="18" />
+              <line x1="3" x2="3.01" y1="6" y2="6" />
+              <line x1="3" x2="3.01" y1="12" y2="12" />
+              <line x1="3" x2="3.01" y1="18" y2="18" />
+            </svg>
+            <span>Production Details</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>

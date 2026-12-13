@@ -21,10 +21,16 @@ export interface Project {
   role: string;
   status: string;
   description: string;
+  overview?: string;
+  problem?: string;
+  solution?: string;
+  architecture?: string[];
   highlights: string[];
   tags: string[];
   image: ImageMetadata;
   href: string;
+  repoUrl?: string;
+  liveUrl?: string;
   featured: boolean;
 }
 
@@ -45,16 +51,24 @@ export const projects: Project[] = [
     tags: ["Python", "Gemini", "Ollama", "Telegram"],
     image: tgResearchImg,
     href: "https://github.com/nhemchan98",
-    featured: true
+    featured: false
   },
   {
     number: "02",
     title: "KNG Electronics",
     category: "Web & Systems",
     year: "2025",
-    role: "Full-Stack Web",
-    status: "Production",
+    role: "Software Engineer · Full-Stack",
+    status: "Active",
     description: "E-commerce and business system for an electronics shop, including product catalog, orders, and payment workflow.",
+    overview: "KNG Electronics is a full-stack retail e-commerce platform and internal operations system built for electronics inventory, storefront browsing, and order management.",
+    problem: "Local electronics retail relied on manual chat orders and scattered spreadsheets, making stock levels, pricing updates, and order tracking slow and error-prone.",
+    solution: "Built a fast, static-first Astro storefront backed by a structured Hono + PostgreSQL API that unifies product catalog management, order status tracking, and checkout workflows.",
+    architecture: [
+      "Storefront UI: Astro + Tailwind CSS for fast, SEO-friendly product catalog pages",
+      "API Layer: Node.js + Hono REST endpoints handling catalog queries, cart state, and order submission",
+      "Database: PostgreSQL relational schema for products, variants, stock counts, and customer orders"
+    ],
     highlights: [
       "Static-first Astro storefront paired with a Hono + PostgreSQL backend architecture.",
       "Structured product catalog, order tracking, and checkout flow designed for local retail.",
@@ -63,6 +77,7 @@ export const projects: Project[] = [
     tags: ["Astro", "Node.js", "Hono", "PostgreSQL"],
     image: kngImg,
     href: "https://github.com/nhemchan98",
+    repoUrl: "https://github.com/nhemchan98",
     featured: true
   },
   {
@@ -70,9 +85,17 @@ export const projects: Project[] = [
     title: "MBMS",
     category: "Web & Systems",
     year: "2025",
-    role: "Full-Stack Systems",
-    status: "Production",
-    description: "Modern Business Management System for tracking orders, inventory, invoices, and day-to-day operations in one dashboard.",
+    role: "Software Engineer · Systems",
+    status: "Active",
+    description: "Multi-Business Management System for tracking orders, inventory, invoices, and day-to-day operations in one dashboard.",
+    overview: "MBMS (Multi-Business Management System) centralizes day-to-day operations across multiple business units — combining inventory control, invoicing, financial records, and order workflows in one interface.",
+    problem: "Managing multiple business branches with separate spreadsheets caused duplicated records, inconsistent inventory counts, and delayed financial reporting.",
+    solution: "Engineered a unified TypeScript web system backed by Neon serverless PostgreSQL with role-aware access, real-time stock updates, and structured invoice generation.",
+    architecture: [
+      "Frontend Dashboard: TypeScript + modular UI views for inventory, orders, and financial summaries",
+      "Backend API: Hono on Node.js with typed request validation and business-scoped data isolation",
+      "Data Layer: Neon Serverless PostgreSQL for ACID transactions across stock, invoices, and ledgers"
+    ],
     highlights: [
       "Unified operations dashboard for order management, stock tracking, and invoicing.",
       "Hono + TypeScript API backed by Neon serverless PostgreSQL for fast transactional data.",
@@ -81,6 +104,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "Hono", "Neon", "PostgreSQL"],
     image: mbmsImg,
     href: "https://github.com/nhemchan98",
+    repoUrl: "https://github.com/nhemchan98",
     featured: true
   },
   {
@@ -99,7 +123,7 @@ export const projects: Project[] = [
     tags: ["Python", "Neural Audio", "TTS", "Web UI"],
     image: cloneVoiceImg,
     href: "https://github.com/nhemchan98",
-    featured: true
+    featured: false
   },
   {
     number: "05",
@@ -166,7 +190,7 @@ export const projects: Project[] = [
     highlights: [
       "End-to-end multi-camera signal routing, live switching, and broadcast delivery.",
       "Automated local backup recording, transcoding, and signal verification workflows.",
-      "Hardened workstation checklists for zero-drop live events."
+      "Hardened workstation checklists for reliable live events."
     ],
     tags: [],
     image: liveImg,
@@ -261,6 +285,60 @@ export const projects: Project[] = [
     tags: ["YouTube Live", "24/7 Stream", "Automation"],
     image: kcutLiveImg,
     href: "https://kcut.live/",
+    featured: false
+  },
+  {
+    number: "14",
+    title: "Mongkol Studio",
+    category: "Production & Tools",
+    year: "2026",
+    role: "Software Engineer · Desktop",
+    status: "Open Source",
+    description: "Cross-platform desktop application for creating Khmer wedding slideshows and custom video intros.",
+    overview: "Mongkol Studio is a desktop media creation tool built specifically for Khmer wedding studios and editors to assemble photo slideshows, bilingual title intros, and export-ready video sequences.",
+    problem: "Editors spent repetitive hours manually aligning photos, Khmer typography overlays, and audio tracks in heavy timeline editors for standard wedding intro packages.",
+    solution: "Built an Electron-based desktop application integrating FFmpeg rendering pipelines so editors can select templates, arrange photos, preview timing, and export ready-to-deliver video files.",
+    architecture: [
+      "Desktop Shell: Electron main/renderer process architecture for cross-platform local file access",
+      "UI & Timeline: JavaScript + HTML/CSS template editor with Khmer font rendering support",
+      "Media Engine: FFmpeg CLI pipeline for automated slideshow transitions, audio muxing, and MP4 export"
+    ],
+    highlights: [
+      "Template-driven Khmer wedding slideshow and title intro builder.",
+      "Local FFmpeg rendering pipeline without cloud upload delays.",
+      "Simple drag-and-arrange workflow tailored for studio editors."
+    ],
+    tags: ["Electron", "JavaScript", "FFmpeg"],
+    image: mp4boxImg,
+    href: "https://github.com/nhemchan98/mongkol",
+    repoUrl: "https://github.com/nhemchan98/mongkol",
+    featured: false
+  },
+  {
+    number: "15",
+    title: "Downloader-FSR",
+    category: "Production & Tools",
+    year: "2026",
+    role: "Software Engineer · Desktop",
+    status: "Open Source",
+    description: "Desktop utility for downloading, muxing, and processing video and audio streams cleanly.",
+    overview: "Downloader-FSR is a desktop media utility built to download, convert, and process online video and audio streams into clean, production-ready local files.",
+    problem: "Production teams and editors needed a reliable local desktop tool to fetch reference clips and separate audio/video formats without ad-heavy web downloaders or command-line friction.",
+    solution: "Wrapped media extraction and FFmpeg post-processing inside a focused TypeScript + Electron desktop interface with format selection, progress feedback, and batch queue support.",
+    architecture: [
+      "Desktop App: Electron + TypeScript UI for URL parsing, format selection, and queue status",
+      "Process Runner: Node.js child-process bridge managing concurrent download workers",
+      "Media Processing: FFmpeg stream muxing for high-resolution video + audio output"
+    ],
+    highlights: [
+      "Clean desktop UI for selecting video resolution, audio-only extraction, and output folders.",
+      "Automated FFmpeg post-processing for merged MP4 and MP3 outputs.",
+      "Built for fast local media workflows with zero browser bloat."
+    ],
+    tags: ["TypeScript", "Electron", "FFmpeg"],
+    image: mp4boxImg,
+    href: "https://github.com/nhemchan98/Downloader-FSR",
+    repoUrl: "https://github.com/nhemchan98/Downloader-FSR",
     featured: false
   }
 ];

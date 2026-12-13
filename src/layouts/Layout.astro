@@ -1,8 +1,8 @@
 ---
 const {
-  title = "Nhem Chan | Software Developer",
-  ogTitle = "Software Developer · Full-Stack & Broadcast",
-  description = "Building modern web applications, backend systems, workflow automation, and reliable live broadcast infrastructure in Phnom Penh, Cambodia.",
+  title = "Nhem Chan | Software Engineer",
+  ogTitle = "Nhem Chan | Software Engineer — Full-Stack, Backend & Automation",
+  description = "Nhem Chan is a Software Engineer in Phnom Penh, Cambodia, building full-stack web applications, backend systems, workflow automation, and reliable live broadcast infrastructure.",
   image = "/og.png?v=3"
 } = Astro.props;
 const siteUrl = "https://nhemchan.me";
@@ -22,13 +22,13 @@ const personSchema = {
       "url": `${siteUrl}/`,
       "image": socialImage,
       "jobTitle": [
-        "Software Developer",
+        "Software Engineer",
         "Full-Stack Developer",
-        "IT Engineer",
+        "Backend Engineer",
         "Live Production Engineer"
       ],
       "description":
-        "Nhem Chan is a software developer specializing in full-stack web development, workflow automation, IT systems, and live production engineering in Cambodia.",
+        "Nhem Chan is a Software Engineer specializing in full-stack development, backend systems, workflow automation, and live production engineering in Cambodia.",
       "knowsAbout": [
         "Software Engineering",
         "Full-Stack Development",
@@ -108,7 +108,7 @@ const personSchema = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nhem Chan — Software Developer" />
+    <meta property="og:image:alt" content="Nhem Chan — Software Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
@@ -116,7 +116,7 @@ const personSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body class="bg-[#fafcfd] text-[#0f172a]">
@@ -137,6 +137,22 @@ const personSchema = {
         var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var revealEls = document.querySelectorAll(".reveal-up:not(.is-visible)");
         if (!prefersReduced && "IntersectionObserver" in window && revealEls.length > 0) {
+          var revealNode = function (el) {
+            el.classList.remove("reveal-pending");
+            el.classList.add("is-visible");
+          };
+
+          var sweepVisible = function (observer) {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            document.querySelectorAll(".reveal-up.reveal-pending").forEach(function (el) {
+              var rect = el.getBoundingClientRect();
+              if (rect.top <= vh * 0.98) {
+                revealNode(el);
+                if (observer) observer.unobserve(el);
+              }
+            });
+          };
+
           var vh = window.innerHeight || document.documentElement.clientHeight;
           var pending = [];
           revealEls.forEach(function (el) {
@@ -151,18 +167,28 @@ const personSchema = {
             var observer = new IntersectionObserver(
               function (entries) {
                 entries.forEach(function (entry) {
-                  if (entry.isIntersecting) {
-                    entry.target.classList.remove("reveal-pending");
-                    entry.target.classList.add("is-visible");
+                  if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 0)) {
+                    revealNode(entry.target);
                     observer.unobserve(entry.target);
                   }
                 });
               },
-              { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+              { threshold: 0, rootMargin: "0px 0px 40px 0px" }
             );
             pending.forEach(function (el) {
               observer.observe(el);
             });
+
+            // Handle browser scroll restoration on reload/refresh and bfcache pageshow
+            window.addEventListener("load", function () {
+              sweepVisible(observer);
+            }, { once: true });
+            window.addEventListener("pageshow", function () {
+              sweepVisible(observer);
+            });
+            window.addEventListener("scroll", function () {
+              sweepVisible(observer);
+            }, { passive: true });
           }
         }
       })();

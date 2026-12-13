@@ -3,11 +3,166 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import portraitImg from "../assets/nhem-chan-full.png";
-import { projects } from "../data/projects";
+import portraitImg from "../assets/nhem-chan-white-clean.png";
 import "../styles/global.css";
 
-const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
+const seoTitle = "Nhem Chan | Software Engineer & Full-Stack Developer in Cambodia";
+const seoDescription =
+  "Nhem Chan is a Software Engineer and Full-Stack Developer in Cambodia, building web applications, backend systems, automation tools, and desktop software.";
+
+const expertise = [
+  {
+    area: "Software Engineering",
+    summary:
+      "Build web applications with modern frameworks, develop backend systems and REST APIs, and create reliable desktop applications.",
+    tags: ["Web Applications", "REST APIs", "Backend Systems", "Desktop Applications"],
+    icon: "code"
+  },
+  {
+    area: "Systems & Automation",
+    summary:
+      "Manage IT support and networking, automate operational workflows, and maintain reliable system administration.",
+    tags: ["IT Support", "Networking", "Workflow Automation", "System Administration"],
+    icon: "settings"
+  },
+  {
+    area: "Live Production & Infrastructure",
+    summary:
+      "Plan and operate live broadcast production with vMix, multi-camera setups, RTMP, audio systems, and dedicated Windows workstations.",
+    tags: ["vMix", "Multi-Camera", "RTMP", "Audio Systems", "Windows Workstations"],
+    icon: "radio"
+  }
+];
+
+const careerJourney = [
+  {
+    step: "01",
+    role: "Education",
+    subtitle: "Computer Science, RUPP",
+    detail: "Foundational computer science, algorithms, databases, and software engineering principles at the Royal University of Phnom Penh.",
+    icon: "grad"
+  },
+  {
+    step: "02",
+    role: "Technical Experience",
+    subtitle: "IT, Networking & Systems",
+    detail: "Hands-on system setup, Windows workstation administration, local networking, hardware diagnostics, and technical support.",
+    icon: "monitor"
+  },
+  {
+    step: "03",
+    role: "Software Engineering",
+    subtitle: "Web, Backend & Desktop Development",
+    detail: "Building full-stack web platforms, REST APIs, database schemas, automation bots, and cross-platform desktop applications.",
+    icon: "code"
+  },
+  {
+    step: "04",
+    role: "Live Production",
+    subtitle: "Broadcast & Technical Operations",
+    detail: "Operating multi-camera control rooms, vMix switching, RTMP streaming, audio routing, and live event systems.",
+    icon: "layers"
+  }
+];
+
+const selectedProjects = [
+  {
+    title: "KNG Electronics",
+    description: "E-commerce platform for electronics products and business operations.",
+    href: "/projects/kng-electronics",
+    external: false,
+    icon: "store"
+  },
+  {
+    title: "Multi-Business Management System (MBMS)",
+    description: "Centralized business management, inventory, finance and operations.",
+    href: "/projects/mbms",
+    external: false,
+    icon: "layers"
+  },
+  {
+    title: "Mongkol Studio",
+    description: "Desktop application for Khmer wedding slideshows and intros.",
+    href: "/projects/mongkol-studio",
+    external: false,
+    icon: "film"
+  },
+  {
+    title: "Downloader-FSR",
+    description: "Video & audio processing desktop application built with Electron and FFmpeg.",
+    href: "/projects/downloader-fsr",
+    external: false,
+    icon: "bot"
+  },
+  {
+    title: "TGResearchBot",
+    description: "Telegram-based research and information management tool.",
+    href: "/projects/tg-research-bot",
+    external: false,
+    icon: "mic"
+  }
+];
+
+type TechItem = { name: string; icon?: string };
+
+const ecosystemCategories: { category: string; items: TechItem[] }[] = [
+  {
+    category: "Frontend",
+    items: [
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextdotjs" },
+      { name: "Astro", icon: "astro" },
+      { name: "Tailwind CSS", icon: "tailwindcss" }
+    ]
+  },
+  {
+    category: "Backend",
+    items: [
+      { name: "Node.js", icon: "nodedotjs" },
+      { name: "Hono", icon: "hono" },
+      { name: "REST APIs" },
+      { name: "Python", icon: "python" }
+    ]
+  },
+  {
+    category: "Database",
+    items: [
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Neon" },
+      { name: "SQLite", icon: "sqlite" }
+    ]
+  },
+  {
+    category: "Desktop",
+    items: [{ name: "Electron" }, { name: "Rust" }, { name: "FFmpeg" }]
+  },
+  {
+    category: "Infrastructure",
+    items: [
+      { name: "Docker", icon: "docker" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Cloudflare" },
+      { name: "Vercel", icon: "vercel" }
+    ]
+  },
+  {
+    category: "Broadcast",
+    items: [{ name: "vMix" }, { name: "RTMP" }, { name: "Windows" }, { name: "Networking" }]
+  }
+];
+
+const brandingIdentity = [
+  { label: "Name", value: "Nhem Chan" },
+  { label: "Professional Title", value: "Software Engineer" },
+  { label: "Secondary Title", value: "Full-Stack Developer" },
+  { label: "Location", value: "Phnom Penh, Cambodia" },
+  { label: "Education", value: "Computer Science — RUPP" },
+  { label: "Website", value: "nhemchan.me", href: "https://nhemchan.me" },
+  { label: "GitHub", value: "nhemchan98", href: "https://github.com/nhemchan98" }
+];
 
 const officialProfiles = [
   { platform: "GitHub", handle: "@nhemchan98", status: "Verified", href: "https://github.com/nhemchan98" },
@@ -18,149 +173,285 @@ const officialProfiles = [
   { platform: "Buy Me a Coffee", handle: "channhem20b", status: "Official", href: "https://buymeacoffee.com/channhem20b" },
   { platform: "Solo.to", handle: "solo.to/nhemchan", status: "Official", href: "https://solo.to/nhemchan" }
 ];
-
-const expertise = [
-  {
-    area: "Full-Stack Development",
-    summary: "End-to-end web applications, REST/edge APIs, and desktop tooling using TypeScript, Astro, Next.js, React, Node.js, Hono, and PostgreSQL."
-  },
-  {
-    area: "Automation & Workflows",
-    summary: "Automated workflows, Telegram bots, neural voice synthesis interfaces, and media pipelines built with Python, Gemini, and Ollama."
-  },
-  {
-    area: "IT & Live Production",
-    summary: "Multi-camera broadcast switching, hardware encoding, Windows workstations, Docker containers, and zero-drop live event engineering."
-  }
-];
 ---
-<Layout
-  title="About Nhem Chan | Software Developer"
-  ogTitle="About Nhem Chan — Software Engineer"
-  description="Official profile of Nhem Chan (Chan-IT): full-stack software developer, automation engineer, and live broadcast specialist based in Phnom Penh, Cambodia."
->
+<Layout title={seoTitle} ogTitle={seoTitle} description={seoDescription}>
   <Navbar />
-  <main id="main-content" class="bg-[#fafcfd] pt-24 pb-16 text-[#0f172a]">
-    <div class="mx-auto max-w-[1120px] px-[clamp(16px,5vw,72px)]">
-      <a href="/" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#0d9488] transition hover:text-[#0f172a]">
+  <main id="main-content" class="bg-[#fafcfd] pt-24 pb-20 text-[#0f172a]">
+    <div class="mx-auto max-w-[1160px] px-[clamp(16px,5vw,64px)]">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#0d9488] transition hover:text-[#0f172a]"
+      >
         ← Back to Portfolio
       </a>
 
-      <!-- 1. Introduction -->
-      <section class="mt-6 grid items-center gap-8 rounded-3xl border border-[#0f172a]/12 bg-white/85 p-6 shadow-sm sm:p-10 lg:grid-cols-[1.2fr_0.8fr]">
+      <!-- 01. Professional Biography -->
+      <section class="mt-5 grid items-center gap-8 rounded-3xl border border-[#0f172a]/10 bg-white p-6 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)] sm:p-10 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
           <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
-            Official Profile · Chan-IT
+            01 / ABOUT · NHEM CHAN
           </p>
-          <h1 class="cond mt-3 text-[clamp(38px,5vw,64px)] text-[#0f172a]">
-            Who is Nhem Chan?
+          <h1 class="cond mt-3 text-[clamp(36px,4.8vw,60px)] font-extrabold tracking-tight text-[#0f172a]">
+            Who is <span class="text-[#0d9488]">Nhem Chan</span>?
           </h1>
-          <p class="mt-4 text-base leading-7 text-[#475569]">
-            Nhem Chan is a software developer and broadcast engineer based in Phnom Penh, Cambodia, with a Computer Science background from the Royal University of Phnom Penh (RUPP). He builds full-stack web applications, automated software workflows, desktop media tools, and reliable live production systems.
+          <p class="mt-4 text-[15px] leading-7 text-[#475569] sm:text-base">
+            Nhem Chan is a Software Engineer and Full-Stack Developer based in Phnom Penh, Cambodia. He studied Computer Science at the Royal University of Phnom Penh (RUPP) and has hands-on experience in graphic design, IT support, networking, software development, backend systems, workflow automation, desktop media tools, and live broadcast production.
           </p>
-          <div class="mt-6 flex flex-wrap gap-2.5 font-mono text-xs">
-            <span class="rounded-full bg-[#0d9488] px-3.5 py-1.5 font-semibold text-white">Software Engineer</span>
-            <span class="rounded-full border border-[#0f172a]/15 bg-[#fafcfd] px-3.5 py-1.5 text-[#0f172a]">Phnom Penh, Cambodia</span>
-            <span class="rounded-full border border-[#0f172a]/15 bg-[#fafcfd] px-3.5 py-1.5 text-[#0f172a]">RUPP Computer Science</span>
+          <div class="mt-6 flex flex-wrap gap-2.5 text-xs font-medium">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#0d9488] px-4 py-2 font-semibold text-white shadow-sm">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+              Software Engineer
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#0f172a]/15 bg-[#fafcfd] px-4 py-2 text-[#0f172a]">
+              <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+              Full-Stack Developer
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#0f172a]/15 bg-[#fafcfd] px-4 py-2 text-[#0f172a]">
+              <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              Phnom Penh, Cambodia
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#0f172a]/15 bg-[#fafcfd] px-4 py-2 text-[#0f172a]">
+              <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+              Computer Science — RUPP
+            </span>
           </div>
         </div>
 
-        <div class="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#0f172a]/10 bg-[#fafcfd] pt-4">
+        <div class="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-[#0d9488]/15 bg-gradient-to-br from-[#e6faf6] via-[#f0fdfa] to-white pt-4 shadow-inner">
           <Image
             src={portraitImg}
-            alt="Nhem Chan portrait"
-            width={560}
+            alt="Nhem Chan — Software Engineer"
+            width={600}
             format="webp"
-            quality={90}
+            quality={92}
             class="h-full w-full object-contain object-bottom"
           />
         </div>
       </section>
 
-      <!-- 2 & 3. Professional Profile & Technical Expertise -->
-      <section class="mt-10">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">Professional Profile</p>
-        <h2 class="cond mt-2 text-3xl text-[#0f172a]">Technical Expertise</h2>
+      <!-- 02. Technical Expertise -->
+      <section class="mt-12">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+          02 / PROFESSIONAL PROFILE
+        </p>
+        <h2 class="cond mt-1.5 text-3xl font-bold text-[#0f172a]">Technical Expertise</h2>
         <div class="mt-5 grid gap-5 md:grid-cols-3">
           {expertise.map((item) => (
-            <div class="rounded-2xl border border-[#0f172a]/12 bg-white/85 p-6 shadow-sm">
-              <h3 class="font-display text-lg font-bold text-[#0f172a]">{item.area}</h3>
-              <p class="mt-2.5 text-sm leading-6 text-[#475569]">{item.summary}</p>
+            <div class="flex flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-white p-6 shadow-sm transition hover:border-[#0d9488]/40">
+              <div>
+                <div class="flex items-center gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6faf6] text-[#0d9488]">
+                    {item.icon === "code" && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                    )}
+                    {item.icon === "settings" && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+                    )}
+                    {item.icon === "radio" && (
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /><circle cx="12" cy="12" r="2" /><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /></svg>
+                    )}
+                  </span>
+                  <h3 class="font-display text-base font-bold text-[#0f172a]">{item.area}</h3>
+                </div>
+                <p class="mt-3 text-sm leading-6 text-[#475569]">{item.summary}</p>
+              </div>
+              <p class="mt-4 border-t border-[#0f172a]/8 pt-3 font-mono text-[11px] leading-5 text-[#0d9488]">
+                {item.tags.join(" · ")}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <!-- 4. Projects -->
+      <!-- 03. Career Timeline -->
       <section class="mt-12">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">Shipped Work</p>
-            <h2 class="cond mt-2 text-3xl text-[#0f172a]">Selected Software Projects</h2>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+          03 / EXPERIENCE OVERVIEW
+        </p>
+        <h2 class="cond mt-1.5 text-3xl font-bold text-[#0f172a]">Career Timeline</h2>
+        <div class="mt-5 rounded-2xl border border-[#0f172a]/10 bg-white p-6 shadow-sm">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {careerJourney.map((stage) => (
+              <div class="flex flex-col justify-between rounded-xl border border-[#0f172a]/8 bg-[#fafcfd] p-4">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e6faf6] text-[#0d9488]">
+                      {stage.icon === "grad" && (
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+                      )}
+                      {stage.icon === "monitor" && (
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+                      )}
+                      {stage.icon === "code" && (
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                      )}
+                      {stage.icon === "layers" && (
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+                      )}
+                    </span>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0d9488]">
+                      Phase {stage.step}
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-display text-sm font-bold text-[#0f172a]">{stage.role}</h3>
+                  <p class="font-mono text-[11px] font-medium text-[#0d9488]">{stage.subtitle}</p>
+                  <p class="mt-2 text-xs leading-5 text-[#475569]">{stage.detail}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <a href="/#work" class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0d9488] hover:text-[#0f172a]">
-            View All 13 Projects ↗
+        </div>
+      </section>
+
+      <!-- 04. Selected Projects -->
+      <section class="mt-12">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+              04 / REAL PROJECTS
+            </p>
+            <h2 class="cond mt-1.5 text-3xl font-bold text-[#0f172a]">Selected Projects</h2>
+          </div>
+          <a
+            href="/#work"
+            class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0d9488] transition hover:text-[#0f172a]"
+          >
+            View All Projects ↗
           </a>
         </div>
-        <div class="mt-5 grid gap-5 sm:grid-cols-2">
-          {featuredProjects.map((project) => {
-            const slug = project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-            return (
-              <a
-                href={`/projects/${slug}`}
-                class="group rounded-2xl border border-[#0f172a]/12 bg-white/85 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]"
-              >
-                <div class="flex items-center justify-between font-mono text-xs text-[#475569]">
-                  <span class="font-bold text-[#0d9488]">{project.number} · {project.category}</span>
-                  <span>{project.year}</span>
-                </div>
-                <h3 class="mt-2 font-display text-xl font-bold text-[#0f172a] group-hover:text-[#0d9488]">{project.title}</h3>
-                <p class="mt-2 text-sm leading-6 text-[#475569]">{project.description}</p>
-              </a>
-            );
-          })}
-        </div>
-      </section>
 
-      <!-- 5. Experience -->
-      <section class="mt-12 rounded-3xl border border-[#0f172a]/12 bg-[#0f172a] p-6 text-[#fafcfd] sm:p-8">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2dd4bf]">Background</p>
-        <h2 class="cond mt-2 text-3xl text-white">Experience &amp; Engineering Focus</h2>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
-          <div class="rounded-2xl border border-[#fafcfd]/15 bg-[#fafcfd]/[0.04] p-5">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#2dd4bf]">Software &amp; Automation Systems</p>
-            <p class="mt-2 text-sm leading-6 text-[#94a3b8]">
-              Designing full-stack platforms, e-commerce and business management systems, Telegram research and weather bots, and cross-platform media utilities.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-[#fafcfd]/15 bg-[#fafcfd]/[0.04] p-5">
-            <p class="font-mono text-xs uppercase tracking-wider text-[#2dd4bf]">Live Broadcast &amp; IT</p>
-            <p class="mt-2 text-sm leading-6 text-[#94a3b8]">
-              Operating multi-camera control rooms, hardware capture workstations, show-control automation scripts, and real-time on-air diagnostics.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Official Profiles -->
-      <section class="mt-12">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">Identity Registry</p>
-        <h2 class="cond mt-2 text-3xl text-[#0f172a]">Official Profiles</h2>
-        <div class="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {officialProfiles.map((profile) => (
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {selectedProjects.map((project) => (
             <a
-              href={profile.href}
-              target="_blank"
-              rel="noreferrer me"
-              class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/12 bg-white/85 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]"
+              href={project.href}
+              target={project.external ? "_blank" : undefined}
+              rel={project.external ? "noreferrer" : undefined}
+              class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]"
             >
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0d9488]">{profile.platform}</span>
-                <span class="rounded-full bg-[#fafcfd] px-2 py-0.5 font-mono text-[10px] text-[#475569]">{profile.status}</span>
+              <div>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e6faf6] text-[#0d9488]">
+                  {project.icon === "store" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+                  )}
+                  {project.icon === "layers" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg>
+                  )}
+                  {project.icon === "film" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" /><line x1="7" y1="2" x2="7" y2="22" /><line x1="17" y1="2" x2="17" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /></svg>
+                  )}
+                  {project.icon === "bot" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="12" cy="5" r="2" /><path d="M12 7v4" /><line x1="8" y1="16" x2="8" y2="16" /><line x1="16" y1="16" x2="16" y2="16" /></svg>
+                  )}
+                  {project.icon === "mic" && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+                  )}
+                </span>
+                <h3 class="mt-4 font-display text-sm font-bold leading-snug text-[#0f172a] group-hover:text-[#0d9488]">
+                  {project.title}
+                </h3>
+                <p class="mt-2 text-xs leading-5 text-[#475569]">{project.description}</p>
               </div>
-              <p class="mt-3 truncate font-display text-base font-bold text-[#0f172a] group-hover:text-[#0d9488]">{profile.handle} ↗</p>
+              <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0d9488]">
+                View Project {project.external ? "↗" : "→"}
+              </span>
             </a>
           ))}
+        </div>
+      </section>
+
+      <!-- 05. Technical Ecosystem -->
+      <section class="mt-12">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+          05 / TECHNOLOGY STACK
+        </p>
+        <h2 class="cond mt-1.5 text-3xl font-bold text-[#0f172a]">Technical Ecosystem</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {ecosystemCategories.map((group) => (
+            <div class="rounded-2xl border border-[#0f172a]/10 bg-white p-5 shadow-sm">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#0d9488]">
+                {group.category}
+              </p>
+              <div class="mt-3.5 flex flex-wrap gap-2">
+                {group.items.map((tech) => (
+                  <span class="inline-flex items-center gap-2 rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-3 py-1.5 text-xs font-medium text-[#0f172a]">
+                    {tech.icon ? (
+                      <img
+                        src={`/icons/${tech.icon}.svg`}
+                        alt={tech.name}
+                        width="16"
+                        height="16"
+                        class="h-4 w-4"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span class="h-2 w-2 rounded-full bg-[#0d9488]" aria-hidden="true" />
+                    )}
+                    {tech.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 06. Personal Branding & Official Profiles -->
+      <section class="mt-12">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+          06 / PERSONAL BRANDING &amp; IDENTITY
+        </p>
+        <h2 class="cond mt-1.5 text-3xl font-bold text-[#0f172a]">Official Identity &amp; Profiles</h2>
+
+        <div class="mt-5 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <!-- Brand Identity Card -->
+          <div class="rounded-3xl border border-[#0f172a]/10 bg-[#0f172a] p-6 text-[#fafcfd] shadow-sm sm:p-7">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2dd4bf]">
+              Brand Positioning
+            </p>
+            <dl class="mt-4 divide-y divide-[#fafcfd]/10 text-sm">
+              {brandingIdentity.map((row) => (
+                <div class="flex items-center justify-between gap-4 py-2.5">
+                  <dt class="font-mono text-xs text-[#94a3b8]">{row.label}</dt>
+                  <dd class="text-right font-medium text-white">
+                    {row.href ? (
+                      <a href={row.href} target="_blank" rel="noreferrer" class="text-[#2dd4bf] hover:underline">
+                        {row.value} ↗
+                      </a>
+                    ) : (
+                      row.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- Official Profiles Grid -->
+          <div class="grid gap-3 sm:grid-cols-2">
+            {officialProfiles.map((profile) => (
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noreferrer me"
+                class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0d9488]">
+                    {profile.platform}
+                  </span>
+                  <span class="rounded-full bg-[#e6faf6] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#0d9488]">
+                    {profile.status}
+                  </span>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between gap-2">
+                  <span class="truncate font-display text-sm font-bold text-[#0f172a] group-hover:text-[#0d9488]">
+                    {profile.handle}
+                  </span>
+                  <span class="text-xs text-[#64748b] group-hover:text-[#0d9488]">↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </div>

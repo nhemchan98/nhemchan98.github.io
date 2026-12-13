@@ -5,21 +5,21 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
 
 <section
   id="top"
-  aria-label="Nhem Chan — Modern Developer Portfolio"
-  class="hero3d-section relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#fafcfd] text-[#0f172a] select-none md:block"
+  aria-label="Nhem Chan — Software Engineer Portfolio"
+  class="hero3d-section relative flex w-full flex-col justify-start overflow-hidden bg-[#fafcfd] text-[#0f172a] select-none md:block md:min-h-[100svh]"
 >
-  <!-- Soft Atmospheric Aura (Apple/Linear style clean light depth) -->
+  <!-- Soft Atmospheric Aura & Organic Studio Backdrop -->
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 z-0"
     style="
       background:
-        radial-gradient(48% 54% at 52% 58%, rgba(20, 184, 166, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 78%),
-        radial-gradient(36% 42% at 88% 18%, rgba(99, 102, 241, 0.08) 0%, transparent 72%);
+        radial-gradient(46% 52% at 52% 58%, rgba(20, 184, 166, 0.14) 0%, rgba(56, 189, 248, 0.05) 48%, transparent 78%),
+        radial-gradient(36% 42% at 88% 18%, rgba(99, 102, 241, 0.06) 0%, transparent 72%);
     "
   ></div>
 
-  <!-- Minimal Three.js 3D WebGL Canvas -->
+  <!-- Minimal Three.js 3D Particles Canvas -->
   <canvas
     id="hero3d-canvas"
     aria-hidden="true"
@@ -42,7 +42,7 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
     </a>
 
     <nav aria-label="Hero navigation" class="hidden items-center gap-8 text-[13px] font-medium text-[#475569] md:flex">
-      <a href="/#about" class="transition-colors hover:text-[#0f172a]">About</a>
+      <a href="/#about" class="border-b-2 border-[#0d9488] pb-0.5 font-semibold text-[#0f172a]">About</a>
       <a href="/#stack" class="transition-colors hover:text-[#0f172a]">Stack</a>
       <a href="/#work" class="transition-colors hover:text-[#0f172a]">Work</a>
       <a href="/#production" class="transition-colors hover:text-[#0f172a]">Live</a>
@@ -59,145 +59,204 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
     </div>
   </header>
 
-  <!-- Center White-Shirt Portrait (flex-centered on mobile, grounded bottom-center on desktop) -->
+  <!-- Center White-Shirt Portrait (clean studio frame on mobile, grounded bottom-center on desktop) -->
   <div
     id="hero3d-portrait-wrap"
-    class="pointer-events-none relative z-[3] mt-4 flex justify-center will-change-transform md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
+    class="pointer-events-none relative z-[3] mt-4 flex justify-center px-6 will-change-transform md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:px-0"
   >
-    <div class="relative flex items-end justify-center">
+    <div class="relative flex items-end justify-center overflow-hidden rounded-[26px] border border-[#0f172a]/10 bg-gradient-to-b from-[#e8f6f4] via-[#f5faf9] to-white px-4 pt-2.5 shadow-[0_22px_50px_-18px_rgba(15,23,42,0.14)] md:overflow-visible md:rounded-none md:border-0 md:bg-none md:p-0 md:shadow-none">
+      <!-- Soft geometric mint studio backdrop behind shoulders on desktop -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute bottom-[12%] left-1/2 h-[62%] w-[86%] -translate-x-1/2 rounded-full bg-[#14b8a6]/20 blur-[72px]"
+        class="pointer-events-none absolute bottom-[8%] left-[54%] hidden h-[64%] w-[72%] -translate-x-1/2 -rotate-6 rounded-[40px] bg-gradient-to-tr from-[#99f6e4]/35 via-[#ccfbf1]/45 to-transparent blur-[2px] md:block"
       ></div>
 
       <Image
         src={portraitWhiteImg}
-        alt="Nhem Chan — Full-Stack Developer wearing white shirt"
+        alt="Nhem Chan — Software Engineer wearing white shirt"
         widths={[480, 720, 896]}
-        sizes="(max-width: 768px) 78vw, 520px"
+        sizes="(max-width: 768px) 240px, 500px"
         loading="eager"
         fetchpriority="high"
-        class="relative z-[3] h-[38svh] max-h-[760px] w-auto object-contain object-bottom contrast-[1.02] drop-shadow-[0_24px_44px_rgba(15,23,42,0.12)] sm:h-[46svh] md:h-[80svh] lg:h-[84svh]"
+        class="relative z-[3] h-[225px] max-h-[760px] w-auto object-contain object-bottom contrast-[1.02] sm:h-[240px] md:h-[79svh] md:drop-shadow-[0_24px_44px_rgba(15,23,42,0.1)] lg:h-[83svh]"
       />
     </div>
   </div>
 
-  <!-- Crisp Light Bottom Fade -->
+  <!-- Crisp Light Bottom Edge Fade -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-14 bg-gradient-to-t from-[#fafcfd] via-[#fafcfd]/60 to-transparent"
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-14 bg-gradient-to-t from-[#fafcfd] via-[#fafcfd]/65 to-transparent"
   ></div>
 
-  <!-- Left Editorial Headline & Actions -->
+  <!-- Left Editorial Headline, Positioning & Actions -->
   <div
-    class="hero-enter relative z-10 mx-auto mt-8 max-w-[1320px] px-6 text-center md:pointer-events-none md:absolute md:inset-x-0 md:top-[48%] md:mt-0 md:-translate-y-1/2 md:px-12 md:text-left"
+    class="hero-enter relative z-10 mx-auto mt-5 max-w-[1320px] px-6 pb-8 text-center md:pointer-events-none md:absolute md:inset-x-0 md:top-[51%] md:mt-0 md:-translate-y-1/2 md:px-12 md:pb-0 md:text-left"
     style="--d: 100ms"
   >
     <div class="md:pointer-events-auto md:max-w-[36%]">
-      <p class="mb-3 inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[#0f766e]">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#10b981]"></span>
-        Available for projects &middot; Phnom Penh
+      <p class="mb-2.5 inline-flex items-center gap-2 text-xs font-medium tracking-[0.02em] text-[#475569]">
+        <span class="h-2 w-2 rounded-full bg-[#2dd4bf]"></span>
+        Software Engineer &middot; Phnom Penh, Cambodia
       </p>
 
       <h1
-        class="cond text-[clamp(3.3rem,6vw,5.4rem)] leading-[0.88] font-extrabold tracking-[-0.02em] text-[#0f172a] uppercase"
+        class="cond text-[52px] leading-[0.95] font-extrabold tracking-[-0.02em] text-[#0f172a] uppercase sm:text-[56px] md:text-[clamp(3.35rem,6vw,5.4rem)] md:leading-[0.88]"
       >
         NHEM
         <span class="block text-[#0d9488]">CHAN</span>
       </h1>
 
-      <p class="mt-4 mx-auto max-w-[320px] text-sm leading-relaxed text-[#475569] md:mx-0">
-        Full-Stack Developer crafting scalable web applications, workflow automation, and reliable live broadcast systems.
+      <p class="mt-3 mx-auto max-w-[330px] text-[14.5px] leading-[1.55] text-[#475569] md:mx-0 md:text-sm">
+        I build scalable web applications, backend systems, desktop software, and reliable broadcast infrastructure.
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
         <a
           href="/#work"
-          class="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_14px_28px_-12px_rgba(15,23,42,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[#0d9488]"
+          class="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0f172a] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_14px_28px_-12px_rgba(15,23,42,0.4)] transition-all hover:-translate-y-0.5 hover:bg-[#0d9488]"
         >
-          View Projects
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+          </svg>
+          <span>View Projects</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
         <a
           href="/about/"
-          class="text-xs font-semibold text-[#0f172a] underline decoration-[#0f172a]/25 underline-offset-4 transition-colors hover:text-[#0d9488] hover:decoration-[#0d9488]"
+          class="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#0f172a]/15 bg-white/85 px-5 py-2.5 text-xs font-semibold text-[#0f172a] shadow-sm backdrop-blur-md transition-all hover:border-[#0d9488]/40 hover:text-[#0d9488]"
         >
-          About Me
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>About Me</span>
         </a>
       </div>
+
+      <!-- Clean Social Links Row -->
+      <nav aria-label="Official Profiles" class="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#475569] md:justify-start">
+        <a
+          href="https://github.com/nhemchan98"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile (nhemchan98)"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[#0f172a]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a
+          href="https://www.youtube.com/@mrrchanofficial98"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube channel (@mrrchanofficial98)"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[#0f172a]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          <span>YouTube</span>
+        </a>
+        <a
+          href="https://solo.to/nhemchan"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Official profile links (solo.to/nhemchan)"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[#0f172a]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>nhemchan.me</span>
+        </a>
+      </nav>
     </div>
   </div>
 
-  <!-- Right Clean Editorial Specs (Minimal, Borderless) -->
+  <!-- Right Column: Specialty + 3 Core Capabilities + Metrics (desktop only; mobile shows About section below) -->
   <div
-    class="hero-enter relative z-10 mx-auto mt-6 hidden max-w-[1320px] px-6 md:pointer-events-none md:absolute md:inset-x-0 md:top-[48%] md:mt-0 md:block md:-translate-y-1/2 md:px-12"
+    class="hero-enter relative z-10 mx-auto my-6 hidden max-w-[1320px] px-6 pb-6 md:pointer-events-none md:absolute md:inset-x-0 md:top-[51%] md:my-0 md:block md:-translate-y-1/2 md:px-12 md:pb-0"
     style="--d: 160ms"
   >
-    <div class="ml-auto w-[250px] space-y-5 text-left md:pointer-events-auto lg:w-[270px]">
+    <div class="mx-auto w-full max-w-[300px] space-y-5 text-left md:pointer-events-auto md:mr-0 md:ml-auto">
       <div class="border-l-2 border-[#0d9488] pl-4">
         <p class="text-[11px] font-semibold tracking-[0.14em] text-[#64748b] uppercase">
           Specialty
         </p>
         <p
           id="hero3d-role"
-          class="cond mt-1 text-2xl leading-none font-bold tracking-[0.02em] text-[#0f172a] uppercase transition-all duration-300"
+          class="cond mt-1 text-2xl leading-none font-extrabold tracking-[0.02em] text-[#0f172a] uppercase transition-all duration-300"
         >
-          SMART AUTOMATION
+          LIVE PRODUCTION
         </p>
       </div>
 
+      <!-- 3 Standard Expertise Rows -->
+      <div class="space-y-3.5">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ccfbf1]/75 text-[#0d9488]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-bold text-[#0f172a]">Software Development</p>
+            <p class="text-[11px] text-[#64748b]">Web Apps · APIs · Desktop Apps</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ccfbf1]/75 text-[#0d9488]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+              <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-bold text-[#0f172a]">Live Production</p>
+            <p class="text-[11px] text-[#64748b]">Multi-Cam · Switching · Audio Systems</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ccfbf1]/75 text-[#0d9488]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+              <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+              <line x1="6" x2="6.01" y1="6" y2="6" />
+              <line x1="6" x2="6.01" y1="18" y2="18" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-bold text-[#0f172a]">IT &amp; Infrastructure</p>
+            <p class="text-[11px] text-[#64748b]">Windows · Docker · Networking · Server</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Metrics -->
       <div class="grid grid-cols-2 gap-4 border-t border-[#0f172a]/10 pt-4">
         <div>
-          <p class="cond text-2xl leading-none font-extrabold text-[#0f172a]">13+</p>
-          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Shipped Apps</p>
+          <p class="cond text-2xl leading-none font-extrabold text-[#0f172a]">15+</p>
+          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Shipped Projects</p>
         </div>
         <div>
-          <p class="cond text-2xl leading-none font-extrabold text-[#0d9488]">24/7</p>
-          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Live Systems</p>
+          <p class="cond text-2xl leading-none font-extrabold text-[#0d9488]">Live</p>
+          <p class="mt-1 text-[11px] font-medium text-[#64748b]">Broadcast Systems</p>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Clean Minimal Bottom Strip -->
-  <div
-    class="hero-enter relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 pb-6 pt-3 sm:px-10 md:absolute md:inset-x-0 md:bottom-6 md:px-12 md:py-0"
-    style="--d: 220ms"
-  >
-    <nav aria-label="Official Profiles" class="flex items-center gap-5 text-xs font-medium text-[#475569]">
-      <a
-        href="https://github.com/nhemchan98"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="transition-colors hover:text-[#0f172a]"
-      >
-        GitHub
-      </a>
-      <a
-        href="https://www.youtube.com/@mrrchanofficial98"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="transition-colors hover:text-[#0f172a]"
-      >
-        YouTube
-      </a>
-      <a
-        href="https://solo.to/nhemchan"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="transition-colors hover:text-[#0f172a]"
-      >
-        Solo.to
-      </a>
-    </nav>
-
-    <a
-      href="/#about"
-      class="group inline-flex items-center gap-2 text-xs font-medium text-[#475569] transition-colors hover:text-[#0f172a]"
-    >
-      <span>Scroll</span>
-      <span aria-hidden="true" class="transition-transform group-hover:translate-y-0.5">&darr;</span>
-    </a>
   </div>
 </section>
 
@@ -208,7 +267,7 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
   const roleEl = document.getElementById("hero3d-role");
   const portraitWrap = document.getElementById("hero3d-portrait-wrap");
 
-  const roleList = ["SMART AUTOMATION", "FULL-STACK WEB", "LIVE PRODUCTION", "CLOUD SYSTEMS"];
+  const roleList = ["LIVE PRODUCTION", "SOFTWARE DEVELOPMENT", "IT & INFRASTRUCTURE"];
   let roleIndex = 0;
   let roleTimer: number | undefined;
 
@@ -225,7 +284,7 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
     }, 3400);
   }
 
-  // Minimalist Three.js 3D Scene (clean floating glass-like rings + subtle depth)
+  // Subtle 3D Particle Depth + Mouse Parallax
   if (canvas) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -254,48 +313,7 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 
-      const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
-      keyLight.position.set(4, 6, 5);
-      scene.add(keyLight);
-
-      const tealLight = new THREE.PointLight(0x14b8a6, 8, 22);
-      tealLight.position.set(-3, 2, 4);
-      scene.add(tealLight);
-
-      // Sleek Translucent 3D Ring behind center stage
-      const torusGeo = new THREE.TorusGeometry(2.35, 0.035, 24, 120);
-      const torusMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0d9488,
-        roughness: 0.15,
-        metalness: 0.1,
-        clearcoat: 1.0,
-        transparent: true,
-        opacity: 0.28,
-      });
-      const heroRing = new THREE.Mesh(torusGeo, torusMat);
-      heroRing.position.set(0, 0.1, -1.6);
-      heroRing.rotation.set(0.42, -0.25, 0.12);
-      scene.add(heroRing);
-
-      // Minimalist 3D Floating Sphere Accent (upper right)
-      const orbGeo = new THREE.SphereGeometry(0.22, 36, 36);
-      const orbMat = new THREE.MeshPhysicalMaterial({
-        color: 0x38bdf8,
-        emissive: 0x0d9488,
-        emissiveIntensity: 0.15,
-        roughness: 0.12,
-        metalness: 0.15,
-        clearcoat: 1.0,
-      });
-      const orb = new THREE.Mesh(orbGeo, orbMat);
-      orb.position.set(3.4, 1.65, -0.4);
-      scene.add(orb);
-
-      // Subtle Sparse 3D Particles
-      const particleCount = 70;
+      const particleCount = 65;
       const positions = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 16;
@@ -308,9 +326,9 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
 
       const particleMat = new THREE.PointsMaterial({
         color: 0x0d9488,
-        size: 0.038,
+        size: 0.036,
         transparent: true,
-        opacity: 0.2,
+        opacity: 0.18,
         depthWrite: false,
       });
       const particles = new THREE.Points(particleGeo, particleMat);
@@ -324,8 +342,8 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
       const onPointerMove = (e: PointerEvent) => {
         const nx = (e.clientX / window.innerWidth) * 2 - 1;
         const ny = (e.clientY / window.innerHeight) * 2 - 1;
-        targetX = nx * 0.3;
-        targetY = -ny * 0.2;
+        targetX = nx * 0.25;
+        targetY = -ny * 0.18;
       };
 
       const onResize = () => {
@@ -356,12 +374,9 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
 
         if (!prefersReducedMotion) {
           particles.rotation.y = elapsed * 0.012;
-          heroRing.rotation.z = 0.12 + elapsed * 0.04;
-          heroRing.rotation.x = 0.42 + Math.sin(elapsed * 0.5) * 0.06;
-          orb.position.y = 1.65 + Math.sin(elapsed * 1.1) * 0.14;
 
           if (portraitWrap) {
-            portraitWrap.style.transform = `translate3d(${(-currentX * 10).toFixed(1)}px, ${(currentY * 5).toFixed(1)}px, 0)`;
+            portraitWrap.style.transform = `translate3d(${(-currentX * 8).toFixed(1)}px, ${(currentY * 4).toFixed(1)}px, 0)`;
           }
         }
 
@@ -379,10 +394,6 @@ import portraitWhiteImg from "../assets/nhem-chan-white-clean.png";
         if (roleTimer) window.clearInterval(roleTimer);
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("resize", onResize);
-        torusGeo.dispose();
-        torusMat.dispose();
-        orbGeo.dispose();
-        orbMat.dispose();
         particleGeo.dispose();
         particleMat.dispose();
         renderer?.dispose();

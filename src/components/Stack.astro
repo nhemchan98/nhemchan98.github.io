@@ -1,233 +1,196 @@
 ---
-const orbitTopIcons = [
-  ["TypeScript", "typescript"],
-  ["React", "react"],
-  ["Next.js", "nextdotjs"],
-  ["Astro", "astro"],
-  ["Tailwind CSS", "tailwindcss"],
-  ["Node.js", "nodedotjs"],
-  ["Python", "python"]
-] as const;
-
-const orbitBottomIcons = [
-  ["PostgreSQL", "postgresql"],
-  ["Hono", "hono"],
-  ["Docker", "docker"],
-  ["Vercel", "vercel"],
-  ["Git", "git"],
-  ["Three.js", "threedotjs"]
+const radialNodes = [
+  { name: "TypeScript", icon: "typescript", x: 50, y: 11 },
+  { name: "PostgreSQL", icon: "postgresql", x: 77.6, y: 22.4 },
+  { name: "Hono", icon: "hono", x: 89, y: 50 },
+  { name: "Docker", icon: "docker", x: 77.6, y: 77.6 },
+  { name: "Astro", icon: "astro", x: 50, y: 89 },
+  { name: "React", icon: "react", x: 22.4, y: 77.6 },
+  { name: "Python", icon: "python", x: 11, y: 50 },
+  { name: "Next.js", icon: "nextdotjs", x: 22.4, y: 22.4 }
 ] as const;
 
 const skillColumns = [
   {
     num: "01",
-    eyebrow: "Build",
-    title: "Full-Stack Development",
-    focus: "Frontend · Backend · Desktop",
+    eyebrow: "Frontend",
+    title: "Frontend Development",
+    focus: "UI · SSR · Static Sites",
     description:
-      "Building end-to-end web applications, from intuitive user interfaces to resilient backend APIs and databases.",
+      "Building responsive, accessible interfaces and static-first web applications.",
     items: [
-      ["TypeScript", "typescript", "#3178C6"],
-      ["JavaScript", "javascript", "#F7DF1E"],
       ["React", "react", "#61DAFB"],
       ["Next.js", "nextdotjs", "#0f172a"],
       ["Astro", "astro", "#BC52EE"],
-      ["Tailwind CSS", "tailwindcss", "#06B6D4"],
-      ["Node.js", "nodedotjs", "#339933"],
-      ["Express", "express", "#0f172a"],
-      ["Hono", "hono", "#E36002"],
-      ["Three.js", "threedotjs", "#0f172a"],
-      ["HTML", "html5", "#E34F26"],
-      ["CSS", "css", "#1572B6"],
-      ["C", "c", "#659AD2"],
-      ["C++", "cplusplus", "#00599C"]
+      ["TypeScript", "typescript", "#3178C6"]
     ]
   },
   {
     num: "02",
-    eyebrow: "Automation",
-    title: "Automation, Bots & Data",
-    focus: "Workflows · Pipelines · Databases",
+    eyebrow: "Backend",
+    title: "Backend Development",
+    focus: "APIs · Automation · Services",
     description:
-      "Building intelligent applications, research tools, and automated data workflows.",
+      "Designing REST APIs, edge handlers, and reliable automation backends.",
     items: [
-      ["Python", "python", "#3776AB"],
-      ["LLM APIs", "llm", "#3b82f6"],
-      ["PostgreSQL", "postgresql", "#4169E1"],
-      ["SQLite", "sqlite", "#003B57"],
-      ["Neon", "neon", "#00E599"],
-      ["Supabase", "supabase", "#3ECF8E"],
-      ["Firebase", "firebase", "#DD2C00"]
+      ["Node.js", "nodedotjs", "#339933"],
+      ["Hono", "hono", "#E36002"],
+      ["Python", "python", "#3776AB"]
     ]
   },
   {
     num: "03",
-    eyebrow: "Tools",
-    title: "Cloud, DevOps & Infra",
-    focus: "Containers · Cloud · OS & Hardware",
+    eyebrow: "Database",
+    title: "Database & Data",
+    focus: "Relational · Serverless · Local",
     description:
-      "The services and tooling behind shipped products: hosting, containers, version control, and IT infrastructure.",
+      "Structuring relational schemas for transactional business systems and local tools.",
+    items: [
+      ["PostgreSQL", "postgresql", "#4169E1"],
+      ["Neon", "neon", "#00E599"],
+      ["SQLite", "sqlite", "#003B57"]
+    ]
+  },
+  {
+    num: "04",
+    eyebrow: "Desktop & Media",
+    title: "Desktop & Media",
+    focus: "Cross-Platform · Video · Audio",
+    description:
+      "Shipping local desktop software and automated video/audio processing pipelines.",
+    items: [
+      ["Electron", "electron", "#47848F"],
+      ["Rust", "rust", "#0f172a"],
+      ["FFmpeg", "ffmpeg", "#007808"]
+    ]
+  },
+  {
+    num: "05",
+    eyebrow: "DevOps & Infrastructure",
+    title: "DevOps & Infrastructure",
+    focus: "Containers · Edge · Hosting",
+    description:
+      "Deploying, containerizing, and maintaining production applications and workflows.",
     items: [
       ["Docker", "docker", "#2496ED"],
+      ["Cloudflare", "cloudflare", "#F38020"],
       ["Vercel", "vercel", "#0f172a"],
-      ["Railway", "railway", "#0f172a"],
-      ["Git", "git", "#F05032"],
-      ["GitHub", "github", "#0f172a"],
-      ["Postman", "postman", "#FF6C37"],
-      ["Vite", "vite", "#646CFF"],
-      ["Windows", "windows", "#0078D4"],
-      ["Linux", "linux", "#FCC624"]
+      ["GitHub", "github", "#0f172a"]
     ]
   }
 ] as const;
+
+const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
 ---
 <section id="stack" class="tone overflow-hidden py-[clamp(44px,5vw,64px)]">
-  <svg class="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-    <path d="M-120 180 C180 90, 420 290, 740 170 C1020 65, 1260 220, 1560 130" stroke="#0f172a" stroke-opacity="0.05" stroke-width="1" />
-    <path d="M-120 520 C240 430, 510 630, 860 510 C1140 410, 1360 560, 1560 480" stroke="#0f172a" stroke-opacity="0.045" stroke-width="1" />
-  </svg>
-
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
-    <div class="reveal-up mb-[clamp(28px,4vw,40px)] flex flex-col justify-between gap-6 border-b border-[#0f172a]/15 pb-6 sm:flex-row sm:items-end">
+    <!-- Top Split: Editorial Intro (Left) + Radial Core Technologies Hub (Right) -->
+    <div class="reveal-up mb-8 grid items-center gap-6 border-b border-[#0f172a]/10 pb-8 lg:mb-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:pb-12">
       <div>
-        <p class="sec-sub font-mono text-[#0d9488]">02 / Toolkit</p>
-        <h2 class="cond sec-title mt-3 text-[#0f172a]">Skills &amp; Stack</h2>
-      </div>
-      <div class="flex flex-col items-start gap-2 sm:items-end">
-        <span class="inline-flex items-center rounded-full border border-[#0f172a]/12 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0d9488]">
-          30 Tools · 3 Core Areas
-        </span>
-        <p class="font-mono text-xs uppercase tracking-wider text-[#475569]">What I Work With</p>
-      </div>
-    </div>
-
-    <!-- Responsive Skills Orbital Hub (inspired by Figma Skills Constellation) -->
-    <div class="reveal-up relative mb-14 overflow-hidden rounded-3xl border border-[#0f172a]/10 bg-[#0f172a] px-5 py-12 text-center text-[#fafcfd] shadow-[0_24px_60px_-24px_rgba(15,23,42,0.45)] sm:px-10 sm:py-16">
-      <!-- Ambient Radial Glow behind Orbital Core -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute bottom-[-40px] left-1/2 h-[320px] w-[540px] -translate-x-1/2 rounded-full opacity-75 blur-[40px]"
-        style="background: radial-gradient(50% 50% at 50% 50%, rgba(45, 212, 191, 0.42) 0%, rgba(13, 148, 136, 0.14) 55%, rgba(15, 23, 42, 0) 100%);"
-      ></div>
-
-      <!-- Headline -->
-      <p class="relative z-10 mx-auto max-w-[660px] text-lg leading-relaxed font-normal tracking-[0.01em] text-white/95 sm:text-2xl sm:leading-9">
-        I&rsquo;m open to joining a <span class="font-semibold text-[#2dd4bf]">cross-functional</span> team that values building reliable software and accessible digital experiences.
-      </p>
-
-      <!-- Staggered 2-Row Tech Node Grid (7 top + 6 bottom) -->
-      <div class="relative z-10 mx-auto mt-8 flex max-w-[440px] flex-col items-center gap-3.5">
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
-          {orbitTopIcons.map(([name, icon], i) => (
-            <div
-              class="orbit-node flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[#1e293b]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#2dd4bf]/75 hover:shadow-[0_0_20px_rgba(45,212,191,0.35)]"
-              style={`animation-delay: ${i * 180}ms;`}
-              title={name}
-            >
-              <img
-                src={`/icons/${icon}.svg`}
-                alt={name}
-                width="22"
-                height="22"
-                class={`h-5 w-5 ${icon === "nextdotjs" || icon === "vercel" || icon === "threedotjs" ? "brightness-0 invert" : ""}`}
-                loading="lazy"
-              />
-            </div>
-          ))}
+        <div class="flex items-center gap-3">
+          <p class="sec-sub font-mono text-[#0d9488]">02 / Tech Stack</p>
+          <span class="h-px w-8 bg-[#0d9488]" aria-hidden="true"></span>
         </div>
+        <h2 class="cond sec-title mt-3 text-[#0f172a]">
+          The stack I work <span class="text-[#0d9488]">with.</span>
+        </h2>
+        <p class="mt-4 max-w-md text-base leading-7 text-[#475569]">
+          A focused ecosystem of frameworks, tools, and infrastructure for building full-stack applications, automation systems, and reliable production setups.
+        </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
-          {orbitBottomIcons.map(([name, icon], i) => (
-            <div
-              class="orbit-node flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[#1e293b]/90 shadow-[0_6px_18px_rgba(0,0,0,0.28)] transition duration-200 hover:-translate-y-1 hover:scale-110 hover:border-[#2dd4bf]/75 hover:shadow-[0_0_20px_rgba(45,212,191,0.35)]"
-              style={`animation-delay: ${(i + 2) * 210}ms;`}
-              title={name}
-            >
-              <img
-                src={`/icons/${icon}.svg`}
-                alt={name}
-                width="22"
-                height="22"
-                class={`h-5 w-5 ${icon === "nextdotjs" || icon === "vercel" || icon === "threedotjs" ? "brightness-0 invert" : ""}`}
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Symmetrical Connector Curves + Concentric Tilted Orbital Rings -->
-      <div class="relative mx-auto mt-[-10px] h-[250px] w-full max-w-[820px] sm:h-[290px]">
-        <svg
-          viewBox="0 0 820 290"
-          fill="none"
-          aria-hidden="true"
-          class="h-full w-full overflow-visible"
-        >
-          <defs>
-            <linearGradient id="skillLineGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.65" />
-              <stop offset="100%" stop-color="#0d9488" stop-opacity="0.18" />
-            </linearGradient>
-            <linearGradient id="orbitStrokeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.38" />
-              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.14" />
-              <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.32" />
-            </linearGradient>
-          </defs>
-
-          <!-- 6 Curved Vectors converging from the icon rows into the central hub -->
-          <path class="orbit-stream" style="animation-delay: 0ms;" d="M270 6 C300 85, 360 135, 398 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-          <path class="orbit-stream" style="animation-delay: -0.4s;" d="M325 6 C345 80, 380 130, 404 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-          <path class="orbit-stream" style="animation-delay: -0.8s;" d="M380 6 C390 78, 400 128, 408 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-          <path class="orbit-stream" style="animation-delay: -1.2s;" d="M440 6 C430 78, 420 128, 412 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-          <path class="orbit-stream" style="animation-delay: -1.6s;" d="M495 6 C475 80, 440 130, 416 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-          <path class="orbit-stream" style="animation-delay: -2.0s;" d="M550 6 C520 85, 460 135, 422 178" stroke="url(#skillLineGrad)" stroke-width="1.35" />
-
-          <!-- True 3D Perspective Rotating Orbital Rings & Satellites around NC Hub -->
-          <g transform="translate(410, 196) scale(1, 0.28)">
-            <!-- Outer Ring (Clockwise) -->
-            <g class="orbit-spin-cw">
-              <circle cx="0" cy="0" r="385" stroke="url(#orbitStrokeGrad)" stroke-width="2" />
-              <circle cx="0" cy="0" r="385" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="70 2350" stroke-linecap="round" />
-              <circle cx="385" cy="0" r="7" fill="#2dd4bf" />
-              <circle cx="-385" cy="0" r="5" fill="#38bdf8" />
-            </g>
-
-            <!-- Middle Ring (Counter-Clockwise) -->
-            <g class="orbit-spin-ccw">
-              <circle cx="0" cy="0" r="310" stroke="url(#orbitStrokeGrad)" stroke-width="2" />
-              <circle cx="0" cy="0" r="310" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="55 1890" stroke-linecap="round" />
-              <circle cx="0" cy="310" r="6" fill="#38bdf8" />
-              <circle cx="0" cy="-310" r="5" fill="#2dd4bf" />
-            </g>
-
-            <!-- Inner Ring (Clockwise Fast) -->
-            <g class="orbit-spin-fast">
-              <circle cx="0" cy="0" r="235" stroke="url(#orbitStrokeGrad)" stroke-width="2" />
-              <circle cx="0" cy="0" r="235" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="45 1430" stroke-linecap="round" />
-              <circle cx="166" cy="166" r="5.5" fill="#2dd4bf" />
-              <circle cx="-166" cy="-166" r="4.5" fill="#38bdf8" />
-            </g>
-          </g>
-
-          <!-- Subtle Vertical Accent Ring -->
-          <ellipse cx="410" cy="196" rx="140" ry="108" stroke="url(#orbitStrokeGrad)" stroke-width="1" opacity="0.45" />
-        </svg>
-
-        <!-- Central Glowing Hub (Ellipse 20 + Monogram) -->
-        <div
-          class="orbit-hub absolute left-1/2 top-[67.6%] flex h-[104px] w-[104px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#2dd4bf]/40 shadow-[0_0_55px_rgba(45,212,191,0.35)] sm:h-[136px] sm:w-[136px]"
-          style="background: linear-gradient(180deg, rgba(13, 148, 136, 0.55) 0%, rgba(15, 23, 42, 0.85) 100%);"
-        >
-          <span class="cond text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_16px_rgba(45,212,191,0.75)] sm:text-5xl">
-            NC
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#0f172a]/12 bg-white px-4 py-1.5 font-mono text-xs font-semibold text-[#0f172a] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[#0d9488]"></span>
+            {totalTools} Technologies · 5 Categories
+          </span>
+          <span class="rounded-full border border-[#0d9488]/25 bg-[#0d9488]/10 px-4 py-1.5 font-mono text-xs font-semibold text-[#0d9488]">
+            Technology Ecosystem
           </span>
         </div>
       </div>
+
+      <!-- Radial Core Technologies Diagram (adapted from reference) -->
+      <div class="radial-stage relative mx-auto flex aspect-square w-full max-w-[335px] items-center justify-center sm:max-w-[395px] lg:max-w-[420px]">
+        <!-- Soft Teal Ambient Glow behind Center Hub -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute h-[42%] w-[42%] rounded-full bg-[#0d9488]/15 blur-[40px]"
+        ></div>
+
+        <!-- Rotating Orbit Wheel (Spokes + Single Dashed Ring + 8 Satellite Cards) -->
+        <div class="radial-orbit-wheel absolute inset-0">
+          <!-- SVG Outer Dashed Ring + 8 Clean Radial Spokes (starting outside NC hub) -->
+          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" class="h-full w-full">
+            <circle
+              cx="200"
+              cy="200"
+              r="156"
+              stroke="#101829"
+              stroke-opacity="0.1"
+              stroke-width="1"
+              stroke-dasharray="4 6"
+            />
+
+            <!-- 8 Spoke Lines starting cleanly outside the center hub (r = 56) -->
+            {radialNodes.map((node) => {
+              const ex = node.x * 4;
+              const ey = node.y * 4;
+              const dx = ex - 200;
+              const dy = ey - 200;
+              const len = Math.hypot(dx, dy) || 1;
+              const sx = 200 + (dx / len) * 56;
+              const sy = 200 + (dy / len) * 56;
+              return (
+                <line
+                  x1={sx.toFixed(1)}
+                  y1={sy.toFixed(1)}
+                  x2={ex}
+                  y2={ey}
+                  stroke="#119B8D"
+                  stroke-opacity="0.22"
+                  stroke-width="1"
+                />
+              );
+            })}
+          </svg>
+
+          <!-- 8 Satellite Tech Cards (counter-rotated to stay upright while orbiting) -->
+          {radialNodes.map((node) => (
+            <div
+              class="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+              style={`left: ${node.x}%; top: ${node.y}%;`}
+            >
+              <div
+                class="radial-node-upright flex w-[74px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#101829]/10 bg-white/95 px-2 py-2 shadow-[0_10px_28px_-12px_rgba(16,24,41,0.14)] transition duration-200 hover:scale-110 hover:border-[#119B8D]/50 hover:shadow-lg sm:w-[86px] sm:px-2.5 sm:py-2.5"
+                title={node.name}
+              >
+                <img
+                  src={`/icons/${node.icon}.svg`}
+                  alt={node.name}
+                  width="22"
+                  height="22"
+                  class="h-4 w-4 shrink-0 sm:h-[22px] sm:w-[22px]"
+                  loading="lazy"
+                />
+                <span class="text-[9.5px] font-semibold leading-tight tracking-tight text-[#101829] sm:text-[10.5px]">
+                  {node.name}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Central Glowing Hub (stationary center) -->
+        <div
+          class="radial-hub absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-gradient-to-br from-[#14b8a6] to-[#0f766e] text-white shadow-[0_16px_36px_-10px_rgba(13,148,136,0.45)] sm:h-[74px] sm:w-[74px]"
+          title="Nhem Chan Core Stack"
+        >
+          <span class="cond text-xl font-extrabold tracking-tight sm:text-2xl">NC</span>
+        </div>
+      </div>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {skillColumns.map((col, idx) => (
         <div class="reveal-up group flex h-full flex-col justify-between rounded-3xl border border-[#0f172a]/12 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#0d9488]/50 hover:shadow-xl sm:p-7" style={`transition-delay: ${idx * 60}ms;`}>
           <div>
@@ -274,6 +237,8 @@ const skillColumns = [
                     <svg class="h-4 w-4 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                     </svg>
+                  ) : icon === "electron" || icon === "rust" || icon === "ffmpeg" || icon === "cloudflare" ? (
+                    <span class="h-2.5 w-2.5 shrink-0 rounded-full" style={`background-color: ${color};`} aria-hidden="true" />
                   ) : icon === "agents" ? (
                     <svg class="h-4 w-4 shrink-0 text-[#7c3aed]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="3" y="8" width="18" height="12" rx="2" />
@@ -319,22 +284,7 @@ const skillColumns = [
 </section>
 
 <style>
-  @keyframes orbitFloat {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-  }
-
-  @keyframes orbitStream {
-    to {
-      stroke-dashoffset: -42;
-    }
-  }
-
-  @keyframes orbitSpinCW {
+  @keyframes radialOrbitCW {
     from {
       transform: rotate(0deg);
     }
@@ -343,59 +293,45 @@ const skillColumns = [
     }
   }
 
-  @keyframes orbitSpinCCW {
+  @keyframes radialOrbitCCW {
     from {
-      transform: rotate(360deg);
-    }
-    to {
       transform: rotate(0deg);
     }
+    to {
+      transform: rotate(-360deg);
+    }
   }
 
-  @keyframes orbitHubGlow {
+  @keyframes radialHubPulse {
     0%, 100% {
-      box-shadow: 0 0 45px rgba(45, 212, 191, 0.3);
+      box-shadow: 0 18px 38px -8px rgba(13, 148, 136, 0.48);
     }
     50% {
-      box-shadow: 0 0 72px rgba(45, 212, 191, 0.55);
+      box-shadow: 0 22px 48px -6px rgba(13, 148, 136, 0.72);
     }
   }
 
-  .orbit-node {
-    animation: orbitFloat 3.8s ease-in-out infinite;
+  .radial-orbit-wheel {
+    animation: radialOrbitCW 28s linear infinite;
   }
 
-  .orbit-stream {
-    stroke-dasharray: 6 8;
-    animation: orbitStream 2.4s linear infinite;
+  .radial-node-upright {
+    animation: radialOrbitCCW 28s linear infinite;
   }
 
-  .orbit-spin-cw {
-    transform-origin: 0px 0px;
-    animation: orbitSpinCW 22s linear infinite;
+  .radial-stage:hover .radial-orbit-wheel,
+  .radial-stage:hover .radial-node-upright {
+    animation-play-state: paused;
   }
 
-  .orbit-spin-ccw {
-    transform-origin: 0px 0px;
-    animation: orbitSpinCCW 16s linear infinite;
-  }
-
-  .orbit-spin-fast {
-    transform-origin: 0px 0px;
-    animation: orbitSpinCW 11s linear infinite;
-  }
-
-  .orbit-hub {
-    animation: orbitHubGlow 4s ease-in-out infinite;
+  .radial-hub {
+    animation: radialHubPulse 3.6s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .orbit-node,
-    .orbit-stream,
-    .orbit-spin-cw,
-    .orbit-spin-ccw,
-    .orbit-spin-fast,
-    .orbit-hub {
+    .radial-orbit-wheel,
+    .radial-node-upright,
+    .radial-hub {
       animation: none;
     }
   }

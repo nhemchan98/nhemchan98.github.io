@@ -1,45 +1,66 @@
 ---
 import { Image } from "astro:assets";
-import avatarImg from "../assets/nhem-chan-full.png";
+import avatarImg from "../assets/nhem-chan-white-clean.png";
 
 const langColors: Record<string, string> = {
   TypeScript: "#3178c6",
   JavaScript: "#d97706",
   Python: "#3572A5",
   Astro: "#ea580c",
+  Rust: "#ce422b",
   HTML: "#e34c26",
   CSS: "#563d7c",
   Shell: "#16a34a"
 };
 
 const fallbackDesc: Record<string, string> = {
-  "nhemchan98.github.io": "Personal portfolio website built with Astro & Tailwind CSS.",
-  "nhemchan98": "GitHub profile README and developer overview."
+  CineSave: "Documentary Research & Production Desktop App.",
+  mongkol: "Khmer Wedding Slideshow & Intro Maker.",
+  "Downloader-FSR": "Video & Audio Downloader.",
+  nhemchan98: "Personal Portfolio & Software Projects.",
+  "nhemchan98.github.io": "Personal portfolio website built with Astro & Tailwind CSS."
 };
 
 const fallbackRepos = [
   {
-    name: "nhemchan98.github.io",
-    html_url: "https://github.com/nhemchan98/nhemchan98.github.io",
-    description: fallbackDesc["nhemchan98.github.io"],
-    language: "Astro",
-    stargazers_count: 1,
+    name: "CineSave",
+    html_url: "https://github.com/nhemchan98",
+    description: fallbackDesc.CineSave,
+    language: "TypeScript",
+    stargazers_count: 0,
     updated_at: "2026-12-04T00:00:00Z"
+  },
+  {
+    name: "mongkol",
+    html_url: "https://github.com/nhemchan98",
+    description: fallbackDesc.mongkol,
+    language: "JavaScript",
+    stargazers_count: 0,
+    updated_at: "2026-12-01T00:00:00Z"
+  },
+  {
+    name: "Downloader-FSR",
+    html_url: "https://github.com/nhemchan98",
+    description: fallbackDesc["Downloader-FSR"],
+    language: "TypeScript",
+    stargazers_count: 0,
+    updated_at: "2026-11-15T00:00:00Z"
   },
   {
     name: "nhemchan98",
     html_url: "https://github.com/nhemchan98/nhemchan98",
-    description: fallbackDesc["nhemchan98"],
-    language: "Project",
-    stargazers_count: 1,
-    updated_at: "2026-09-01T00:00:00Z"
+    description: fallbackDesc.nhemchan98,
+    language: "Astro",
+    stargazers_count: 0,
+    updated_at: "2026-12-08T00:00:00Z"
   }
 ];
 
-let publicRepos = 2;
+let publicRepos = 4;
 let followers = "—";
+let totalStars = 0;
 let bio =
-  "Full-stack software developer & broadcast engineer building web apps, Telegram automation bots, and media tooling.";
+  "Full-Stack Developer | Software Engineer building web applications, desktop tools, and automation systems.";
 let repos = fallbackRepos;
 
 try {
@@ -54,13 +75,14 @@ try {
     const user = await userRes.json();
     if (typeof user.public_repos === "number") publicRepos = user.public_repos;
     if (typeof user.followers === "number") followers = String(user.followers);
-    if (user.bio) bio = user.bio;
+    if (user.bio) bio = user.bio.replace(/\bAI\b/g, "Automation");
   }
 
   if (reposRes.ok) {
     const fetchedRepos = await reposRes.json();
     if (Array.isArray(fetchedRepos) && fetchedRepos.length > 0) {
       repos = fetchedRepos;
+      totalStars = fetchedRepos.reduce((sum, r) => sum + (Number(r.stargazers_count) || 0), 0);
     }
   }
 } catch {
@@ -71,16 +93,28 @@ try {
   <div class="mx-auto max-w-[1280px] px-[clamp(16px,5vw,72px)]">
     <div class="reveal-up mb-[clamp(28px,4vw,40px)] flex flex-col justify-between gap-6 border-b border-[#0f172a]/15 pb-6 sm:flex-row sm:items-end">
       <div>
-        <p class="sec-sub font-mono text-[#0d9488]">06 / Open Source</p>
-        <h2 class="cond sec-title mt-3 text-[#0f172a]">GitHub Activity</h2>
+        <div class="flex items-center gap-3">
+          <p class="sec-sub font-mono text-[#0d9488]">06 / Open Source</p>
+          <span class="h-px w-8 bg-[#0d9488]" aria-hidden="true"></span>
+        </div>
+        <h2 class="cond sec-title mt-3 text-[#0f172a]">
+          GitHub <span class="text-[#0d9488]">Activity</span>
+        </h2>
+        <p class="mt-2 text-sm text-[#475569]">
+          Open-source projects, developer tools, and practical software applications.
+        </p>
       </div>
       <a
         href="https://github.com/nhemchan98?tab=repositories"
         target="_blank"
         rel="noreferrer"
-        class="inline-flex w-fit items-center gap-2 rounded-full border border-[#0f172a]/15 bg-white/80 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0f172a] transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-[#0f172a]/15 bg-white px-4 py-2 text-xs font-semibold text-[#0f172a] shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488] hover:text-[#0d9488]"
       >
-        View GitHub ↗
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>View on GitHub</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </div>
 
@@ -113,39 +147,51 @@ try {
 
           <div class="mt-5 grid grid-cols-3 gap-2.5 border-y border-[#fafcfd]/15 py-4 text-center">
             <div>
-              <p class="font-display text-xl font-extrabold text-[#fafcfd]">{publicRepos}</p>
+              <p id="ghReposCount" class="font-display text-xl font-extrabold text-[#fafcfd]">{publicRepos}</p>
               <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Public Repos</p>
             </div>
             <div class="border-x border-[#fafcfd]/15">
-              <p class="font-display text-xl font-extrabold text-[#fafcfd]">{followers}</p>
+              <p id="ghFollowersCount" class="font-display text-xl font-extrabold text-[#fafcfd]">{followers}</p>
               <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Followers</p>
             </div>
             <div>
-              <p class="font-display text-xl font-extrabold text-[#2dd4bf]">13</p>
-              <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Shipped Apps</p>
+              <p id="ghStarsCount" class="font-display text-xl font-extrabold text-[#2dd4bf]">{totalStars}</p>
+              <p class="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Repo Stars</p>
             </div>
           </div>
         </div>
 
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="mt-5 flex flex-col gap-4">
           <div class="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">
-            <span class="rounded-md border border-[#fafcfd]/15 px-2 py-1">Astro</span>
-            <span class="rounded-md border border-[#fafcfd]/15 px-2 py-1">TypeScript</span>
-            <span class="rounded-md border border-[#fafcfd]/15 px-2 py-1">Python</span>
+            <span class="rounded-md border border-[#fafcfd]/15 px-2.5 py-1">TypeScript</span>
+            <span class="rounded-md border border-[#fafcfd]/15 px-2.5 py-1">JavaScript</span>
+            <span class="rounded-md border border-[#fafcfd]/15 px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-[#fafcfd]/15 px-2.5 py-1">Astro</span>
           </div>
-          <a
-            href="https://github.com/nhemchan98"
-            target="_blank"
-            rel="noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-full bg-[#2dd4bf] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0f172a] transition hover:bg-[#ffe066]"
-          >
-            Follow ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://github.com/nhemchan98"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#2dd4bf] px-4 py-2 text-xs font-bold text-[#0f172a] transition hover:bg-[#5eead4]"
+            >
+              <span>Follow on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/nhemchan98?tab=repositories"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#fafcfd] transition hover:border-[#2dd4bf] hover:text-[#2dd4bf]"
+            >
+              <span>View Profile</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Right: Repositories 2-Column Grid (Pre-rendered at build time) -->
-      <div class="grid gap-4 sm:grid-cols-2">
+      <!-- Right: Repositories 2-Column Grid (Build-time + live GitHub API refresh) -->
+      <div id="ghReposGrid" class="grid gap-4 sm:grid-cols-2">
         {repos.map((repo) => {
           const lang = repo.language || "Project";
           const dotColor = langColors[lang] || "#0d9488";
@@ -158,11 +204,11 @@ try {
               href={repo.html_url}
               target="_blank"
               rel="noreferrer"
-              class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/12 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#0d9488]/55 hover:shadow-xl"
+              class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/12 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#0d9488]/55 hover:shadow-xl"
             >
               <div>
                 <div class="flex items-center justify-between gap-3">
-                  <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0d9488]">
+                  <span class="inline-flex items-center gap-2 rounded-full bg-[#0d9488]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0d9488]">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                     </svg>
@@ -180,7 +226,12 @@ try {
                 </span>
                 <div class="flex items-center gap-3">
                   {updated && <span>{updated}</span>}
-                  <span>★ {repo.stargazers_count}</span>
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    {repo.stargazers_count}
+                  </span>
                 </div>
               </div>
             </a>
@@ -190,3 +241,79 @@ try {
     </div>
   </div>
 </section>
+
+<script>
+  const reposCountEl = document.getElementById("ghReposCount");
+  const followersCountEl = document.getElementById("ghFollowersCount");
+  const starsCountEl = document.getElementById("ghStarsCount");
+  const gridEl = document.getElementById("ghReposGrid");
+
+  const langPalette: Record<string, string> = {
+    TypeScript: "#3178c6",
+    JavaScript: "#d97706",
+    Python: "#3572A5",
+    Astro: "#ea580c",
+    Rust: "#ce422b",
+    HTML: "#e34c26",
+    CSS: "#563d7c",
+    Shell: "#16a34a"
+  };
+
+  (async () => {
+    try {
+      const [uRes, rRes] = await Promise.all([
+        fetch("https://api.github.com/users/nhemchan98"),
+        fetch("https://api.github.com/users/nhemchan98/repos?sort=updated&per_page=4")
+      ]);
+      if (uRes.ok) {
+        const u = await uRes.json();
+        if (reposCountEl && typeof u.public_repos === "number") reposCountEl.textContent = String(u.public_repos);
+        if (followersCountEl && typeof u.followers === "number") followersCountEl.textContent = String(u.followers);
+      }
+      if (rRes.ok && gridEl) {
+        const liveRepos = await rRes.json();
+        if (Array.isArray(liveRepos) && liveRepos.length > 0) {
+          const stars = liveRepos.reduce((sum, r) => sum + (Number(r.stargazers_count) || 0), 0);
+          if (starsCountEl) starsCountEl.textContent = String(stars);
+
+          const cards = gridEl.querySelectorAll("a");
+          liveRepos.slice(0, cards.length).forEach((repo, i) => {
+            const card = cards[i];
+            if (!card) return;
+            card.href = repo.html_url || card.href;
+            const title = card.querySelector("h3");
+            const desc = card.querySelector("p");
+            const lang = repo.language || "Project";
+            const updated = repo.updated_at
+              ? new Date(repo.updated_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+              : "";
+            if (title) title.textContent = repo.name || "";
+            if (desc && repo.description) desc.textContent = repo.description;
+            const footer = card.querySelector("div:last-child");
+            if (footer) {
+              const langSpan = footer.querySelector("span:first-child");
+              if (langSpan) {
+                const dot = langSpan.querySelector("span");
+                if (dot instanceof HTMLElement) dot.style.background = langPalette[lang] || "#0d9488";
+                const textNode = Array.from(langSpan.childNodes).find((n) => n.nodeType === 3);
+                if (textNode) textNode.textContent = lang;
+              }
+              const metaDiv = footer.querySelector("div");
+              if (metaDiv) {
+                const dateSpan = metaDiv.querySelector("span:first-child");
+                const starSpan = metaDiv.querySelector("span:last-child");
+                if (dateSpan && updated) dateSpan.textContent = updated;
+                if (starSpan) {
+                  const sNode = Array.from(starSpan.childNodes).find((n) => n.nodeType === 3);
+                  if (sNode) sNode.textContent = ` ${repo.stargazers_count ?? 0}`;
+                }
+              }
+            }
+          });
+        }
+      }
+    } catch {
+      // Keep pre-rendered build-time GitHub data on offline/rate-limit
+    }
+  })();
+</script>

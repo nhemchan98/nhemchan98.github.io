@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: light;
-  --paper: #fafcfd;
-  --ink: #0f172a;
-  --ink-soft: #475569;
-  --teal: #0d9488;
+  --paper: #FFFFFF;
+  --ink: #101829;
+  --ink-soft: #64748B;
+  --teal: #119B8D;
   --yellow: #2dd4bf;
-  --accent: #0d9488;
-  --rule: rgba(15, 23, 42, 0.09);
-  --display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --body: "Inter", system-ui, sans-serif;
+  --accent: #119B8D;
+  --rule: rgba(16, 24, 41, 0.09);
+  --display: "Plus Jakarta Sans", "Noto Sans Khmer", system-ui, sans-serif;
+  --body: "Inter", "Noto Sans Khmer", system-ui, sans-serif;
   --gutter: clamp(16px, 5vw, 72px);
   --max: 1280px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -257,6 +257,7 @@ body {
     transform: translateY(18px);
     filter: blur(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -269,9 +270,12 @@ body {
 }
 
 @keyframes gradientShift {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -287,9 +291,12 @@ body {
 }
 
 @keyframes contourBreathe {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) scale(1);
   }
+
   50% {
     transform: translateY(-8px) scale(1.015);
   }
@@ -312,14 +319,12 @@ body {
   left: -35%;
   width: 35%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(8, 105, 121, 0.4) 25%,
-    #38bdf8 65%,
-    #ffd43b 90%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(8, 105, 121, 0.4) 25%,
+      #38bdf8 65%,
+      #ffd43b 90%,
+      transparent 100%);
   filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
   animation: saberRun 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -329,12 +334,15 @@ body {
     left: -35%;
     opacity: 0;
   }
+
   15% {
     opacity: 1;
   }
+
   85% {
     opacity: 1;
   }
+
   100% {
     left: 110%;
     opacity: 0;
@@ -343,10 +351,13 @@ body {
 
 /* Floating Plus (+) geometric particles */
 @keyframes plusFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
     opacity: 0.25;
   }
+
   50% {
     transform: translate3d(6px, -14px, 0) rotate(45deg) scale(1.18);
     opacity: 0.75;
@@ -372,30 +383,35 @@ body {
   left: -75%;
   width: 50%;
   transform: skewX(-22deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent);
   animation: lightSweepAuto 5.5s ease-in-out infinite;
 }
 
 @keyframes lightSweepAuto {
-  0%, 62% {
+
+  0%,
+  62% {
     left: -75%;
   }
+
   100% {
     left: 145%;
   }
 }
 
 @keyframes signalStep {
-  0%, 100% {
+
+  0%,
+  100% {
     border-color: rgba(255, 255, 255, 0.12);
     background-color: rgba(255, 255, 255, 0.05);
   }
-  18%, 32% {
+
+  18%,
+  32% {
     border-color: rgba(255, 212, 59, 0.72);
     background-color: rgba(255, 212, 59, 0.12);
     box-shadow: 0 0 20px -8px rgba(255, 212, 59, 0.5);
@@ -418,11 +434,9 @@ body {
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.25s ease;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 212, 59, 0.11),
-    transparent 70%
-  );
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 212, 59, 0.11),
+      transparent 70%);
 }
 
 .spotlight-card:hover::before {
@@ -431,9 +445,12 @@ body {
 
 /* Gentle ambient float for hero aura & portrait */
 @keyframes floatGentle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-7px);
   }
@@ -447,6 +464,7 @@ body {
   from {
     stroke-dashoffset: 220;
   }
+
   to {
     stroke-dashoffset: 0;
   }
@@ -459,9 +477,12 @@ body {
 }
 
 @keyframes orbDrift {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate(-50%, 0) scale(1);
   }
+
   50% {
     transform: translate(-48%, -14px) scale(1.06);
   }
@@ -495,6 +516,7 @@ body {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -504,11 +526,13 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   .reveal-up {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
   *,
   *::before,
   *::after {
