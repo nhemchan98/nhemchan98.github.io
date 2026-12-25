@@ -26,13 +26,55 @@ import Logo from "./Logo.astro";
   </div>
 </footer>
 
+<button
+  id="floatingTopBtn"
+  type="button"
+  aria-label="Back to top"
+  class="fixed right-5 bottom-5 z-40 flex h-11 w-11 translate-y-4 items-center justify-center rounded-full border border-white/15 bg-[#101829] text-white opacity-0 pointer-events-none shadow-[0_12px_28px_-6px_rgba(16,24,41,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#119B8D] hover:bg-[#119B8D]"
+>
+  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+</button>
+
 <script>
   const backToTopBtn = document.getElementById("backToTopBtn");
-  backToTopBtn?.addEventListener("click", (e) => {
+  const floatingTopBtn = document.getElementById("floatingTopBtn");
+
+  const scrollToTop = (e?: Event) => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
-      e.preventDefault();
+      e?.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo(0, 0);
     }
-  });
+  };
+
+  backToTopBtn?.addEventListener("click", scrollToTop);
+  floatingTopBtn?.addEventListener("click", scrollToTop);
+
+  const footerEl = document.querySelector("footer");
+  let footerVisible = false;
+
+  const updateFloatingTop = () => {
+    if (!floatingTopBtn) return;
+    const show = !footerVisible && window.scrollY > window.innerHeight * 0.85;
+    floatingTopBtn.classList.toggle("opacity-0", !show);
+    floatingTopBtn.classList.toggle("translate-y-4", !show);
+    floatingTopBtn.classList.toggle("pointer-events-none", !show);
+  };
+
+  if ("IntersectionObserver" in window && footerEl) {
+    new IntersectionObserver(
+      (entries) => {
+        footerVisible = Boolean(entries[0]?.isIntersecting);
+        updateFloatingTop();
+      },
+      { threshold: 0.05 }
+    ).observe(footerEl);
+  }
+
+  updateFloatingTop();
+  window.addEventListener("scroll", updateFloatingTop, { passive: true });
 </script>

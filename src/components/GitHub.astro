@@ -222,7 +222,7 @@ try {
               <div class="mt-6 flex items-center justify-between border-t border-[#0f172a]/10 pt-3.5 font-mono text-[11px] text-[#475569]">
                 <span class="inline-flex items-center gap-1.5 font-medium text-[#0f172a]">
                   <span class="h-2.5 w-2.5 rounded-full" style={`background:${dotColor}`} aria-hidden="true"></span>
-                  {lang}
+                  <span class="gh-lang-label">{lang}</span>
                 </span>
                 <div class="flex items-center gap-3">
                   {updated && <span>{updated}</span>}
@@ -230,7 +230,7 @@ try {
                     <svg class="h-3.5 w-3.5 text-[#0d9488]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
-                    {repo.stargazers_count}
+                    <span class="gh-star-count">{repo.stargazers_count}</span>
                   </span>
                 </div>
               </div>
@@ -293,20 +293,17 @@ try {
             if (footer) {
               const langSpan = footer.querySelector("span:first-child");
               if (langSpan) {
-                const dot = langSpan.querySelector("span");
+                const dot = langSpan.querySelector("span:first-child");
                 if (dot instanceof HTMLElement) dot.style.background = langPalette[lang] || "#0d9488";
-                const textNode = Array.from(langSpan.childNodes).find((n) => n.nodeType === 3);
-                if (textNode) textNode.textContent = lang;
+                const langLabel = langSpan.querySelector(".gh-lang-label");
+                if (langLabel) langLabel.textContent = lang;
               }
               const metaDiv = footer.querySelector("div");
               if (metaDiv) {
                 const dateSpan = metaDiv.querySelector("span:first-child");
-                const starSpan = metaDiv.querySelector("span:last-child");
+                const starCount = metaDiv.querySelector(".gh-star-count");
                 if (dateSpan && updated) dateSpan.textContent = updated;
-                if (starSpan) {
-                  const sNode = Array.from(starSpan.childNodes).find((n) => n.nodeType === 3);
-                  if (sNode) sNode.textContent = ` ${repo.stargazers_count ?? 0}`;
-                }
+                if (starCount) starCount.textContent = String(repo.stargazers_count ?? 0);
               }
             }
           });

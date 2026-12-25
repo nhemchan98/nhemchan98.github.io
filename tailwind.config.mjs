@@ -3,8 +3,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Noto Sans Khmer', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'Noto Sans Khmer', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace']
       }
     }

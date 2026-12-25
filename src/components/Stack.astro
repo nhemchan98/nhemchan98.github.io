@@ -66,7 +66,7 @@ const skillColumns = [
   },
   {
     num: "05",
-    eyebrow: "DevOps & Infrastructure",
+    eyebrow: "Infrastructure",
     title: "DevOps & Infrastructure",
     focus: "Containers · Edge · Hosting",
     description:
@@ -131,15 +131,15 @@ const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
               stroke-dasharray="4 6"
             />
 
-            <!-- 8 Spoke Lines starting cleanly outside the center hub (r = 56) -->
+            <!-- 8 Spoke Lines connecting cleanly into the center NC hub (z-20) -->
             {radialNodes.map((node) => {
               const ex = node.x * 4;
               const ey = node.y * 4;
               const dx = ex - 200;
               const dy = ey - 200;
               const len = Math.hypot(dx, dy) || 1;
-              const sx = 200 + (dx / len) * 56;
-              const sy = 200 + (dy / len) * 56;
+              const sx = 200 + (dx / len) * 34;
+              const sy = 200 + (dy / len) * 34;
               return (
                 <line
                   x1={sx.toFixed(1)}
@@ -190,15 +190,15 @@ const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
       </div>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
       {skillColumns.map((col, idx) => (
-        <div class="reveal-up group flex h-full flex-col justify-between rounded-3xl border border-[#0f172a]/12 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#0d9488]/50 hover:shadow-xl sm:p-7" style={`transition-delay: ${idx * 60}ms;`}>
+        <div class={`reveal-up group flex h-full flex-col justify-between rounded-3xl border border-[#0f172a]/12 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#0d9488]/50 hover:shadow-xl sm:p-7 ${idx < 3 ? "lg:col-span-2" : "lg:col-span-3"}`} style={`transition-delay: ${idx * 60}ms;`}>
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center rounded-full bg-[#0d9488]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
+              <span class="inline-flex items-center whitespace-nowrap rounded-full bg-[#0d9488]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0d9488]">
                 {col.num} / {col.eyebrow}
               </span>
-              <span class="font-mono text-[11px] text-[#475569]">{col.items.length} Tools</span>
+              <span class="shrink-0 whitespace-nowrap font-mono text-[11px] text-[#475569]">{col.items.length} Tools</span>
             </div>
             <h3 class="cond mt-4 text-[clamp(24px,2.3vw,29px)] text-[#0f172a]">
               {col.title}
@@ -212,7 +212,7 @@ const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
                 const hex = color.toUpperCase() === "#FFFFFF" ? "0b1026" : color.replace("#", "");
                 return (
                   <div
-                    class="flex items-center gap-2 rounded-xl border border-[#0f172a]/10 bg-[#fafcfd]/70 px-3 py-1.5 transition hover:border-[#0d9488] hover:bg-white"
+                    class="group/item flex items-center gap-2 rounded-xl border border-[#0f172a]/10 bg-[#fafcfd]/70 px-3 py-1.5 transition hover:border-[#119B8D] hover:bg-white"
                     title={name}
                   >
                   {icon === "vmix" ? (
@@ -237,8 +237,25 @@ const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
                     <svg class="h-4 w-4 shrink-0 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                     </svg>
-                  ) : icon === "electron" || icon === "rust" || icon === "ffmpeg" || icon === "cloudflare" ? (
-                    <span class="h-2.5 w-2.5 shrink-0 rounded-full" style={`background-color: ${color};`} aria-hidden="true" />
+                  ) : icon === "electron" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#47848F] grayscale opacity-75 transition duration-200 group-hover/item:grayscale-0 group-hover/item:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
+                      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
+                      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+                    </svg>
+                  ) : icon === "rust" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#101829] opacity-75 transition duration-200 group-hover/item:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="7" />
+                      <path d="M9 15V9h4a2 2 0 0 1 0 4H9m3 0 3 2" />
+                    </svg>
+                  ) : icon === "ffmpeg" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#007808] grayscale opacity-75 transition duration-200 group-hover/item:grayscale-0 group-hover/item:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 6h16L4 18h16M4 12h8" />
+                    </svg>
+                  ) : icon === "cloudflare" ? (
+                    <svg class="h-4 w-4 shrink-0 text-[#F38020] grayscale opacity-75 transition duration-200 group-hover/item:grayscale-0 group-hover/item:opacity-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M16.5 19H6.2a3.7 3.7 0 0 1-.4-7.38A5.25 5.25 0 0 1 16 10.1a4 4 0 0 1 .5 8.9Z" />
+                    </svg>
                   ) : icon === "agents" ? (
                     <svg class="h-4 w-4 shrink-0 text-[#7c3aed]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="3" y="8" width="18" height="12" rx="2" />
@@ -263,7 +280,7 @@ const totalTools = skillColumns.reduce((sum, col) => sum + col.items.length, 0);
                       alt=""
                       width="16"
                       height="16"
-                      class="h-4 w-4 shrink-0"
+                      class="h-4 w-4 shrink-0 grayscale opacity-75 transition duration-200 group-hover/item:grayscale-0 group-hover/item:opacity-100"
                       loading="lazy"
                     />
                   )}

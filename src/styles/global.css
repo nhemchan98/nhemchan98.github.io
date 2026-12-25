@@ -11,7 +11,7 @@
   --yellow: #2dd4bf;
   --accent: #119B8D;
   --rule: rgba(16, 24, 41, 0.09);
-  --display: "Plus Jakarta Sans", "Noto Sans Khmer", system-ui, sans-serif;
+  --display: "Inter", "Noto Sans Khmer", system-ui, sans-serif;
   --body: "Inter", "Noto Sans Khmer", system-ui, sans-serif;
   --gutter: clamp(16px, 5vw, 72px);
   --max: 1280px;
@@ -76,6 +76,19 @@ body {
   clip-path: inset(0 -100vmax);
   border-top: 1px solid var(--rule);
   position: relative;
+}
+
+.tone::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, 76vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .tone-ink {

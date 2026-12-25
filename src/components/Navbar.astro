@@ -1,12 +1,15 @@
-<header id="siteNavbar" class="fixed inset-x-0 top-4 z-50 px-4 transition-all duration-300 ease-out">
+---
+const isHome = Astro.url.pathname === "/";
+---
+<header id="siteNavbar" class={`fixed inset-x-0 top-4 z-50 px-4 transition-all duration-300 ease-out ${isHome ? "-translate-y-24 opacity-0 pointer-events-none" : ""}`}>
   <div class="ml-auto flex w-fit items-center justify-end md:mx-auto md:w-full md:max-w-[640px] md:justify-between md:rounded-full md:border md:border-[#101829]/12 md:bg-white/95 md:px-5 md:py-2 md:shadow-[0_12px_32px_-8px_rgba(16,24,41,0.22)] md:backdrop-blur-xl">
 
-    <nav aria-label="Primary navigation" class="hidden items-center gap-6 text-[13px] font-medium text-[#475569] md:flex">
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="about" href="/#about">About</a>
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="stack" href="/#stack">Stack</a>
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="work" href="/#work">Work</a>
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="experience" href="/#experience">Gallery</a>
-      <a class="nav-spy transition hover:text-[#0f172a]" data-section="production" href="/#production">Live</a>
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1.5 text-[13px] font-medium text-[#475569] md:flex">
+      <a class="nav-spy rounded-full px-3 py-1 transition hover:text-[#101829]" data-section="about" href="/#about">About</a>
+      <a class="nav-spy rounded-full px-3 py-1 transition hover:text-[#101829]" data-section="stack" href="/#stack">Stack</a>
+      <a class="nav-spy rounded-full px-3 py-1 transition hover:text-[#101829]" data-section="work" href="/#work">Work</a>
+      <a class="nav-spy rounded-full px-3 py-1 transition hover:text-[#101829]" data-section="experience" href="/#experience">Gallery</a>
+      <a class="nav-spy rounded-full px-3 py-1 transition hover:text-[#101829]" data-section="production" href="/#production">Live</a>
     </nav>
 
     <div class="flex items-center gap-2">
@@ -111,7 +114,8 @@
             const id = entry.target.id;
             spyLinks.forEach((link) => {
               const active = link.dataset.section === id;
-              link.classList.toggle("text-[#0f172a]", active);
+              link.classList.toggle("bg-[#119B8D]/12", active);
+              link.classList.toggle("text-[#119B8D]", active);
               link.classList.toggle("font-semibold", active);
             });
           }
@@ -123,21 +127,22 @@
   }
 
   // Auto-hide navbar when scrolling down, reveal when scrolling up
-  // On Hero3D homepage, keep floating navbar hidden while inside the Hero viewport
+  // On Hero3D homepage, keep floating navbar hidden until user scrolls past the Hero section
   const navbar = document.getElementById("siteNavbar");
-  const hasHero3D = Boolean(document.getElementById("hero3d-canvas"));
+  const heroSection = document.getElementById("hero3d-canvas")?.closest("section");
   let lastScrollY = window.scrollY;
 
   const updateNavbarVisibility = () => {
     if (!navbar) return;
     const currentY = window.scrollY;
     const menuOpen = menu && !menu.classList.contains("hidden");
+    const inHero = heroSection ? heroSection.getBoundingClientRect().bottom > 100 : false;
 
-    if (hasHero3D && !menuOpen && currentY < window.innerHeight * 0.65) {
+    if (inHero && !menuOpen) {
       navbar.classList.add("-translate-y-24", "opacity-0", "pointer-events-none");
     } else if (!menuOpen && currentY > 80 && currentY > lastScrollY + 4) {
       navbar.classList.add("-translate-y-24", "opacity-0", "pointer-events-none");
-    } else if (menuOpen || currentY < lastScrollY - 4 || currentY <= 80) {
+    } else if (menuOpen || currentY < lastScrollY - 4 || !inHero) {
       navbar.classList.remove("-translate-y-24", "opacity-0", "pointer-events-none");
     }
 
@@ -145,5 +150,7 @@
   };
 
   updateNavbarVisibility();
+  window.addEventListener("load", updateNavbarVisibility, { once: true });
+  window.addEventListener("pageshow", updateNavbarVisibility);
   window.addEventListener("scroll", updateNavbarVisibility, { passive: true });
 </script>

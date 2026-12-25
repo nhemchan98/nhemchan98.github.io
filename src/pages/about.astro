@@ -103,7 +103,7 @@ const selectedProjects = [
   }
 ];
 
-type TechItem = { name: string; icon?: string };
+type TechItem = { name: string; icon?: string; inline?: string };
 
 const ecosystemCategories: { category: string; items: TechItem[] }[] = [
   {
@@ -122,7 +122,7 @@ const ecosystemCategories: { category: string; items: TechItem[] }[] = [
     items: [
       { name: "Node.js", icon: "nodedotjs" },
       { name: "Hono", icon: "hono" },
-      { name: "REST APIs" },
+      { name: "REST APIs", inline: "api" },
       { name: "Python", icon: "python" }
     ]
   },
@@ -130,13 +130,17 @@ const ecosystemCategories: { category: string; items: TechItem[] }[] = [
     category: "Database",
     items: [
       { name: "PostgreSQL", icon: "postgresql" },
-      { name: "Neon" },
+      { name: "Neon", inline: "neon" },
       { name: "SQLite", icon: "sqlite" }
     ]
   },
   {
     category: "Desktop",
-    items: [{ name: "Electron" }, { name: "Rust" }, { name: "FFmpeg" }]
+    items: [
+      { name: "Electron", inline: "electron" },
+      { name: "Rust", inline: "rust" },
+      { name: "FFmpeg", inline: "ffmpeg" }
+    ]
   },
   {
     category: "Infrastructure",
@@ -144,13 +148,18 @@ const ecosystemCategories: { category: string; items: TechItem[] }[] = [
       { name: "Docker", icon: "docker" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
-      { name: "Cloudflare" },
+      { name: "Cloudflare", inline: "cloudflare" },
       { name: "Vercel", icon: "vercel" }
     ]
   },
   {
     category: "Broadcast",
-    items: [{ name: "vMix" }, { name: "RTMP" }, { name: "Windows" }, { name: "Networking" }]
+    items: [
+      { name: "vMix", inline: "vmix" },
+      { name: "RTMP", inline: "rtmp" },
+      { name: "Windows", inline: "windows" },
+      { name: "Networking", inline: "network" }
+    ]
   }
 ];
 
@@ -176,11 +185,11 @@ const officialProfiles = [
 ---
 <Layout title={seoTitle} ogTitle={seoTitle} description={seoDescription}>
   <Navbar />
-  <main id="main-content" class="bg-[#fafcfd] pt-24 pb-20 text-[#0f172a]">
+  <main id="main-content" class="bg-[#fafcfd] pt-7 pb-20 text-[#0f172a] md:pt-24">
     <div class="mx-auto max-w-[1160px] px-[clamp(16px,5vw,64px)]">
       <a
         href="/"
-        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#0d9488] transition hover:text-[#0f172a]"
+        class="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#0d9488] transition hover:text-[#0f172a]"
       >
         ← Back to Portfolio
       </a>
@@ -224,6 +233,8 @@ const officialProfiles = [
             width={600}
             format="webp"
             quality={92}
+            loading="eager"
+            fetchpriority="high"
             class="h-full w-full object-contain object-bottom"
           />
         </div>
@@ -373,19 +384,37 @@ const officialProfiles = [
               </p>
               <div class="mt-3.5 flex flex-wrap gap-2">
                 {group.items.map((tech) => (
-                  <span class="inline-flex items-center gap-2 rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-3 py-1.5 text-xs font-medium text-[#0f172a]">
+                  <span class="group/item inline-flex items-center gap-2 rounded-xl border border-[#0f172a]/10 bg-[#fafcfd] px-3 py-1.5 text-xs font-medium text-[#0f172a] transition hover:border-[#119B8D] hover:bg-white">
                     {tech.icon ? (
                       <img
                         src={`/icons/${tech.icon}.svg`}
                         alt={tech.name}
                         width="16"
                         height="16"
-                        class="h-4 w-4"
+                        class="h-4 w-4 grayscale opacity-75 transition duration-200 group-hover/item:grayscale-0 group-hover/item:opacity-100"
                         loading="lazy"
                       />
-                    ) : (
-                      <span class="h-2 w-2 rounded-full bg-[#0d9488]" aria-hidden="true" />
-                    )}
+                    ) : tech.inline === "api" ? (
+                      <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+                    ) : tech.inline === "neon" ? (
+                      <svg class="h-4 w-4 text-[#059669]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></svg>
+                    ) : tech.inline === "electron" ? (
+                      <svg class="h-4 w-4 text-[#47848F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" /><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" /><circle cx="12" cy="12" r="1.8" fill="currentColor" /></svg>
+                    ) : tech.inline === "rust" ? (
+                      <svg class="h-4 w-4 text-[#101829]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7" /><path d="M9 15V9h4a2 2 0 0 1 0 4H9m3 0 3 2" /></svg>
+                    ) : tech.inline === "ffmpeg" ? (
+                      <svg class="h-4 w-4 text-[#007808]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16L4 18h16M4 12h8" /></svg>
+                    ) : tech.inline === "cloudflare" ? (
+                      <svg class="h-4 w-4 text-[#F38020]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 19H6.2a3.7 3.7 0 0 1-.4-7.38A5.25 5.25 0 0 1 16 10.1a4 4 0 0 1 .5 8.9Z" /></svg>
+                    ) : tech.inline === "vmix" ? (
+                      <svg class="h-4 w-4 text-[#0f172a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></svg>
+                    ) : tech.inline === "rtmp" ? (
+                      <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" /><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" /></svg>
+                    ) : tech.inline === "windows" ? (
+                      <svg class="h-4 w-4 text-[#0078D4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5L10.5 2.3V11H2V3.5ZM11.5 2.1L22 0.7V11H11.5V2.1ZM2 12H10.5V20.7L2 19.5V12ZM11.5 12H22V22.3L11.5 20.9V12Z" /></svg>
+                    ) : tech.inline === "network" ? (
+                      <svg class="h-4 w-4 text-[#0d9488]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="16" y="16" width="6" height="6" rx="1" /><path d="M12 8v4M5 16v-4h14v4" /></svg>
+                    ) : null}
                     {tech.name}
                   </span>
                 ))}
@@ -428,12 +457,12 @@ const officialProfiles = [
 
           <!-- Official Profiles Grid -->
           <div class="grid gap-3 sm:grid-cols-2">
-            {officialProfiles.map((profile) => (
+            {officialProfiles.map((profile, idx) => (
               <a
                 href={profile.href}
                 target="_blank"
                 rel="noreferrer me"
-                class="group flex flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488]"
+                class={`group flex flex-col justify-between rounded-2xl border border-[#0f172a]/10 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#0d9488] ${idx === officialProfiles.length - 1 && officialProfiles.length % 2 === 1 ? "sm:col-span-2" : ""}`}
               >
                 <div class="flex items-center justify-between">
                   <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0d9488]">

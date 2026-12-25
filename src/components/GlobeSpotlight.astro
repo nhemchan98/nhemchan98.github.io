@@ -154,11 +154,11 @@
       const globeGroup = new THREE.Group();
       scene.add(globeGroup);
 
-      // Soft ice-white base sphere
+      // Soft ice-blue base sphere for crisp contrast on white background
       const R = 1.32;
       const baseGeo = new THREE.SphereGeometry(R, 48, 48);
       const baseMat = new THREE.MeshBasicMaterial({
-        color: 0xf4f7fc,
+        color: 0xeaf1fb,
         transparent: true,
         opacity: 0.96,
       });
@@ -260,9 +260,9 @@
       dotsGeo.setAttribute("position", new THREE.Float32BufferAttribute(dotPositions, 3));
       const dotsMat = new THREE.PointsMaterial({
         color: 0x2563eb,
-        size: 0.028,
+        size: 0.038,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.94,
       });
       globeGroup.add(new THREE.Points(dotsGeo, dotsMat));
 
@@ -387,6 +387,9 @@
         isDragging = false;
       });
       window.addEventListener("resize", resizeGlobe);
+      if ("ResizeObserver" in window && canvas.parentElement) {
+        new ResizeObserver(resizeGlobe).observe(canvas.parentElement);
+      }
 
       let rafId = 0;
       const startTime = performance.now();
