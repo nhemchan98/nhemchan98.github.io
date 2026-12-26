@@ -1,6 +1,6 @@
 # Nhem Chan | Software Engineer
 
-Personal portfolio built with **Astro + Tailwind CSS + TypeScript + Three.js** ([nhemchan.me](https://nhemchan.me)).
+[nhemchan.me](https://nhemchan.me)
 
 ## Highlights
 
